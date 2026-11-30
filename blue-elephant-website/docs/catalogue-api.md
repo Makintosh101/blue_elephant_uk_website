@@ -1,8 +1,8 @@
-# Catalogue API contract (draft)
+# Catalogue API contract
 
 The agreement between the website and the App's API Backend for the equipment catalogue (phase 4). Both sides build to this document; change it here first, by agreement, before changing either side.
 
-Status: **draft for the backend developer to review.** Open questions are marked.
+Status: **agreed with the backend on 30 November 2026, awaiting a sample JSON response built from real production items.** Two open items remain, listed at the end.
 
 ## Principles (fixed, from `AGENTS.md`)
 
@@ -10,89 +10,92 @@ Status: **draft for the backend developer to review.** Open questions are marked
 - Responses are cached for **24 hours** (Next.js ISR, `revalidate: 86400`). Every category and item page is pre-rendered to static HTML, so search engines and AI crawlers — which largely do not run JavaScript — read finished pages. If the API is down, visitors keep getting the last good version.
 - **No prices** in the responses or on the website.
 
-## Endpoints
+## The endpoint
 
-Versioned, server-to-server, JSON. Authentication: the read-only key in a header (suggested: `Authorization: Bearer <key>`).
+One endpoint; the catalogue (936 items today) fits in a single response, so item detail is folded into the list.
 
-### 1. `GET /v1/catalogue`
+```
+GET /api/integrations/v1/catalogue
+X-API-Key: <read-only key issued for this site>
+```
 
-The full public catalogue in one response (paginate with `?page=` only if it outgrows a single response). Used to build the category pages, the item URLs (`generateStaticParams`) and the sitemap.
+The website makes **one call per rebuild** (at most a few per day) and never fetches per item — well inside the 60 requests/minute key limit.
 
 ```json
 {
   "generatedAt": "2026-11-30T09:00:00Z",
   "categories": [
-    { "slug": "video", "name": "Video", "summary": "One line for the category page" }
+    { "slug": "video", "name": "Video" }
+  ],
+  "groups": [
+    { "slug": "led-processing", "name": "LED processing", "category": "video" }
   ],
   "items": [
     {
       "slug": "aquilon-rs2-rack",
       "category": "video",
+      "group": "led-processing",
       "name": "Barco Event Master Aquilon RS2 rack",
-      "summary": "One line for listings and search results",
+      "summary": "One line for listings, derived from description and category",
+      "description": "Full paragraphs for the item page. May be empty.",
+      "specs": [
+        { "label": "Weight", "value": "86.45 kg" },
+        { "label": "Dimensions", "value": "600 × 800 × 1,200 mm" }
+      ],
+      "images": [
+        {
+          "url": "https://…/aquilon-rs2.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Barco Event Master Aquilon RS2 rack"
+        }
+      ],
+      "related": ["barco-e2-rack"],
+      "previousPaths": ["video/aquilon-rs2"],
       "updatedAt": "2026-11-28T09:00:00Z"
     }
   ]
 }
 ```
 
-### 2. `GET /v1/catalogue/items/{slug}`
+## Addresses, slugs and redirects
 
-Everything the item page shows. (Open question: if the catalogue is small — under a few thousand items — fold this into the list response and drop this endpoint.)
-
-```json
-{
-  "slug": "aquilon-rs2-rack",
-  "category": "video",
-  "name": "Barco Event Master Aquilon RS2 rack",
-  "summary": "One line for listings",
-  "description": "Full paragraphs for the item page.",
-  "specs": [
-    { "label": "Weight", "value": "86.45 kg" },
-    { "label": "Power", "value": "2 x 16A" }
-  ],
-  "images": [
-    {
-      "url": "https://…/aquilon-rs2.webp",
-      "width": 1600,
-      "height": 1200,
-      "alt": "Aquilon RS2 processor in a rack, front view"
-    }
-  ],
-  "related": ["barco-e2-rack", "d40-ds10-rack"],
-  "updatedAt": "2026-11-28T09:00:00Z"
-}
-```
+- The public address is `/equipment/<category>/<item-slug>` with **one category level**: the 13 top-level categories. The 230 groups never appear in addresses; they organise category pages and filters only, so a group rename or move never breaks a link.
+- `slug` is **unique across the whole catalogue on its own**, stable, lowercase-hyphenated from the product name, never a database id. `category` is carried as a separate field.
+- If an item's slug or top-level category ever changes, `previousPaths` lists the former `<category>/<slug>` pairs. The website serves 301 redirects from each to the current address, keeping accumulated search ranking.
+- **Retired/unpublished items simply disappear from the response.** The website 301-redirects their old address to the category page.
 
 ## Field rules
 
 | Field | Rule |
 |---|---|
-| `slug` | **Stable and URL-safe**: lowercase, hyphens, derived from the product name, never a database id. It becomes the public address `/equipment/<category>/<slug>` — a search ranking asset. Changing one is a breaking change: see redirects below |
-| `updatedAt` | Required on every item. Feeds `lastModified` in the sitemap so crawlers know what to re-crawl |
-| `images[]` | Each image needs `width`, `height` and `alt` (required by the site's accessibility rules). Stable URLs, long cache lifetime |
-| `specs[]` | Label/value pairs, display-ready. Numbers formatted per the brand rules: `86.45 kg`, `182,000` never `182k` |
+| `updatedAt` | Required on every item, and moves when **anything** the website shows changes — including images and slugs, not only catalogue edits. Feeds `lastModified` in the sitemap |
+| `description` | May be empty — over half of items have none today. See thin content below |
+| `specs[]` | Label/value pairs, display-ready, derived from stored weight (kg) and dimensions (mm). May be empty. Numbers formatted per the brand rules: `86.45 kg`, `182,000` never `182k` |
+| `images[]` | May be empty (roughly a third of items have none). Each image has a **permanent URL**, `width`, `height` and `alt` (derived from the item name is acceptable) |
+| `related` | Optional; omitted or empty at launch |
 | Prices | Never present, in any field |
 
-## Slug changes and retired items
+## Thin content and the sitemap
 
-- If a slug must change, the item carries `"previousSlugs": ["old-slug"]` so the website can serve 301 redirects and keep the accumulated ranking.
-- Retired items disappear from the list response. The website then 301-redirects the old address to its category page, which keeps most of the search value. (Open question: confirm this is the preferred behaviour, versus a "no longer in the fleet" page.)
+Pages with only a name, category, image and a few specs still render — nothing is hidden from visitors. But per this site's standing rule (a page joins the sitemap only when its real content is in place):
+
+- Items **without a description** are served with `robots: noindex` and left out of the sitemap.
+- The moment a description is added, the next daily revalidation flips the item to indexable automatically. This makes content writing incremental: every description written is a new page in search.
 
 ## What the website does with it (commitments on this side)
 
-- Pre-renders every category and item page as static HTML, revalidated daily.
-- Gives every page `metadata` (title, description, canonical) and `Product` JSON-LD structured data — no `offers`, since there are no prices — for search engines and AI answer engines.
-- Adds every item and category page to `src/app/sitemap.ts` automatically with `lastModified` from `updatedAt`.
-- Never calls the API from the browser, never exposes the key, never shows a price.
+- Pre-renders every category and item page as static HTML, revalidated daily, from the single list call.
+- Gives every indexable page `metadata` (title, description, canonical) and `Product` JSON-LD structured data — no `offers`, since there are no prices.
+- Adds indexable item and category pages to `src/app/sitemap.ts` automatically with `lastModified` from `updatedAt`.
+- Serves 301 redirects for `previousPaths` and for retired items (to their category page).
+- Never calls the API from the browser, never exposes the key, never shows a price, never invents content for empty fields.
 
 ## Next step
 
-The backend developer supplies a **sample JSON response** matching (or correcting) the shapes above. The website side is then built and tested against that fixture, so going live is only setting `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` in Vercel.
+The backend supplies a **sample JSON response built from real production items**, including at least one item with no description, one with no images, and one with `previousPaths`. The website side is then built and tested against that fixture, so going live is only setting `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` in Vercel — plus the backend's own production promotion of the catalogue endpoint.
 
-## Open questions
+## Open items
 
-1. One endpoint or two (fold item detail into the list)?
-2. Retired items: redirect to category, or a dedicated page?
-3. Image hosting: are API image URLs public and long-lived, or should the website copy images into `public/media/` at build time?
-4. Roughly how many items and categories, now and in two years? (Decides pagination and the one-vs-two endpoint question.)
+1. **Growth figure** — the backend asked how many items to plan for in two years. Blue Elephant to supply.
+2. **Thin-content policy confirmation** — the noindex-until-described rule above follows this repository's conventions; Blue Elephant to confirm it, or choose to keep thin items out of the build entirely.
