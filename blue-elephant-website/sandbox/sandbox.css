@@ -1,0 +1,21 @@
+/* Sandbox-only styles: the review bar, view switching, and the safe-area rules the hosted preview needs.
+   Not part of the production site. Tokens only, like everything else. */
+:root { color-scheme: light; }
+body { background: var(--be-color-surface-page); color: var(--be-color-text-primary); }
+.wrap { padding-left: max(var(--wrap-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--wrap-gutter), env(safe-area-inset-right, 0px)); }
+.site-header { top: env(safe-area-inset-top, 0px); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: var(--be-layer-skip-link); background: var(--be-color-state-note-bg); }
+/* The review bar sits at the bottom of the screen so the home page can open on the clean showreel. */
+body { padding-bottom: var(--be-space-14); }
+.sandbox-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--be-layer-skip-link); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--be-color-state-note-bg); color: var(--be-color-state-note-text); border-top: var(--be-shape-border) solid var(--be-color-core-amber); }
+.sandbox-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--be-space-2) var(--be-space-4); padding-block: var(--be-space-2); }
+.sandbox-note { flex: 1 1 var(--be-layout-tile-min); font-size: var(--be-type-small-size); }
+.sandbox-bar select { min-height: var(--be-layout-hit-target); }
+.sandbox-bar select { width: auto; max-width: 100%; flex: 0 1 auto; }
+@media (max-width: 760px) {
+  /* On phones the review bar sits at the end of the page, so the real bottom bar can be judged as it will be. */
+  body { padding-bottom: calc(var(--be-layout-mobile-bar-height) + env(safe-area-inset-bottom, 0px)); }
+  .sandbox-bar { position: static; padding-bottom: 0; }
+  .sandbox-note { display: none; }
+  .sandbox-bar select { flex: 1 1 auto; }
+}

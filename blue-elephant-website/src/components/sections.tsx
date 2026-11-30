@@ -1,0 +1,259 @@
+/* Page sections: the building blocks every page template is assembled from.
+   Each one is styled in src/styles/site.css using tokens only. Text comes in as props;
+   shared wording is read from brand/copy.json through src/lib/brand.ts. */
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { actions, copy, siteCopy } from '@/lib/brand';
+import { ButtonLink } from './Button';
+
+const two = (n: number) => String(n).padStart(2, '0');
+
+/** Opening band of a page. Dark grid; with `image` or `video` the media sits under the tint and grid.
+    `intro` is for the home page only: the showreel fills the first screen with no text, and the label, title and
+    children type or fade in on the first scroll (see src/lib/heroIntro.ts). */
+export function PageHero({ label, title, lede, image, video, poster, children, size = 'page', intro = false }: {
+  label: string; title: string; lede?: string; image?: string; video?: string; poster?: string; children?: ReactNode; size?: 'home' | 'page'; intro?: boolean;
+}) {
+  const media = (
+    <>
+      {video ? <video className="hero-bg" src={video} poster={poster} autoPlay muted loop playsInline aria-hidden="true" /> : null}
+      {image && !video ? <img className="hero-bg" src={image} alt="" width={1800} height={900} /> : null}
+      {image || video ? <div className="hero-tint be-grid" aria-hidden="true" /> : null}
+    </>
+  );
+  const words = (
+    <div className="wrap">
+      <span className="be-label" data-type={intro ? 16 : undefined}>{label}</span>
+      <h1 className={size === 'home' ? 'be-display-xl' : 'be-display-l'} data-type={intro ? 34 : undefined}>{title}</h1>
+      {lede ? <p className="be-lede">{lede}</p> : null}
+      {children}
+    </div>
+  );
+  const classes = `hero hero--${size} be-surface-darkest${image || video ? ' hero--media' : ' be-grid'}`;
+  if (intro) {
+    return (
+      <section className={`${classes} hero--intro`}>
+        <div className="hero-stage">
+          {media}
+          {words}
+          <span className="hero-hint be-label" aria-hidden="true">{siteCopy['scroll-hint']}</span>
+        </div>
+      </section>
+    );
+  }
+  return <section className={classes}>{media}{words}</section>;
+}
+
+/** A page section with a label, heading and optional link on the right. */
+export function Section({ label, title, link, tone = 'page', id, children }: {
+  label?: string; title?: string; link?: { href: string; label: string }; tone?: 'page' | 'paper' | 'dark' | 'darkest' | 'brand'; id?: string; children: ReactNode;
+}) {
+  const grid = tone === 'paper' || tone === 'brand' ? ' be-grid' : '';
+  return (
+    <section className={`section be-surface-${tone}${grid}`} id={id}>
+      <div className="wrap">
+        {title ? (
+          <div className="section-head">
+            <div>
+              {label ? <span className="be-label">{label}</span> : null}
+              <h2 className="be-h1">{title}</h2>
+            </div>
+            {link ? <Link className="be-link" href={link.href}>{link.label}</Link> : null}
+          </div>
+        ) : null}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export type Tile = { label: string; href: string; text?: string };
+
+/** Numbered index tiles: services, markets, categories. `swipe` (here and on the other grids) turns the grid into a
+    sideways swipe row on phones; use it on the home page, where each section is a taster, not on index pages. */
+export function TileGrid({ tiles, swipe = false }: { tiles: Tile[]; swipe?: boolean }) {
+  return (
+    <ul className={`tiles${swipe ? ' swipe' : ''}`}>
+      {tiles.map((tile, i) => (
+        <li key={tile.href + tile.label}>
+          <Link className="tile" href={tile.href}>
+            <span className="be-data">{two(i + 1)}</span>
+            <span className="be-h3">{tile.label}</span>
+            {tile.text ? <span className="tile-text">{tile.text}</span> : null}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export type Card = { title: string; href: string; image: string; label: string; meta?: string };
+
+/** Photo cards: projects and venues. */
+export function CardGrid({ cards, swipe = false }: { cards: Card[]; swipe?: boolean }) {
+  return (
+    <ul className={`cards${swipe ? ' swipe' : ''}`}>
+      {cards.map((card) => (
+        <li key={card.title + card.image}>
+          <Link className="card be-raise" href={card.href}>
+            <img src={card.image} alt="" width={1800} height={900} loading="lazy" />
+            <span className="card-body">
+              <span className="be-label">{card.label}</span>
+              <span className="be-h3">{card.title}</span>
+              {card.meta ? <span className="be-data">{card.meta}</span> : null}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A ruled strip of facts in mono: client, venue, date, audience. */
+export function MetaStrip({ cells }: { cells: [string, string][] }) {
+  return (
+    <dl className="meta">
+      {cells.map(([k, v]) => (
+        <div key={k}>
+          <dt className="be-label">{k}</dt>
+          <dd className="be-data-l">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Words beside a photo. The photo carries the hard offset shadow. */
+export function Split({ title, children, image, flip = false, alt = '' }: { title: string; children: ReactNode; image: string; flip?: boolean; alt?: string }) {
+  return (
+    <div className={`split${flip ? ' split--flip' : ''}`}>
+      <div className="split-text">
+        <h2 className="be-h2">{title}</h2>
+        {children}
+      </div>
+      <img className="split-img be-raise be-raise--lg" src={image} alt={alt} width={1800} height={900} loading="lazy" />
+    </div>
+  );
+}
+
+/** Running text at a readable width. */
+export function Prose({ children }: { children: ReactNode }) {
+  return <div className="prose">{children}</div>;
+}
+
+export function Chips({ items, current }: { items: string[]; current?: string }) {
+  return (
+    <ul className="chips" aria-label="Filter">
+      {items.map((item) => (
+        <li key={item}><button type="button" className="chip be-data" aria-pressed={item === current}>{item}</button></li>
+      ))}
+    </ul>
+  );
+}
+
+export function Quotes({ quotes, swipe = false }: { quotes: { text: string; who: string }[]; swipe?: boolean }) {
+  return (
+    <ul className={`quotes${swipe ? ' swipe' : ''}`}>
+      {quotes.map((q, i) => (
+        <li key={i}>
+          <figure className="quote be-card">
+            <blockquote className="be-h3">{q.text}</blockquote>
+            <figcaption className="be-data">{q.who}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export type Product = { ref: string; brand: string; name: string; image: string; href: string; specs: [string, string][]; isNew?: boolean };
+
+/** Equipment card. No prices: the website shows specifications only. */
+export function ProductGrid({ products, swipe = false }: { products: Product[]; swipe?: boolean }) {
+  return (
+    <ul className={`products${swipe ? ' swipe' : ''}`}>
+      {products.map((p) => (
+        <li key={p.ref}>
+          <article className="product be-card">
+            <Link className="product-img be-surface-paper be-grid" href={p.href} aria-label={p.name}>
+              <img src={p.image} alt="" width={900} height={1000} loading="lazy" />
+              <span className="be-tag product-ref">{p.ref}</span>
+              {p.isNew ? <span className="be-tag be-tag--new product-new">{copy.labels.new}</span> : null}
+            </Link>
+            <div className="product-body">
+              <span className="be-label">{p.brand}</span>
+              <h3 className="be-h4"><Link href={p.href}>{p.name}</Link></h3>
+              <dl className="product-specs">
+                {p.specs.map(([k, v]) => (
+                  <div key={k}><dt>{k}</dt><dd className="be-data">{v}</dd></div>
+                ))}
+              </dl>
+              <ButtonLink href="/equipment/kit-list">{actions['add-to-kit']}</ButtonLink>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function SpecTable({ rows }: { rows: [string, string][] }) {
+  return (
+    <div className="table-scroll">
+      <table className="spec">
+        <tbody>
+          {rows.map(([k, v]) => (
+            <tr key={k}><th scope="row">{k}</th><td className="be-data">{v}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export type KitGroup = { name: string; rows: { item: string; qty: number; note?: string }[] };
+
+export function KitList({ groups }: { groups: KitGroup[] }) {
+  return (
+    <div className="kit">
+      {groups.map((group) => (
+        <section key={group.name} className="kit-group be-card">
+          <h3 className="kit-head be-h4">{group.name}<span className="be-data">{group.rows.length} items</span></h3>
+          <ul>
+            {group.rows.map((row) => (
+              <li key={row.item}>
+                <span className="kit-item">{row.item}{row.note ? <span className="kit-note">{row.note}</span> : null}</span>
+                <span className="kit-qty be-data">× {row.qty}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export function Field({ id, label, type = 'text', wide = false, placeholder }: { id: string; label: string; type?: string; wide?: boolean; placeholder?: string }) {
+  return (
+    <div className={`field${wide ? ' field--wide' : ''}`}>
+      <label className="be-label" htmlFor={id}>{label}</label>
+      {type === 'textarea'
+        ? <textarea className="be-field" id={id} name={id} rows={5} placeholder={placeholder} />
+        : <input className="be-field" id={id} name={id} type={type} placeholder={placeholder} />}
+    </div>
+  );
+}
+
+export function People({ people }: { people: { name: string; role: string }[] }) {
+  return (
+    <ul className="people">
+      {people.map((p, i) => (
+        <li key={i} className="person">
+          <div className="person-photo be-surface-paper be-grid"><span className="be-data">[PHOTO]</span></div>
+          <span className="be-h4">{p.name}</span>
+          <span className="be-data">{p.role}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}

@@ -1,0 +1,106 @@
+/* Blue Elephant core styles.
+   Requires tokens/tokens.css. Every value here is a token: no hex codes, pixel sizes or timings are written in this file.
+   Contents: 1 Base  2 Type styles  3 Surfaces and grid  4 Shared interaction rules  5 Core controls (preview)
+   State classes (.is-hover, .is-active, .is-focus, .is-disabled) mirror the real states so documentation can show them. */
+
+/* 1. Base ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--be-type-body-family); font-weight: var(--be-type-body-weight);
+  font-size: var(--be-type-body-size); line-height: var(--be-type-body-line);
+  color: var(--be-color-text-primary); background: var(--be-color-surface-page);
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+
+/* 2. Type styles --------------------------------------------------------- */
+.be-display-xl, .be-display-l, .be-h1, .be-h2, .be-h3, .be-h4, .be-stat { margin: 0; text-wrap: balance; }
+.be-display-xl { font-family: var(--be-type-display-xl-family); font-weight: var(--be-type-display-xl-weight); font-size: var(--be-type-display-xl-size); line-height: var(--be-type-display-xl-line); letter-spacing: var(--be-type-display-xl-tracking); text-transform: var(--be-type-display-xl-case); }
+.be-display-l  { font-family: var(--be-type-display-l-family);  font-weight: var(--be-type-display-l-weight);  font-size: var(--be-type-display-l-size);  line-height: var(--be-type-display-l-line);  letter-spacing: var(--be-type-display-l-tracking); text-transform: var(--be-type-display-l-case); }
+.be-h1 { font-family: var(--be-type-h1-family); font-weight: var(--be-type-h1-weight); font-size: var(--be-type-h1-size); line-height: var(--be-type-h1-line); letter-spacing: var(--be-type-h1-tracking); text-transform: var(--be-type-h1-case); }
+.be-h2 { font-family: var(--be-type-h2-family); font-weight: var(--be-type-h2-weight); font-size: var(--be-type-h2-size); line-height: var(--be-type-h2-line); letter-spacing: var(--be-type-h2-tracking); text-transform: var(--be-type-h2-case); }
+.be-h3 { font-family: var(--be-type-h3-family); font-weight: var(--be-type-h3-weight); font-size: var(--be-type-h3-size); line-height: var(--be-type-h3-line); letter-spacing: var(--be-type-h3-tracking); text-transform: var(--be-type-h3-case); }
+.be-h4 { font-family: var(--be-type-h4-family); font-weight: var(--be-type-h4-weight); font-size: var(--be-type-h4-size); line-height: var(--be-type-h4-line); letter-spacing: var(--be-type-h4-tracking); text-transform: var(--be-type-h4-case); }
+.be-stat { font-family: var(--be-type-stat-family); font-weight: var(--be-type-stat-weight); font-size: var(--be-type-stat-size); line-height: var(--be-type-stat-line); letter-spacing: var(--be-type-stat-tracking); font-variant-numeric: tabular-nums; }
+.be-lede  { font-family: var(--be-type-lede-family); font-weight: var(--be-type-lede-weight); font-size: var(--be-type-lede-size); line-height: var(--be-type-lede-line); max-width: var(--be-layout-measure); margin: 0; }
+.be-body  { font-size: var(--be-type-body-size); line-height: var(--be-type-body-line); max-width: var(--be-layout-measure); margin: 0; }
+.be-small { font-size: var(--be-type-small-size); line-height: var(--be-type-small-line); color: var(--be-color-text-secondary); margin: 0; }
+.be-label { font-family: var(--be-type-label-family); font-weight: var(--be-type-label-weight); font-size: var(--be-type-label-size); line-height: var(--be-type-label-line); letter-spacing: var(--be-type-label-tracking); text-transform: uppercase; color: var(--be-color-text-label); }
+.be-data   { font-family: var(--be-type-data-family); font-weight: var(--be-type-data-weight); font-size: var(--be-type-data-size); line-height: var(--be-type-data-line); font-variant-numeric: tabular-nums; }
+.be-data-l { font-family: var(--be-type-data-l-family); font-weight: var(--be-type-data-l-weight); font-size: var(--be-type-data-l-size); line-height: var(--be-type-data-l-line); font-variant-numeric: tabular-nums; }
+.be-outline-text { -webkit-text-fill-color: transparent; -webkit-text-stroke: var(--be-shape-border-strong) currentColor; }
+
+/* 3. Surfaces and grid --------------------------------------------------- */
+.be-surface-page  { background-color: var(--be-color-surface-page);  color: var(--be-color-text-primary); }
+.be-surface-paper { background-color: var(--be-color-surface-paper); color: var(--be-color-text-primary); }
+.be-surface-dark, .be-surface-darkest, .be-surface-brand { color: var(--be-color-text-on-dark); }
+.be-surface-dark    { background-color: var(--be-color-surface-dark); }
+.be-surface-darkest { background-color: var(--be-color-surface-darkest); }
+.be-surface-brand   { background-color: var(--be-color-surface-brand); }
+.be-surface-dark .be-label, .be-surface-darkest .be-label { color: var(--be-color-text-on-dark-accent); }
+.be-surface-brand .be-label { color: var(--be-color-text-on-brand); }
+.be-grid { --be-grid-line: var(--be-grid-line-on-light);
+  background-image: linear-gradient(var(--be-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--be-grid-line) 1px, transparent 1px);
+  background-size: var(--be-grid-cell) var(--be-grid-cell); }
+.be-surface-dark.be-grid, .be-surface-darkest.be-grid { --be-grid-line: var(--be-grid-line-on-dark); }
+.be-surface-brand.be-grid { --be-grid-line: var(--be-grid-line-on-brand); }
+
+/* 4. Shared interaction rules ------------------------------------------- */
+/* 4.1 Focus: one ring everywhere, on every surface. */
+:focus-visible, .is-focus { outline: var(--be-interaction-focus-width) solid var(--be-color-state-focus); outline-offset: var(--be-interaction-focus-offset); }
+
+/* 4.2 Timing: one speed for all state changes; none when the visitor prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .be-btn, .be-link, .be-card, .be-field, .be-raise { transition: transform var(--be-motion-duration-fast) var(--be-motion-ease), box-shadow var(--be-motion-duration-fast) var(--be-motion-ease), background-color var(--be-motion-duration-fast) var(--be-motion-ease), border-color var(--be-motion-duration-fast) var(--be-motion-ease), color var(--be-motion-duration-fast) var(--be-motion-ease); }
+}
+
+/* 4.3 Offset shadow ("raise"). Only interactive elements move: toward the shadow on hover, further when pressed. */
+.be-raise { --be-o: var(--be-shadow-offset-sm); --be-shadow-c: var(--be-shadow-color-brand); box-shadow: var(--be-o) var(--be-o) 0 var(--be-shadow-c); }
+.be-raise--md { --be-o: var(--be-shadow-offset-md); }
+.be-raise--lg { --be-o: var(--be-shadow-offset-lg); }
+.be-raise--ink   { --be-shadow-c: var(--be-shadow-color-ink); }
+.be-raise--white { --be-shadow-c: var(--be-shadow-color-white); }
+a.be-raise:hover, button.be-raise:hover, .be-raise.is-hover {
+  transform: translate(var(--be-interaction-hover-shift), var(--be-interaction-hover-shift));
+  box-shadow: calc(var(--be-o) - var(--be-interaction-hover-shift)) calc(var(--be-o) - var(--be-interaction-hover-shift)) 0 var(--be-shadow-c); }
+a.be-raise:active, button.be-raise:active, .be-raise.is-active {
+  transform: translate(var(--be-interaction-press-shift), var(--be-interaction-press-shift));
+  box-shadow: calc(var(--be-o) - var(--be-interaction-press-shift)) calc(var(--be-o) - var(--be-interaction-press-shift)) 0 var(--be-shadow-c); }
+
+/* 4.4 Disabled: same everywhere. */
+:disabled, [aria-disabled="true"], .is-disabled { opacity: var(--be-interaction-disabled-opacity); cursor: not-allowed; box-shadow: none !important; transform: none !important; }
+
+/* 4.5 Links in text: always underlined; hover darkens and thickens. */
+.be-link { color: var(--be-color-text-link); text-decoration: underline; text-decoration-thickness: var(--be-interaction-underline-thickness); text-underline-offset: var(--be-interaction-underline-offset); }
+.be-link:hover, .be-link.is-hover { color: var(--be-color-text-link-hover); text-decoration-thickness: var(--be-interaction-underline-thickness-hover); }
+.be-surface-dark .be-link, .be-surface-darkest .be-link, .be-surface-brand .be-link { color: var(--be-color-text-on-dark); }
+.be-surface-dark .be-link:hover, .be-surface-darkest .be-link:hover { color: var(--be-color-text-on-dark-accent); }
+
+/* 5. Core controls (preview; finalised in the components phase) ---------- */
+.be-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--be-space-3);
+  min-height: var(--be-layout-control-height); padding: 0 var(--be-space-5);
+  font-family: var(--be-type-control-family); font-weight: var(--be-type-control-weight); font-size: var(--be-type-control-size); line-height: var(--be-type-control-line);
+  border: var(--be-shape-border) solid transparent; border-radius: var(--be-shape-radius); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.be-btn--lg { min-height: var(--be-layout-control-height-lg); padding: 0 var(--be-space-6); font-size: var(--be-type-body-size); }
+.be-btn--primary { background: var(--be-color-action-primary-bg); color: var(--be-color-action-primary-text); }
+.be-btn--primary:hover, .be-btn--primary.is-hover { background: var(--be-color-action-primary-bg-hover); }
+.be-btn--strong { background: var(--be-color-action-strong-bg); color: var(--be-color-action-strong-text); }
+.be-btn--strong:hover, .be-btn--strong.is-hover { background: var(--be-color-action-strong-bg-hover); }
+.be-btn--outline { background: var(--be-color-action-outline-bg); color: var(--be-color-action-outline-text); border-color: var(--be-color-border-strong); }
+.be-btn--outline:hover, .be-btn--outline.is-hover { background: var(--be-color-action-outline-bg-hover); }
+.be-btn--ghost { background: transparent; color: var(--be-color-text-on-dark); border-color: var(--be-color-text-on-dark); }
+.be-btn--ghost:hover, .be-btn--ghost.is-hover { background: var(--be-color-action-ghost-bg-hover); }
+
+.be-field { width: 100%; min-height: var(--be-layout-control-height); padding: 0 var(--be-space-4);
+  font: inherit; color: var(--be-color-text-primary); background: var(--be-color-surface-card);
+  border: var(--be-shape-border) solid var(--be-color-border-strong); border-radius: var(--be-shape-radius); }
+.be-field::placeholder { color: var(--be-color-text-muted); }
+.be-field:hover, .be-field.is-hover { background: var(--be-color-surface-paper); }
+
+.be-card { background: var(--be-color-surface-card); color: var(--be-color-text-primary);
+  border: var(--be-shape-border) solid var(--be-color-border-strong); border-radius: var(--be-shape-radius); }
+
+.be-tag { display: inline-block; font-family: var(--be-type-label-family); font-size: var(--be-type-label-size); line-height: var(--be-type-label-line);
+  padding: 2px var(--be-space-2); border-radius: var(--be-shape-radius); border: var(--be-shape-border) solid var(--be-color-border-strong); }
+.be-tag--new { background: var(--be-color-state-new-bg); color: var(--be-color-state-new-text); border-color: var(--be-color-state-new-bg); }

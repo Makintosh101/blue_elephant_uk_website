@@ -1,0 +1,188 @@
+{
+  "$meta": {
+    "name": "Blue Elephant shared copy",
+    "version": "0.3.0",
+    "note": "Single source of truth for wording that repeats across the website, decks, documents and email. Edit here only, then run: npm run tokens"
+  },
+  "brand": {
+    "name": "Blue Elephant",
+    "slogan": "Your full service technical production partner.",
+    "slogan-lines": [
+      "Your full service",
+      "technical production partner."
+    ],
+    "secondary-slogan": "Big capability. Boutique mentality.",
+    "secondary-slogan-parts": [
+      "Big capability.",
+      "Boutique mentality."
+    ],
+    "supporting-line": "Combining technical excellence, innovation and exceptional delivery.",
+    "disciplines": [
+      "Audio",
+      "Video",
+      "Lighting",
+      "Scenic",
+      "Rigging",
+      "Power",
+      "Broadcast"
+    ],
+    "sectors": [
+      "Corporate & Conference",
+      "Exhibition & Trade Show",
+      "Sports",
+      "Fashion",
+      "Brand Activation & Product Launches",
+      "Live Music",
+      "Walk Through Experiences",
+      "Virtual Production"
+    ]
+  },
+  "capability": {
+    "$description": "Figures come from the inventory database. Update value, period and source together. Every figure shows its unit in small label capitals beside the number.",
+    "period": "2025",
+    "stats": [
+      {
+        "id": "shipped",
+        "value": 182000,
+        "unit": "tonnes",
+        "label": "of equipment shipped in 2025",
+        "source": "Inventory database",
+        "status": "CONFIRM UNIT: tonnes or kilograms"
+      },
+      {
+        "id": "assets",
+        "value": 256000,
+        "unit": "assets",
+        "label": "individually scanned out",
+        "source": "Inventory database",
+        "status": "ok"
+      },
+      {
+        "id": "staffdays",
+        "value": 82050,
+        "unit": "staff days",
+        "label": "on site",
+        "source": "Inventory database",
+        "status": "ok"
+      }
+    ]
+  },
+  "promises": [
+    "The little things matter.",
+    "Honest and accurate suggestions.",
+    "One team, one goal."
+  ],
+  "actions": {
+    "$description": "Button and link wording. Use exactly these; do not invent variants.",
+    "quote": "Request a quote",
+    "add-to-kit": "Add to kit list",
+    "added-to-kit": "Added ✓",
+    "view-kit": "View kit list",
+    "start-kit": "Start a kit list",
+    "play-showreel": "Play showreel",
+    "see-work": "See our work",
+    "all-work": "View all work",
+    "search": "Search",
+    "clear": "Clear",
+    "close": "Close",
+    "pause-background": "Pause background",
+    "play-background": "Play background",
+    "client-login": "Client login",
+    "menu": "Menu",
+    "skip": "Skip to content"
+  },
+  "navigation": {
+    "$description": "Menus, in order. label is the wording; href is the page address on the website. primary is the top menu; footer is the company links in the footer. Contact is reached from the footer and the quote button, not the top menu.",
+    "primary": [
+      {
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "label": "Markets",
+        "href": "/markets"
+      },
+      {
+        "label": "Work",
+        "href": "/work"
+      },
+      {
+        "label": "Venues",
+        "href": "/venues"
+      },
+      {
+        "label": "Equipment hire",
+        "href": "/equipment"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Contact",
+        "href": "/contact"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms"
+      },
+      {
+        "label": "Cookie policy",
+        "href": "/cookies"
+      }
+    ]
+  },
+  "labels": {
+    "$description": "Mono uppercase labels. Patterns use {n} for a two-digit number.",
+    "sheet": "SHEET {n} / {TITLE}",
+    "figure": "FIG. {n} / {VENUE}",
+    "product-ref": "{DISCIPLINE LETTER}-{nnn}",
+    "weight": "WEIGHT",
+    "day": "DAY",
+    "week": "WEEK",
+    "new": "NEW",
+    "featured": "FEATURED",
+    "indicative-hire": "INDICATIVE HIRE",
+    "trusted-by": "TRUSTED BY"
+  },
+  "legal": {
+    "prices": "Prices exclude VAT and are indicative.",
+    "kit-list": "Adding to a kit list does not reserve stock. We confirm availability when you request a quote.",
+    "availability": "Equipment availability must be confirmed by Blue Elephant.",
+    "copyright": "© {YEAR} Blue Elephant"
+  },
+  "formats": {
+    "currency": "£1,234.56 (pound sign, comma thousands, always two decimals)",
+    "rate": "£249.60 /day, £748.80 /week",
+    "weight": "86.45 kg (space before kg)",
+    "big-number": "182,000 (comma thousands, no abbreviations such as 182k)",
+    "date": "5 November 2026 in text; 05/11/2026 in data",
+    "placeholder": "[SQUARE BRACKETS, CAPITALS] for content still to be supplied"
+  },
+  "site": {
+    "$description": "Wording used only by the website.",
+    "description": "Blue Elephant is a full service technical production partner for video, audio, lighting and scenic, with equipment hire for events of every size.",
+    "coming-soon-title": "This page is on its way.",
+    "coming-soon-body": "We are building this part of the site. In the meantime, tell us about your event and we will come back to you.",
+    "not-found-title": "We could not find that page.",
+    "not-found-body": "The address may have changed. Start again from the home page, or tell us what you were looking for.",
+    "home-link": "Back to the home page",
+    "footer-cta": "Tell us about your event.",
+    "hero-label": "Technical production",
+    "footer-nav-label": "Explore",
+    "footer-clients-label": "Clients",
+    "footer-company-label": "Company",
+    "ex-hire-title": "Ex-hire sales",
+    "scroll-hint": "Scroll"
+  }
+}

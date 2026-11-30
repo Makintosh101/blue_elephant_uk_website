@@ -1,0 +1,745 @@
+{
+  "$meta": {
+    "name": "Blue Elephant brand tokens",
+    "version": "0.6.0",
+    "status": "Foundations and logo colours in review",
+    "note": "Single source of truth. Edit values here only, then run: npm run tokens. Never edit the generated files.",
+    "generated": true
+  },
+  "color.core.electric": {
+    "value": "#1F5BFF",
+    "description": "Lead brand colour. Actions, brand floods, offset shadows."
+  },
+  "color.core.electric-deep": {
+    "value": "#1746C7",
+    "description": "Hover step for Electric. Also link and label text on light surfaces."
+  },
+  "color.core.ink": {
+    "value": "#0A1024",
+    "description": "Text, borders and dark surfaces."
+  },
+  "color.core.night": {
+    "value": "#05081A",
+    "description": "Darkest surface: hero, footer, video overlay."
+  },
+  "color.core.sky": {
+    "value": "#8FB4FF",
+    "description": "Accent text and lines on dark surfaces only."
+  },
+  "color.core.mist": {
+    "value": "#C9D6F5",
+    "description": "Secondary text on dark surfaces."
+  },
+  "color.core.paper": {
+    "value": "#F4F6FB",
+    "description": "Light tinted surface behind cards and content."
+  },
+  "color.core.line": {
+    "value": "#C9D2E3",
+    "description": "Subtle dividers on light surfaces."
+  },
+  "color.core.white": {
+    "value": "#FFFFFF"
+  },
+  "color.core.slate": {
+    "value": "#475569",
+    "description": "Muted text and data labels on light surfaces."
+  },
+  "color.core.slate-strong": {
+    "value": "#334155",
+    "description": "Secondary body text on light surfaces."
+  },
+  "color.core.amber": {
+    "value": "#FFB020",
+    "description": "Sparingly: New flags, focus ring, selected state, warnings."
+  },
+  "color.core.amber-tint": {
+    "value": "#FFF4DC",
+    "description": "Note rows and highlighted table rows."
+  },
+  "color.core.amber-text": {
+    "value": "#5A3A00",
+    "description": "Text on amber-tint."
+  },
+  "color.core.sky-tint": {
+    "value": "#E8EEFF",
+    "description": "Header rows and quiet blue fills on light surfaces."
+  },
+  "color.core.success": {
+    "value": "#137A45",
+    "description": "PROPOSED. Confirmations and in-stock status text."
+  },
+  "color.core.danger": {
+    "value": "#C62828",
+    "description": "PROPOSED. Errors and destructive actions."
+  },
+  "color.text.primary": {
+    "value": "#0A1024"
+  },
+  "color.text.secondary": {
+    "value": "#334155"
+  },
+  "color.text.muted": {
+    "value": "#475569"
+  },
+  "color.text.link": {
+    "value": "#1746C7"
+  },
+  "color.text.link-hover": {
+    "value": "#0A1024"
+  },
+  "color.text.label": {
+    "value": "#1746C7"
+  },
+  "color.text.on-dark": {
+    "value": "#FFFFFF"
+  },
+  "color.text.on-dark-muted": {
+    "value": "#C9D6F5"
+  },
+  "color.text.on-dark-accent": {
+    "value": "#8FB4FF"
+  },
+  "color.text.on-brand": {
+    "value": "#FFFFFF"
+  },
+  "color.surface.page": {
+    "value": "#FFFFFF"
+  },
+  "color.surface.paper": {
+    "value": "#F4F6FB"
+  },
+  "color.surface.card": {
+    "value": "#FFFFFF"
+  },
+  "color.surface.dark": {
+    "value": "#0A1024"
+  },
+  "color.surface.darkest": {
+    "value": "#05081A"
+  },
+  "color.surface.brand": {
+    "value": "#1F5BFF"
+  },
+  "color.border.strong": {
+    "value": "#0A1024"
+  },
+  "color.border.subtle": {
+    "value": "#C9D2E3"
+  },
+  "color.border.brand": {
+    "value": "#1F5BFF"
+  },
+  "color.border.on-dark": {
+    "value": "#8FB4FF"
+  },
+  "color.action.primary-bg": {
+    "value": "#1F5BFF"
+  },
+  "color.action.primary-bg-hover": {
+    "value": "#1746C7"
+  },
+  "color.action.primary-text": {
+    "value": "#FFFFFF"
+  },
+  "color.action.strong-bg": {
+    "value": "#0A1024"
+  },
+  "color.action.strong-bg-hover": {
+    "value": "#1B2547"
+  },
+  "color.action.strong-text": {
+    "value": "#FFFFFF"
+  },
+  "color.action.outline-bg": {
+    "value": "#FFFFFF"
+  },
+  "color.action.outline-bg-hover": {
+    "value": "#F4F6FB"
+  },
+  "color.action.outline-text": {
+    "value": "#0A1024"
+  },
+  "color.action.ghost-bg-hover": {
+    "value": "rgba(143,180,255,0.15)",
+    "description": "Hover fill for outlined controls on dark surfaces."
+  },
+  "color.state.focus": {
+    "value": "#FFB020"
+  },
+  "color.state.selected-bg": {
+    "value": "#FFB020"
+  },
+  "color.state.selected-text": {
+    "value": "#0A1024"
+  },
+  "color.state.new-bg": {
+    "value": "#FFB020"
+  },
+  "color.state.new-text": {
+    "value": "#0A1024"
+  },
+  "color.state.note-bg": {
+    "value": "#FFF4DC"
+  },
+  "color.state.note-text": {
+    "value": "#5A3A00"
+  },
+  "color.state.success": {
+    "value": "#137A45"
+  },
+  "color.state.danger": {
+    "value": "#C62828"
+  },
+  "logo.on-light.icon-left": {
+    "value": "#1F5BFF",
+    "description": "Full-colour logo on White and Paper."
+  },
+  "logo.on-light.icon-right": {
+    "value": "#1746C7"
+  },
+  "logo.on-light.name": {
+    "value": "#0A1024"
+  },
+  "logo.on-dark.icon-left": {
+    "value": "#1F5BFF",
+    "description": "Full-colour logo on Ink, Night, tinted photos and video. Same two blues as on light; only the name changes."
+  },
+  "logo.on-dark.icon-right": {
+    "value": "#1746C7"
+  },
+  "logo.on-dark.name": {
+    "value": "#FFFFFF"
+  },
+  "logo.on-brand.plate": {
+    "value": "#FFFFFF",
+    "description": "On the Electric background the on-light logo sits on a plate of this colour. Never place the elephant straight on Electric."
+  },
+  "logo.one-colour.on-dark-or-brand": {
+    "value": "#FFFFFF",
+    "description": "Fallback only: single-colour reproduction on dark stock."
+  },
+  "logo.one-colour.on-light": {
+    "value": "#0A1024",
+    "description": "Single-colour print on light stock."
+  },
+  "font.family.display": {
+    "value": "'IBM Plex Sans', system-ui, sans-serif",
+    "description": "Headings, big numbers, product names. The same family as body text; headings are SemiBold."
+  },
+  "font.family.body": {
+    "value": "'IBM Plex Sans', system-ui, sans-serif",
+    "description": "Paragraphs, buttons, navigation, forms."
+  },
+  "font.family.mono": {
+    "value": "'IBM Plex Mono', ui-monospace, monospace",
+    "description": "Data only: prices, weights, counts, references, section labels."
+  },
+  "font.fallback.display": {
+    "value": "Arial",
+    "description": "Use where brand fonts cannot load: email, PowerPoint without fonts installed."
+  },
+  "font.fallback.body": {
+    "value": "Arial"
+  },
+  "font.fallback.mono": {
+    "value": "Courier New"
+  },
+  "font.weight.regular": {
+    "value": 400
+  },
+  "font.weight.medium": {
+    "value": 500
+  },
+  "font.weight.semibold": {
+    "value": 600
+  },
+  "font.weight.bold": {
+    "value": 700
+  },
+  "type.display-xl": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 600,
+      "size": "clamp(2.58rem, 6.364vw, 6.235rem)",
+      "line": 0.96,
+      "tracking": "-0.01em",
+      "pt": 76,
+      "case": "uppercase"
+    },
+    "description": "One per page: hero headline."
+  },
+  "type.display-l": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 600,
+      "size": "clamp(2.236rem, 6.02vw, 5.59rem)",
+      "line": 0.98,
+      "tracking": "-0.01em",
+      "pt": 57,
+      "case": "uppercase"
+    },
+    "description": "Statement bands and closing calls to action."
+  },
+  "type.h1": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 600,
+      "size": "clamp(2.064rem, 3.784vw, 3.44rem)",
+      "line": 0.98,
+      "tracking": "-0.01em",
+      "pt": 38,
+      "case": "uppercase"
+    },
+    "description": "Page titles on inner pages."
+  },
+  "type.h2": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 600,
+      "size": "clamp(1.72rem, 3.44vw, 2.924rem)",
+      "line": 1,
+      "tracking": "-0.01em",
+      "pt": 28,
+      "case": "uppercase"
+    },
+    "description": "Section headings."
+  },
+  "type.h3": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 600,
+      "size": "1.495rem",
+      "line": 1.1,
+      "tracking": "0.01em",
+      "pt": 18,
+      "case": "uppercase"
+    },
+    "description": "Card and sub-section headings."
+  },
+  "type.h4": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 600,
+      "size": "1.093rem",
+      "line": 1.25,
+      "tracking": "0.01em",
+      "pt": 13,
+      "case": "uppercase"
+    },
+    "description": "Product names in cards, small headings."
+  },
+  "type.stat": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 600,
+      "size": "clamp(2.2rem, 3.6vw, 3.4rem)",
+      "line": 1,
+      "tracking": "-0.03em",
+      "pt": 40,
+      "case": "none"
+    },
+    "description": "Capability figures. Always tabular numerals."
+  },
+  "type.lede": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 500,
+      "size": "1.25rem",
+      "line": 1.4,
+      "tracking": "0",
+      "pt": 14,
+      "case": "none"
+    },
+    "description": "Intro sentence under a heading."
+  },
+  "type.body": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 400,
+      "size": "1rem",
+      "line": 1.55,
+      "tracking": "0",
+      "pt": 11,
+      "case": "none"
+    },
+    "description": "Default text. Never below 16px on screen."
+  },
+  "type.small": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 400,
+      "size": "0.875rem",
+      "line": 1.5,
+      "tracking": "0",
+      "pt": 9,
+      "case": "none"
+    },
+    "description": "Captions, legal lines, helper text."
+  },
+  "type.control": {
+    "value": {
+      "family": "'IBM Plex Sans', system-ui, sans-serif",
+      "weight": 600,
+      "size": "0.9375rem",
+      "line": 1,
+      "tracking": "0",
+      "pt": 11,
+      "case": "none"
+    },
+    "description": "Buttons and navigation."
+  },
+  "type.label": {
+    "value": {
+      "family": "'IBM Plex Mono', ui-monospace, monospace",
+      "weight": 400,
+      "size": "0.8125rem",
+      "line": 1.3,
+      "tracking": "0.06em",
+      "pt": 8,
+      "case": "uppercase"
+    },
+    "description": "Uppercase section and figure labels: SHEET 02 / CATALOGUE."
+  },
+  "type.data": {
+    "value": {
+      "family": "'IBM Plex Mono', ui-monospace, monospace",
+      "weight": 500,
+      "size": "0.875rem",
+      "line": 1.3,
+      "tracking": "0",
+      "pt": 10,
+      "case": "none"
+    },
+    "description": "Prices, weights, counts, references."
+  },
+  "type.data-l": {
+    "value": {
+      "family": "'IBM Plex Mono', ui-monospace, monospace",
+      "weight": 500,
+      "size": "1.5rem",
+      "line": 1.1,
+      "tracking": "0",
+      "pt": 18,
+      "case": "none"
+    },
+    "description": "Feature price or total."
+  },
+  "space.0": {
+    "value": "0"
+  },
+  "space.1": {
+    "value": "4px"
+  },
+  "space.2": {
+    "value": "8px"
+  },
+  "space.3": {
+    "value": "12px"
+  },
+  "space.4": {
+    "value": "16px"
+  },
+  "space.5": {
+    "value": "20px"
+  },
+  "space.6": {
+    "value": "24px"
+  },
+  "space.8": {
+    "value": "32px"
+  },
+  "space.10": {
+    "value": "40px"
+  },
+  "space.12": {
+    "value": "48px"
+  },
+  "space.14": {
+    "value": "56px"
+  },
+  "space.18": {
+    "value": "72px"
+  },
+  "space.22": {
+    "value": "88px"
+  },
+  "space.28": {
+    "value": "112px"
+  },
+  "layout.gutter": {
+    "value": "5vw",
+    "description": "Page side margin on desktop."
+  },
+  "layout.gutter-mobile": {
+    "value": "20px",
+    "description": "Page side margin at and below breakpoint md."
+  },
+  "layout.section-y": {
+    "value": "88px",
+    "description": "Top and bottom padding of a page section on desktop."
+  },
+  "layout.section-y-mobile": {
+    "value": "64px"
+  },
+  "layout.content-max": {
+    "value": "1440px",
+    "description": "Design width. Sections are full-bleed; content follows the gutters."
+  },
+  "layout.content-width": {
+    "value": "1296px",
+    "description": "Widest the content column gets. From a 1440px screen upward the column stays this width and centres, so every desktop shows the same layout."
+  },
+  "layout.measure": {
+    "value": "52ch",
+    "description": "Maximum line length for running text."
+  },
+  "layout.logo-width": {
+    "value": "170px",
+    "description": "Logo width in the site header and footer on desktop."
+  },
+  "layout.logo-width-mobile": {
+    "value": "132px",
+    "description": "Logo width in the site header at and below breakpoint md."
+  },
+  "layout.header-height": {
+    "value": "72px",
+    "description": "Height of the site header bar."
+  },
+  "layout.column-min": {
+    "value": "320px",
+    "description": "Narrowest a content column may get before columns stack."
+  },
+  "layout.intro-scroll": {
+    "value": "45svh",
+    "description": "Home page intro: how far the visitor scrolls with the showreel pinned while the hero text types in."
+  },
+  "layout.mobile-bar-height": {
+    "value": "72px",
+    "description": "Phones: height of the fixed bottom bar with Menu and the quote button."
+  },
+  "layout.mobile-hero-video": {
+    "value": "40svh",
+    "description": "Phones: height of the showreel at the top of the home page."
+  },
+  "layout.swipe-item": {
+    "value": "78%",
+    "description": "Phones: width of one card in a sideways swipe row, leaving the next card peeking in."
+  },
+  "layout.tile-min": {
+    "value": "240px",
+    "description": "Narrowest an index tile, product card or fact cell may get before the row wraps."
+  },
+  "layout.breakpoint-nav": {
+    "value": "1120px",
+    "description": "Below this width the top menu folds into the Menu button. Set by the width of six links plus Client login and the quote button."
+  },
+  "layout.hit-target": {
+    "value": "44px",
+    "description": "Minimum height and width of anything tappable."
+  },
+  "layout.control-height": {
+    "value": "48px"
+  },
+  "layout.control-height-lg": {
+    "value": "56px"
+  },
+  "layout.breakpoint.sm": {
+    "value": "480px"
+  },
+  "layout.breakpoint.md": {
+    "value": "760px",
+    "description": "Navigation collapses, sections stack, mobile action bar appears."
+  },
+  "layout.breakpoint.lg": {
+    "value": "960px",
+    "description": "Two-column product layouts stack."
+  },
+  "layout.breakpoint.xl": {
+    "value": "1280px"
+  },
+  "shape.radius": {
+    "value": "2px",
+    "description": "The only corner radius. Squared, with the edge just softened."
+  },
+  "shape.border": {
+    "value": "1px"
+  },
+  "shape.border-strong": {
+    "value": "2px",
+    "description": "Section rules and emphasised frames."
+  },
+  "shadow.offset-sm": {
+    "value": "8px",
+    "description": "Buttons, cards."
+  },
+  "shadow.offset-md": {
+    "value": "10px",
+    "description": "Large buttons, search, quote blocks."
+  },
+  "shadow.offset-lg": {
+    "value": "16px",
+    "description": "Featured images and the showreel player."
+  },
+  "shadow.color-brand": {
+    "value": "#1F5BFF",
+    "description": "On light and dark surfaces."
+  },
+  "shadow.color-ink": {
+    "value": "#0A1024",
+    "description": "On light and brand surfaces."
+  },
+  "shadow.color-white": {
+    "value": "#FFFFFF",
+    "description": "On dark surfaces, primary button only."
+  },
+  "grid.cell": {
+    "value": "48px",
+    "description": "Websites and portals, at any width."
+  },
+  "grid.cell-mobile": {
+    "value": "39px"
+  },
+  "grid.slide-columns": {
+    "value": "32",
+    "description": "Slides: cells across the slide width. A 16:9 slide is exactly 32 by 18 cells, so the grid always lands on the slide edges."
+  },
+  "grid.page-columns": {
+    "value": "16",
+    "description": "A4 documents: cells across the page width, about 13mm each, measured from the page edge."
+  },
+  "grid.line-on-dark": {
+    "value": "rgba(255,255,255,0.16)"
+  },
+  "grid.line-on-brand": {
+    "value": "rgba(255,255,255,0.20)"
+  },
+  "grid.line-on-light": {
+    "value": "rgba(10,16,36,0.06)"
+  },
+  "grid.tint-video": {
+    "value": "rgba(5,8,26,0.60)",
+    "description": "Dark tint between video and text."
+  },
+  "grid.tint-duotone": {
+    "value": "rgba(10,16,36,0.35)",
+    "description": "Tint over a blue duotone photo."
+  },
+  "grid.rub.radius-min": {
+    "value": 28,
+    "description": "Brush radius in px at high pointer speed."
+  },
+  "grid.rub.radius-moving": {
+    "value": 110,
+    "description": "Brush radius in px at slow pointer speed."
+  },
+  "grid.rub.grow-base": {
+    "value": 0.12,
+    "description": "Growth in px per ms when the pointer is still."
+  },
+  "grid.rub.grow-accel": {
+    "value": 0.0009,
+    "description": "Extra growth per px of current radius."
+  },
+  "grid.rub.shrink-base": {
+    "value": 0.3,
+    "description": "Shrink in px per ms after the pointer moves on."
+  },
+  "grid.rub.shrink-accel": {
+    "value": 0.0022
+  },
+  "grid.rub.heal": {
+    "value": 0.045,
+    "description": "Share of the wipe that fills back in per frame."
+  },
+  "grid.rub.solid": {
+    "value": 0.6,
+    "description": "Share of the brush radius that is fully clear."
+  },
+  "motion.duration-fast": {
+    "value": "150ms",
+    "description": "Hover, press and focus changes."
+  },
+  "motion.duration-base": {
+    "value": "250ms",
+    "description": "Panels, bars and menus entering."
+  },
+  "motion.duration-count": {
+    "value": "1400ms",
+    "description": "Capability figures counting up."
+  },
+  "motion.ease": {
+    "value": "cubic-bezier(0.2, 0, 0, 1)"
+  },
+  "interaction.hover-shift": {
+    "value": "2px",
+    "description": "Distance an element with an offset shadow moves toward its shadow on hover."
+  },
+  "interaction.press-shift": {
+    "value": "4px",
+    "description": "Distance it moves when pressed."
+  },
+  "interaction.focus-width": {
+    "value": "3px"
+  },
+  "interaction.focus-offset": {
+    "value": "3px"
+  },
+  "interaction.disabled-opacity": {
+    "value": 0.45
+  },
+  "interaction.underline-offset": {
+    "value": "4px"
+  },
+  "interaction.underline-thickness": {
+    "value": "1px"
+  },
+  "interaction.underline-thickness-hover": {
+    "value": "2px"
+  },
+  "layer.sticky-header": {
+    "value": 40
+  },
+  "layer.kit-bar": {
+    "value": 45
+  },
+  "layer.dialog": {
+    "value": 50
+  },
+  "layer.skip-link": {
+    "value": 60
+  },
+  "office.dark-1": {
+    "value": "#0A1024"
+  },
+  "office.light-1": {
+    "value": "#FFFFFF"
+  },
+  "office.dark-2": {
+    "value": "#05081A"
+  },
+  "office.light-2": {
+    "value": "#F4F6FB"
+  },
+  "office.accent-1": {
+    "value": "#1F5BFF"
+  },
+  "office.accent-2": {
+    "value": "#8FB4FF"
+  },
+  "office.accent-3": {
+    "value": "#FFB020"
+  },
+  "office.accent-4": {
+    "value": "#475569"
+  },
+  "office.accent-5": {
+    "value": "#C9D2E3"
+  },
+  "office.accent-6": {
+    "value": "#C9D6F5"
+  },
+  "office.hyperlink": {
+    "value": "#1746C7"
+  }
+}

@@ -1,0 +1,64 @@
+# Changelog
+
+## 0.6.0 Moved into the website project
+
+- The brand pack now lives in the website repository under `brand/`. The token build is `brand/build.mjs` (Node), run with `npm run tokens`; the Python build is retired.
+- New layout tokens for the site: `layout.logo-width`, `layout.logo-width-mobile`, `layout.header-height`, `layout.column-min`.
+- Site map agreed (see `docs/site-map.md`): top menu is Services, Markets, Work, Venues, Equipment hire, About; seven services and eight markets in `brand.disciplines` and `brand.sectors`; footer menu added. New token `layout.breakpoint-nav`.
+- `copy.json`: the main menu now carries each page address; new `site.*` wording for the website; new actions `client-login`, `menu`, `skip`.
+
+## 0.5.0 Headings in capitals
+
+- All heading styles (display-xl to h4) are now capitals, via a new `case` part on every type style.
+- Heading sizes reduced (large by 14%, small by 8%) and tracking opened up to suit capitals.
+- Logo section of the guide shows the close pair on light, dark and the white plate on Electric; grid section lists the cell size per medium.
+- Not yet rolled out: the website pages, slide and quote layouts still show sentence-case headings.
+
+## 0.4.0 Headings in IBM Plex Sans
+
+- All headings and big numbers are now IBM Plex Sans SemiBold (600). Space Grotesk is no longer used anywhere.
+- `font.family.display` now points to IBM Plex Sans. Display, h1, h2 and stat styles drop from Bold to SemiBold, with slightly looser tracking and line height to suit the new letterforms.
+- Only two font families to load: IBM Plex Sans and IBM Plex Mono.
+
+## 0.3.1 One grid per medium
+
+- New tokens `grid.slide-columns` (32) and `grid.page-columns` (16). Every slide uses the same 32 by 18 cell grid; every A4 page uses 16 cells across.
+- The grid starts at the sheet edge on all layouts. Fixes slides whose grid was a different size from the photo covers.
+
+## 0.3.0 Logo: close pair
+
+- The logo is now the close pair on every background: Electric `#1F5BFF` left, Electric Deep `#1746C7` right. The name is Ink on light backgrounds and white on dark ones, photos and video.
+- On the Electric background the logo sits on a white plate (`logo.on-brand.plate`), because one of its two blues is Electric.
+- Retired: the strong pair, the lighter on-dark pair and the core colour `logo-deep` `#0B2A9A` (removed from the tokens).
+- Working files `be-logo-close-ink.png` and `be-logo-close-white.png` added to `assets/logo/working/`.
+- Still in review: the fix on Electric, name lettering, slogan version, sizes and clear space, offset shadow size.
+
+## 0.2.1 Slogans
+
+- Main slogan is now "Your full service technical production partner." (`brand.slogan`, with `brand.slogan-lines` for a two-line setting).
+- "Big capability. Boutique mentality." is the secondary slogan (`brand.secondary-slogan`, `brand.secondary-slogan-parts`), always two statements on two lines.
+- Removed `brand.descriptor` and `brand.slogan-parts`; the descriptor wording is now the main slogan.
+
+## 0.2.0 Logo colours
+
+- Approved: the split elephant in the strong pair. Electric and Logo Deep on light backgrounds; Sky and Electric on dark; all white or all Ink as one-colour versions.
+- New core colour `logo-deep` `#0B2A9A`, reserved for the logo.
+- New `logo.*` token group and a logo section in the foundations guideline.
+- Capability figures all carry a unit label (tonnes, assets, staff days).
+- Still in review: name lettering, slogan version, sizes and clear space, offset shadow size.
+
+## 0.1.0 Foundations draft
+
+- Central variables in `tokens/tokens.json`: colour (core and by job), fonts, type styles, space, layout, shape, shadows, grid and rub-out effect, motion, interaction states, layers, slide theme slots.
+- Central wording in `content/copy.json`: brand lines, capability figures, promises, action labels, navigation, label patterns, legal lines, number formats.
+- `tokens/build.py` generates CSS variables, a resolved JSON for non-web tools, and a script file for the guide.
+- `css/core.css`: base styles, type styles, surfaces, grid, shared interaction rules and preview controls.
+- Guidelines: foundations, interaction, voice and copy.
+- Live guide page at `guide/index.html`.
+
+New in this version (not in the earlier page designs):
+
+- Pressed state: elements with an offset shadow move 4px.
+- Hover on an offset shadow now shortens the shadow as the element moves, so it reads as being pushed in.
+- Text links thicken their underline on hover.
+- Proposed `success` and `danger` colours.

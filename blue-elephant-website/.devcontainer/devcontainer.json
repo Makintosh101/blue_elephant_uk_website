@@ -1,0 +1,7 @@
+{
+  "name": "Blue Elephant website",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "postCreateCommand": "npm install",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Website", "onAutoForward": "openPreview" } }
+}

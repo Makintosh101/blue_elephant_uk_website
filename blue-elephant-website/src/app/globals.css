@@ -1,0 +1,11 @@
+/* Order matters: tokens first, then the shared brand styles, then the site layout. */
+@import '../styles/generated/tokens.css';
+@import '../styles/core.css';
+@import '../styles/site.css';
+
+/* Point the brand font tokens at the self-hosted font files loaded in fonts.ts. */
+:root {
+  --be-font-family-display: var(--font-sans), system-ui, sans-serif;
+  --be-font-family-body: var(--font-sans), system-ui, sans-serif;
+  --be-font-family-mono: var(--font-mono), ui-monospace, monospace;
+}

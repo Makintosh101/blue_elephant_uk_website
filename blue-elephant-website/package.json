@@ -1,0 +1,27 @@
+{
+  "name": "blue-elephant-website",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "tokens": "node brand/build.mjs",
+    "check:brand": "node scripts/check-brand.mjs",
+    "typecheck": "tsc --noEmit",
+    "predev": "npm run tokens",
+    "dev": "next dev",
+    "prebuild": "npm run tokens && npm run check:brand",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
