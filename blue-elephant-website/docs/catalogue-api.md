@@ -12,7 +12,7 @@ Status: **agreed with the backend on 30 November 2026 (second review round folde
 
 ## The endpoint
 
-One endpoint, covering the **rental catalogue only**; it (936 items today) fits in a single response, so item detail is folded into the list.
+One endpoint, covering the **rental catalogue only**; it (936 items today, under 2,000 expected within two years) fits in a single response, so item detail is folded into the list.
 
 ```
 GET /api/integrations/v1/catalogue
@@ -112,5 +112,8 @@ The website side is then built and tested against the fixture, so going live is 
 
 ## Open items
 
-1. **Growth figure** — the backend asked how many items to plan for in two years. Blue Elephant to supply.
-2. **Thin-content policy confirmation** — the 160-character rule above follows this repository's conventions but means nearly all 936 item pages start noindexed; Blue Elephant to confirm the rule and the threshold, or choose to keep thin items out of the build entirely.
+1. **Thin-content policy confirmation** — the 160-character rule above follows this repository's conventions but means nearly all 936 item pages start noindexed; Blue Elephant to confirm the rule and the threshold, or choose to keep thin items out of the build entirely.
+
+## Settled
+
+- **Growth figure: under 2,000 items in two years** (Blue Elephant, 30 November 2026). The single-response design holds; no pagination needed.
