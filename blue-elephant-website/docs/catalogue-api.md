@@ -2,7 +2,7 @@
 
 The agreement between the website and the App's API Backend for the equipment catalogue (phase 4). Both sides build to this document; change it here first, by agreement, before changing either side.
 
-Status: **agreed with the backend on 30 November 2026 (second review round folded in), awaiting a sample JSON response built from real production items.** Two open items remain, listed at the end.
+Status: **final, agreed by both sides on 30 November 2026.** Nothing is open; the next step is the backend's sample JSON, base URL and image host (see Next step).
 
 ## Principles (fixed, from `AGENTS.md`)
 
@@ -89,7 +89,7 @@ Groups nest two to four levels deep via `parent` (a group slug, or `null` at the
 
 Pages with only a name, category, image and a few specs still render — nothing is hidden from visitors. But per this site's standing rule (a page joins the sitemap only when its real content is in place):
 
-- An item is indexable only when its description reaches a **minimum length, proposed at 160 characters** — a short label such as "Power Cable" does not count as content. Below that, the page is served with `robots: noindex` and left out of the sitemap. The length check lives on the website side.
+- An item is indexable only when its description reaches a **minimum length of 160 characters** — a short label such as "Power Cable" does not count as content. Below that, the page is served with `robots: noindex` and left out of the sitemap. The length check lives on the website side.
 - The moment a real description is added, the next daily revalidation flips the item to indexable automatically. This makes content writing incremental: every description written is a new page in search.
 - Today only 3 items pass 160 characters, so effectively the whole catalogue starts as noindex and grows visible as copy is written.
 
@@ -110,10 +110,7 @@ The backend supplies:
 
 The website side is then built and tested against the fixture, so going live is only setting `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` in Vercel — plus the backend's production promotion of the new catalogue endpoint (the integrations platform itself is already live).
 
-## Open items
-
-1. **Thin-content policy confirmation** — the 160-character rule above follows this repository's conventions but means nearly all 936 item pages start noindexed; Blue Elephant to confirm the rule and the threshold, or choose to keep thin items out of the build entirely.
-
 ## Settled
 
 - **Growth figure: under 2,000 items in two years** (Blue Elephant, 30 November 2026). The single-response design holds; no pagination needed.
+- **Thin content: rendered but noindexed** (Blue Elephant, 30 November 2026). Every item page is built and visible to visitors; it becomes indexable when its description reaches 160 characters, as described under "Thin content and the sitemap".
