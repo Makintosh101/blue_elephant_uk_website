@@ -41,7 +41,9 @@ Things most likely to need a small fix: a TypeScript type the checker is stricte
 
 ## Publish on Vercel
 
-1. In Vercel choose **Add New > Project** and import the GitHub repository. Vercel recognises Next.js; leave the build settings as they are.
+This is done; the project is live at https://blueelephantukwebsite.vercel.app. The full setup, the CLI commands for checking and changing it, and the launch checklist are in `docs/deployment.md`. The short version:
+
+1. In Vercel choose **Add New > Project** and import the GitHub repository. Set **Root Directory** to `blue-elephant-website` and check the **Framework Preset** says Next.js, not "Other".
 2. Under **Settings > Environment Variables** add the values from `.env.example`. Keep `SITE_INDEXABLE` set to `false` until launch.
 3. Every push to `main` now publishes the live site. Every other branch and pull request gets its own private preview link.
 
