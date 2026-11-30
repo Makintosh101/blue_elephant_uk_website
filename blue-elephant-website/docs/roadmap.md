@@ -42,7 +42,7 @@ Decisions needed before phase 3 starts:
 - A working kit list; "Request a quote" moves from `/contact` to the kit list flow (`quotePath` in `src/lib/site.ts`).
 - Catalogue pages join the sitemap automatically.
 
-Waiting on the App team: the endpoint, a read-only key, and an agreed response shape. **Ask for a sample response early** so the website side can be built and tested against it before the real API is live.
+Waiting on the App team: the endpoint, a read-only key, and an agreed response shape. The draft contract both sides build to is `docs/catalogue-api.md`; the next step is a **sample response from the backend developer** so the website side can be built and tested against it before the real API is live.
 
 ## Launch
 
