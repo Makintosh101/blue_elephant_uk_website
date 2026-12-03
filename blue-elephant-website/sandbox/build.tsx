@@ -31,6 +31,10 @@ const views: [id: string, name: string, node: ReactNode][] = [
   ['item', 'Equipment item (example)', <T.ItemTemplate />],
   ['kit-list', 'Kit list and quote request', <T.KitListTemplate />],
   ['about', 'About', <T.AboutTemplate />],
+  ['team', 'About: Team', <T.TeamTemplate />],
+  ['values', "About: What's important to us", <T.ValuesTemplate />],
+  ['guides', 'Guides', <T.GuidesTemplate />],
+  ['guide', 'Guide article (example)', <T.GuideTemplate />],
   ['contact', 'Contact', <T.ContactTemplate />],
   ['simple-page', 'Simple page: Privacy (example)', <T.SimpleTemplate title="Privacy" />],
 ];

@@ -72,3 +72,9 @@ export const kit: KitGroup[] = [
 export const team = [
   { name: '[Name]', role: '[ROLE]' }, { name: '[Name]', role: '[ROLE]' }, { name: '[Name]', role: '[ROLE]' }, { name: '[Name]', role: '[ROLE]' },
 ];
+
+export const guides: Card[] = [
+  { title: '[Guide title]', href: '/guides/example', image: media.screens, label: '[TOPIC]', meta: '[MONTH YEAR]' },
+  { title: '[Guide title]', href: '/guides/example', image: media.hall, label: '[TOPIC]', meta: '[MONTH YEAR]' },
+  { title: '[Guide title]', href: '/guides/example', image: media.gala, label: '[TOPIC]', meta: '[MONTH YEAR]' },
+];

@@ -6,7 +6,7 @@ import { ButtonLink } from '@/components/Button';
 import { CardGrid, Chips, Field, KitList, MetaStrip, PageHero, People, ProductGrid, Prose, Quotes, Section, SpecTable, Split, TileGrid } from '@/components/sections';
 import { HeroIntro } from '@/components/HeroIntro';
 import { SloganBand } from '@/components/SloganBand';
-import { actions, brand, copy, legal, sheetLabel, siteCopy } from '@/lib/brand';
+import { actions, brand, copy, legal, pageLabel, sheetLabel, siteCopy } from '@/lib/brand';
 import { quotePath } from '@/lib/site';
 import * as sample from '@/content/sample';
 
@@ -233,6 +233,68 @@ export function AboutTemplate() {
           <div><h3 className="be-h3">Sustainability</h3><P>[The commitment, with something measurable.]</P></div>
           <div><h3 className="be-h3">Social commitments</h3><P>[The commitment, with something measurable.]</P></div>
         </div>
+      </Section>
+    </>
+  );
+}
+
+export function TeamTemplate() {
+  return (
+    <>
+      <PageHero label="About / Team" title="Our team" lede="[One sentence on the team: its size, experience and how it works.]" image={sample.media.party} />
+      <Section tone="paper" title="Team"><People people={sample.team} /></Section>
+      <Section>
+        <Split title="[Working at Blue Elephant]" image={sample.media.hall}>
+          <P>[Two or three sentences on the crew, the culture and the standards the team holds itself to.]</P>
+          <div className="actions"><ButtonLink href="/careers" variant="outline">{pageLabel('/careers')}</ButtonLink></div>
+        </Split>
+      </Section>
+    </>
+  );
+}
+
+export function ValuesTemplate() {
+  return (
+    <>
+      <PageHero label="About / Values" title="What's important to us" lede="[One sentence on the commitments Blue Elephant makes beyond the show.]" image={sample.media.gala} />
+      <Section>
+        <Split title="Sustainability" image={sample.media.screens}>
+          <P>[The commitment, with something measurable: energy, transport, reuse of kit and materials.]</P>
+          <P>[What has already been done, and what is next, with dates.]</P>
+        </Split>
+        <Split title="Social commitments" image={sample.media.party} flip>
+          <P>[The commitment, with something measurable: training, local hiring, community work.]</P>
+        </Split>
+      </Section>
+      <SloganBand />
+    </>
+  );
+}
+
+export function GuidesTemplate() {
+  return (
+    <>
+      <PageHero label={sheetLabel(1, 'Guides')} title="Guides" lede="[One sentence on what the guides cover: planning events, choosing kit, working with venues.]" />
+      <Section><CardGrid cards={sample.guides} /></Section>
+    </>
+  );
+}
+
+export function GuideTemplate() {
+  return (
+    <>
+      <PageHero label="Guides / [Topic]" title="[Guide title]" lede="[One line on what this guide helps the reader do.]" image={sample.media.screens} />
+      <Section>
+        <Prose>
+          <P>[The opening paragraph: who this guide is for and what it answers.]</P>
+          <h2 className="be-h3">[Section heading]</h2>
+          <P>[Article wording supplied by Blue Elephant. Running text is kept to a comfortable reading width.]</P>
+          <h2 className="be-h3">[Section heading]</h2>
+          <P>[More wording, with practical detail an event organiser can act on.]</P>
+        </Prose>
+      </Section>
+      <Section tone="paper" title="More guides" link={{ href: '/guides', label: 'All guides' }}>
+        <CardGrid cards={sample.guides} />
       </Section>
     </>
   );
