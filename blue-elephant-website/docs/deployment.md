@@ -19,7 +19,8 @@ The domain **blueelephantuk.com** (registered at Bluehost until 2033) has its DN
 
 - `www.blueelephantuk.com` is the main address; the bare domain 308-redirects to it.
 - Until launch, both are attached to the **blue-elephant-holding** project.
-- The DNS zone carries the company's email and verification records, copied from the old Wix DNS before the nameserver switch: five Google Workspace MX records, the SPF record (Google, Zoho, ZeptoMail), the Google DKIM key, DMARC, and four verification TXT records (Google ×2, Miro, Zoho). **Email runs on Google Workspace: treat every MX, SPF, DKIM and DMARC record as production infrastructure. Never delete or edit them without checking with whoever runs email.**
+- The DNS zone carries the company's email and service records, copied from the old Wix DNS before the nameserver switch and audited on the way over: five Google Workspace MX records, the SPF record (Google, Zoho, ZeptoMail), DKIM keys (Google, Zoho ×2, ZeptoMail, Mailgun), DMARC, four verification TXT records (Google ×2, Miro, Zoho), the internal apps `app.` and `assets.` (Google-hosted), `devexpenses.` and `devexpenses-api.` (Cloudflare Pages), `bounce-zem.` (ZeptoMail) and the `mg.` Mailgun records. **Email runs on Google Workspace: treat every MX, SPF, DKIM and DMARC record as production infrastructure. Never delete or edit them without checking with whoever runs email.**
+- Dropped in the move as dead or unused (3 Dec 2026): `imap.`/`pop.`/`smtp.` (target domain no longer exists), `hire.` (old shared-hosting box serving a 404), Mailchimp DKIM (`k2`/`k3`), Wix Ascend/SendGrid marketing records (`s1`/`s2`/`sel1._domainkey`, `sg.`), and `currentmail.` — the company no longer runs mail campaigns.
 - Nameservers: `ns1.vercel-dns.com` and `ns2.vercel-dns.com`, set at Bluehost. Until that switch is made, the domain still points at Wix and none of the Vercel records are live.
 
 ## Launch day: pointing the domain at the real site
@@ -91,3 +92,4 @@ Expect `200`. A `404` with header `x-vercel-error: NOT_FOUND` means no deploymen
 - 30 Nov 2026 — Framework Preset corrected from "Other" to Next.js via the API and production redeployed; first working production deployment.
 - 30 Nov 2026 — `SITE_INDEXABLE` set explicitly to `false`; Node version pinned to 22.x; function region set to London (`lhr1`).
 - 3 Dec 2026 — holding project created and deployed; `blueelephantuk.com` + `www` attached to it; Vercel DNS zone created with all email and verification records; awaiting the nameserver switch at Bluehost.
+- 3 Dec 2026 — full Wix DNS audit from the Wix panel: 10 further live records copied (internal apps, expenses app, Zoho/ZeptoMail/Mailgun email infrastructure); dead and mail-campaign records dropped (see Domains and DNS).
