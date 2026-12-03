@@ -6,38 +6,21 @@ Built with Next.js and TypeScript, hosted on Vercel. All design values and share
 
 ## Status
 
-Design preview. What is here: the project setup, the brand pack as the design system, the header, footer and phone bottom bar, the home page with its intro, and every page template wired to a real address and filled with SAMPLE content (`src/content/sample.ts`). Every page asks search engines not to index it.
+In build. Live and working: the full page set from `docs/site-map.md` (40 pages) on the development site at https://blueelephantukwebsite.vercel.app, filled with SAMPLE content (`src/content/sample.ts`) and `noindex` on every page until launch. The real domain `www.blueelephantuk.com` serves a holding page (`holding/`) and its DNS is managed in Vercel. Favicons, the share card and the Organization/WebSite structured data are in place.
 
-Not done yet: real content, the catalogue connection to the App's API Backend, a working kit list, and forms that send. Forms and filters are for show.
-
-**This project has never been installed or built.** It was written without access to the package registry, so `npm install`, `npm run typecheck` and `npm run build` have not been run. The token build, the brand check, the page layouts at phone and desktop sizes and the home page intro were tested by rendering the real components to plain HTML. Expect to fix a few small things on the first build; see "First build" below.
-
-## First build
-
-Run these in the Codespace, in order, and fix anything reported before pushing to `main`:
-
-```bash
-npm install          # creates package-lock.json; commit it
-npm run typecheck    # TypeScript errors, if any, show here first
-npm run build        # the exact build Vercel will run
-npm run dev          # then look at the site
-```
-
-Things most likely to need a small fix: a TypeScript type the checker is stricter about than expected, and the font setup in `src/app/fonts.ts` if a weight name differs. Paste any error to your AI tool together with `AGENTS.md`.
+Not done yet: real content (phase 3), the catalogue connection to the App's API Backend (phase 4, contract agreed in `docs/catalogue-api.md`), a working kit list, and forms that send. Forms and filters are for show. The plan is `docs/roadmap.md`; deployment and the launch checklist are `docs/deployment.md`.
 
 ## Start in a Codespace
 
-1. Create a new **private** repository on GitHub and push this folder to it.
-2. On the repository page choose **Code > Codespaces > Create codespace on main**. The Codespace installs everything on first start.
-3. In the Codespace terminal:
+1. On the repository page choose **Code > Codespaces > Create codespace on main**. The Codespace installs everything on first start.
+2. In the Codespace terminal:
 
    ```bash
    cp .env.example .env.local
    npm run dev
    ```
 
-4. Open the forwarded port 3000 when prompted. The site reloads as you edit.
-5. Commit the `package-lock.json` file that the first install creates.
+3. Open the forwarded port 3000 when prompted. The site reloads as you edit.
 
 ## Publish on Vercel
 
@@ -79,7 +62,9 @@ brand/                    The design system's source of truth
   build.mjs               Generates the CSS variables from tokens.json
   guidelines/             The written brand rules
   generated/              GENERATED. Resolved values for slides, documents and email
-public/brand/             Logo files
+public/brand/             Logo files, favicons and the share card
+docs/                     The plan: site-map, roadmap, deployment, catalogue API contract
+holding/                  The holding page on the live domain until launch (build.mjs generates it)
 scripts/check-brand.mjs   The automatic brand check
 src/app/                  Pages. One folder per address
 src/components/           Header, footer, buttons, logo, and the page sections (sections.tsx)

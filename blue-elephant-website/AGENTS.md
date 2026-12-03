@@ -27,8 +27,9 @@ Read this file first. It applies to every change in this repository: the Blue El
 | A page | `src/app/<address>/page.tsx` |
 | Layout styles | `src/styles/site.css` (tokens only) |
 | Environment settings | `.env.example`, `src/lib/site.ts` |
+| The holding page on the live domain | `holding/build.mjs`, then `node holding/build.mjs` |
 
-Generated files, never edited by hand: `src/styles/generated/tokens.css`, `brand/generated/tokens.resolved.json`.
+Generated files, never edited by hand: `src/styles/generated/tokens.css`, `brand/generated/tokens.resolved.json`, `holding/index.html`, `holding/coming-soon/index.html`.
 
 For slides, documents and email, use `brand/generated/tokens.resolved.json`: the `office.*` entries for theme colours and the `pt` value inside each `type.*` entry.
 

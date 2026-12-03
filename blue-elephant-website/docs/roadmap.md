@@ -4,7 +4,7 @@ Agreed 30 November 2026. Where the website is, what comes next, and what each st
 
 ## Where we are
 
-Phases 1 and 2 are done: the brand pack is the design system, every page template is built against the agreed site map, and the site is live on Vercel at https://blueelephantukwebsite.vercel.app with SAMPLE content and `noindex` on every page. Pushes to `main` publish automatically; every branch gets a private preview.
+Phases 1 and 2 are done, and the site map is fully built: every agreed address has a real page (40 pages) on the development site at https://blueelephantukwebsite.vercel.app, with SAMPLE content and `noindex` on every page. The real domain serves a holding page and its DNS is managed in Vercel (`docs/deployment.md`). Favicons, the share card and Organization/WebSite structured data are in place. Pushes to `main` publish automatically; every branch gets a private preview.
 
 ## Phase 3 — real content
 
@@ -12,7 +12,7 @@ The templates do not change; the sample content does.
 
 Build work:
 
-- Build the three missing pages: `/about/team`, `/about/values`, and `/guides` with `/guides/<article>` (guides stay out of the menu and sitemap until articles exist).
+- ~~Build the three missing pages: `/about/team`, `/about/values`, and `/guides` with `/guides/<article>`~~ Done, 3 December 2026 (guides stay out of the menu and sitemap until articles exist).
 - Replace `src/content/sample.ts` with real content files.
 - Make the contact and quote forms send (today they are for show).
 - As each page's real content lands: add it to `src/app/sitemap.ts` and remove its `noindex`. Launch readiness is per page, not big bang.
