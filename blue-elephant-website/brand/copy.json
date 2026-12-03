@@ -189,6 +189,7 @@
     "$description": "Wording for the temporary holding page served on the live domain until launch (holding/).",
     "title": "A new website is on its way.",
     "body": "We are building a new home for Blue Elephant. In the meantime, tell us about your event and we will come back to you.",
+    "cta": "New website coming soon",
     "contact-label": "Email us",
     "contact-email": "events@blueelephantuk.com"
   }

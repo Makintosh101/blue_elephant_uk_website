@@ -2,7 +2,7 @@
 
 ## 0.6.1 Holding page wording
 
-- `copy.json`: new `holding.*` section — the title, body line and contact details for the temporary holding page served on the live domain until launch (`holding/`).
+- `copy.json`: new `holding.*` section — the title, body line, button label and contact details for the temporary holding page served on the live domain until launch (`holding/`).
 
 ## 0.6.0 Moved into the website project
 
