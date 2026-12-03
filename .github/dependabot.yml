@@ -1,0 +1,14 @@
+# Keeps the website's dependencies patched. Each update arrives as a pull request
+# with its own Vercel preview deployment to check before merging.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /blue-elephant-website
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      # One combined PR for routine minor/patch bumps; majors and security fixes stay separate.
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 5
