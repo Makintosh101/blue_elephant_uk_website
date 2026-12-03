@@ -84,7 +84,9 @@ Expect `200`. A `404` with header `x-vercel-error: NOT_FOUND` means no deploymen
 
 1. Follow "Launch day" above to move the domain from the holding project to the website project.
 2. Make sure every launched page is in `src/app/sitemap.ts` and no longer `noindex` (see `AGENTS.md`).
-3. Optional, any time: transfer the domain registration from Bluehost to Vercel (team > Domains > Transfer In) so renewal is managed in Vercel too. Needs the domain unlocked at Bluehost and its auth (EPP) code. DNS does not change during the transfer because the nameservers already point at Vercel.
+3. Add `src/app/llms.txt` (served at `/llms.txt`): a plain-text summary of the company and the site's main pages, for AI crawlers. Pointless before launch while the site is noindexed.
+4. Add `BreadcrumbList` JSON-LD to the deep pages (services, markets, work, equipment items) once real content is in place; the `Organization` and `WebSite` blocks already ship in the layout.
+5. Optional, any time: transfer the domain registration from Bluehost to Vercel (team > Domains > Transfer In) so renewal is managed in Vercel too. Needs the domain unlocked at Bluehost and its auth (EPP) code. DNS does not change during the transfer because the nameservers already point at Vercel.
 
 ## Change log
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.3 Share card
+
+- New asset `public/brand/og.png` (1200 × 630): the white-name logo on the darkest surface with the full-strength slide grid, used as the default share image for social links and AI citation cards. Generated from tokens; regenerate if the logo or dark surface changes.
+
 ## 0.6.2 Favicon marks
 
 - New logo assets in `public/brand/`: `icon.png` (the elephant mark alone, square, for browser tabs) and `icon-dev.png` (the same mark in `color.state.danger` red, shown only on pre-launch deployments so development tabs are unmistakable; never used publicly).
