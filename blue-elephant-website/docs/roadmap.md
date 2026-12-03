@@ -32,7 +32,7 @@ Anything not yet supplied appears on the page as `[IN SQUARE BRACKETS, CAPITALS]
 
 Decisions needed before phase 3 starts:
 
-1. **Form destination.** Where do contact and quote submissions go: an email service or the App's backend? This is the one place a new dependency may be justified; decide before building.
+1. **Form destination.** Where do contact and quote submissions go: an email service or the App's backend? This is the one place a new dependency may be justified; decide before building. Spam protection is decided with it: a honeypot field and server-side validation first, and Cloudflare Turnstile (cookieless) if a challenge proves necessary — never Google reCAPTCHA, which would force a consent banner.
 2. **Legal text.** Who writes and approves privacy, terms and cookies.
 3. **Guides.** First topics, or park the section.
 
