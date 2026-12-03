@@ -34,6 +34,7 @@ const label = t('type.label');
 
 const head = (robots) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="${t('color.surface.darkest')}">
 <title>${brand.name} — ${brand.slogan}</title>
 <meta name="description" content="${site.description}">
 ${robots}
