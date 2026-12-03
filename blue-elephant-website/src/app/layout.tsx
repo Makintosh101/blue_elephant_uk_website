@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics } from '@vercel/analytics/next';
 import { MenuAutoClose } from '@/components/MenuAutoClose';
 import { MobileBar } from '@/components/MobileBar';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteFooter />
         <MobileBar />
         <MenuAutoClose />
+        <Analytics />
       </body>
     </html>
   );
