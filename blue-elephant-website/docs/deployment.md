@@ -9,8 +9,29 @@ How this website reaches the internet, how to check or change the Vercel setup f
 - **Root Directory** `blue-elephant-website` — the app lives in a subfolder, so Vercel must be pointed at it. If this is ever blank, builds "succeed" but serve nothing.
 - **Framework Preset** Next.js. This must stay set by hand: the project was first linked when `main` held only a README, so Vercel guessed "Other" and served the `public/` folder as a static site — every page 404ed while the dashboard showed green. Fixed on 30 November 2026.
 - **Production Branch** `main`.
-- **Production address** https://blueelephantukwebsite.vercel.app until a custom domain is added.
+- **Production address** https://blueelephantukwebsite.vercel.app until launch; the real domain is on the holding project until then (see Domains and DNS).
 - The build Vercel runs is exactly `npm run build`, which runs the token build and the brand check first (`prebuild` in `package.json`). If `check:brand` fails, the deployment fails; fix the cause, never the check.
+- A second project, **blue-elephant-holding** (Root Directory `blue-elephant-website/holding`, no framework), serves the static holding page from the same repository. Its builds are skipped unless `holding/` changed. Regenerate the page with `node holding/build.mjs` after brand changes.
+
+## Domains and DNS
+
+The domain **blueelephantuk.com** (registered at Bluehost until 2033) has its DNS managed in Vercel: team > Domains > blueelephantuk.com. Set up on 3 December 2026.
+
+- `www.blueelephantuk.com` is the main address; the bare domain 308-redirects to it.
+- Until launch, both are attached to the **blue-elephant-holding** project.
+- The DNS zone carries the company's email and verification records, copied from the old Wix DNS before the nameserver switch: five Google Workspace MX records, the SPF record (Google, Zoho, ZeptoMail), the Google DKIM key, DMARC, and four verification TXT records (Google ×2, Miro, Zoho). **Email runs on Google Workspace: treat every MX, SPF, DKIM and DMARC record as production infrastructure. Never delete or edit them without checking with whoever runs email.**
+- Nameservers: `ns1.vercel-dns.com` and `ns2.vercel-dns.com`, set at Bluehost. Until that switch is made, the domain still points at Wix and none of the Vercel records are live.
+
+## Launch day: pointing the domain at the real site
+
+The switch takes under a minute and needs no DNS changes:
+
+1. In Vercel, open **blue-elephant-holding > Settings > Domains** and remove `www.blueelephantuk.com` and `blueelephantuk.com`.
+2. Open **blue_elephant_uk_website > Settings > Domains** and add `www.blueelephantuk.com`, then `blueelephantuk.com` with "Redirect to www.blueelephantuk.com".
+3. Set `SITE_URL=https://www.blueelephantuk.com` and `SITE_INDEXABLE=true` on Production, and redeploy.
+4. Check `https://www.blueelephantuk.com` serves the site, the bare domain redirects, and `/sitemap.xml` uses the real address.
+
+The holding project is kept (unlinked from the domain) in case it is ever needed again.
 
 ## Environment variables
 
@@ -60,13 +81,13 @@ Expect `200`. A `404` with header `x-vercel-error: NOT_FOUND` means no deploymen
 
 ## Before launch
 
-1. Add the custom domain under Project > Settings > Domains.
-2. Set `SITE_URL` on Production to that address.
-3. Set `SITE_INDEXABLE=true` on Production only.
-4. Make sure every launched page is in `src/app/sitemap.ts` and no longer `noindex` (see `AGENTS.md`).
-5. Align the project Node version (Settings > General) with `.nvmrc` (currently 22) so Vercel and local builds match.
+1. Follow "Launch day" above to move the domain from the holding project to the website project.
+2. Make sure every launched page is in `src/app/sitemap.ts` and no longer `noindex` (see `AGENTS.md`).
+3. Optional, any time: transfer the domain registration from Bluehost to Vercel (team > Domains > Transfer In) so renewal is managed in Vercel too. Needs the domain unlocked at Bluehost and its auth (EPP) code. DNS does not change during the transfer because the nameservers already point at Vercel.
 
 ## Change log
 
 - 30 Nov 2026 — project linked; Root Directory set to `blue-elephant-website`; environment variables added; `first-build` merged to `main`.
 - 30 Nov 2026 — Framework Preset corrected from "Other" to Next.js via the API and production redeployed; first working production deployment.
+- 30 Nov 2026 — `SITE_INDEXABLE` set explicitly to `false`; Node version pinned to 22.x; function region set to London (`lhr1`).
+- 3 Dec 2026 — holding project created and deployed; `blueelephantuk.com` + `www` attached to it; Vercel DNS zone created with all email and verification records; awaiting the nameserver switch at Bluehost.
