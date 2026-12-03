@@ -37,6 +37,8 @@ const head = (robots) => `<meta charset="utf-8">
 <title>${brand.name} — ${brand.slogan}</title>
 <meta name="description" content="${site.description}">
 ${robots}
+<link rel="icon" type="image/png" href="/brand/icon.png">
+<link rel="apple-touch-icon" href="/brand/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">`;
@@ -183,6 +185,7 @@ writeFileSync(join(HERE, 'coming-soon/index.html'), comingSoonHtml);
 mkdirSync(join(HERE, 'brand'), { recursive: true });
 copyFileSync(join(ROOT, 'public/brand/logo-ink-name.png'), join(HERE, 'brand/logo-ink-name.png'));
 copyFileSync(join(ROOT, 'public/brand/logo-white-name.png'), join(HERE, 'brand/logo-white-name.png'));
+copyFileSync(join(ROOT, 'public/brand/icon.png'), join(HERE, 'brand/icon.png'));
 mkdirSync(join(HERE, 'media'), { recursive: true });
 copyFileSync(join(ROOT, 'public/media/be-hero-loop.mp4'), join(HERE, 'media/be-hero-loop.mp4'));
 copyFileSync(join(ROOT, 'public/media/be-hero-poster.jpg'), join(HERE, 'media/be-hero-poster.jpg'));

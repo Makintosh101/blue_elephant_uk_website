@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 Favicon marks
+
+- New logo assets in `public/brand/`: `icon.png` (the elephant mark alone, square, for browser tabs) and `icon-dev.png` (the same mark in `color.state.danger` red, shown only on pre-launch deployments so development tabs are unmistakable; never used publicly).
+
 ## 0.6.1 Holding page wording
 
 - `copy.json`: new `holding.*` section — the title, body line, button label and contact details for the temporary holding page served on the live domain until launch (`holding/`).

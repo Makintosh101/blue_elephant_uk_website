@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   description: siteCopy.description,
   applicationName: brand.name,
   openGraph: { type: 'website', siteName: brand.name, locale: 'en_GB', title: brand.name, description: siteCopy.description },
+  // The red mark distinguishes pre-launch tabs; the real mark takes over when the site goes indexable at launch.
+  icons: { icon: siteIndexable ? '/brand/icon.png' : '/brand/icon-dev.png', apple: siteIndexable ? '/brand/icon.png' : '/brand/icon-dev.png' },
   robots: siteIndexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
