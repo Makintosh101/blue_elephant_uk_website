@@ -21,5 +21,5 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const item = find(slug);
   if (!item) notFound();
-  return <DetailTemplate kind="Market" name={item.label} image={sample.media.hall} />;
+  return <DetailTemplate kind="Market" name={item.label} image={sample.marketImages[item.label] ?? sample.media.hall} />;
 }

@@ -22,21 +22,63 @@ export const markets: Tile[] = brand.sectors.map((label) => ({ label, href: `/ma
 export const media = {
   loop: '/media/be-hero-loop.mp4', poster: '/media/be-hero-poster.jpg',
   party: '/media/event-after-party.jpg', hall: '/media/event-blue-hall.jpg', gala: '/media/event-gala-dinner.jpg', screens: '/media/event-three-screens.jpg',
+  /* Real production photography, added December 2026. Blue Elephant has confirmed the right to showcase this client work. */
+  billie: '/media/event-billie-eilish.webp',
+  liveMusic: '/media/event-live-music.webp',
+  audi: '/media/event-audi.webp',
+  amy: '/media/event-amy-winehouse.webp',
+  cop28: '/media/event-cop28.webp',
+  nike: '/media/event-nike.webp',
+  dior1: '/media/event-dior-1.webp',
+  dior2: '/media/event-dior-2.webp',
+  glenlivet: '/media/event-glenlivet.webp',
+  xerocon: '/media/event-xerocon.webp',
+  monday: '/media/event-monday.webp',
+  softcat: '/media/event-softcat.webp',
+  boomi: '/media/event-boomi.webp',
+  webflow: '/media/event-webflow.webp',
+  channel: '/media/event-channel.webp',
+  toyota: '/media/event-toyota.webp',
+  projectionMapping: '/media/event-projection-mapping.webp',
+  camera: '/media/crew-camera.webp',
+  audioConsole: '/media/crew-audio-console.webp',
+  speakers: '/media/kit-l-acoustics.webp',
+};
+
+/* The hero image each service and market page shows, from the photo library above. */
+export const serviceImages: Record<string, string> = {
+  Audio: media.audioConsole,
+  Video: media.projectionMapping,
+  Lighting: media.liveMusic,
+  Scenic: media.dior2,
+  Rigging: media.billie,
+  Power: media.xerocon,
+  Broadcast: media.camera,
+};
+export const marketImages: Record<string, string> = {
+  'Corporate & Conference': media.cop28,
+  'Exhibition & Trade Show': media.webflow,
+  'Sports': media.audi,
+  'Fashion': media.dior1,
+  'Brand Activation & Product Launches': media.nike,
+  'Live Music': media.liveMusic,
+  'Walk Through Experiences': media.amy,
+  'Virtual Production': media.projectionMapping,
 };
 
 export const projects: Card[] = [
-  { title: '[Project name]', href: '/work/example', image: media.hall, label: 'Corporate & Conference', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: '[Project name]', href: '/work/example', image: media.gala, label: 'Brand Activation & Product Launches', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: '[Project name]', href: '/work/example', image: media.screens, label: 'Corporate & Conference', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: '[Project name]', href: '/work/example', image: media.party, label: 'Live Music', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: '[Project name]', href: '/work/example', image: media.poster, label: 'Exhibition & Trade Show', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: '[Project name]', href: '/work/example', image: media.hall, label: 'Sports', meta: '[VENUE] / [MONTH YEAR]' },
+  { title: '[Project name]', href: '/work/example', image: media.billie, label: 'Brand Activation & Product Launches', meta: '[VENUE] / [MONTH YEAR]' },
+  { title: '[Project name]', href: '/work/example', image: media.cop28, label: 'Corporate & Conference', meta: '[VENUE] / [MONTH YEAR]' },
+  { title: '[Project name]', href: '/work/example', image: media.liveMusic, label: 'Live Music', meta: '[VENUE] / [MONTH YEAR]' },
+  { title: '[Project name]', href: '/work/example', image: media.amy, label: 'Walk Through Experiences', meta: '[VENUE] / [MONTH YEAR]' },
+  { title: '[Project name]', href: '/work/example', image: media.dior2, label: 'Fashion', meta: '[VENUE] / [MONTH YEAR]' },
+  { title: '[Project name]', href: '/work/example', image: media.xerocon, label: 'Corporate & Conference', meta: '[VENUE] / [MONTH YEAR]' },
 ];
 
 export const venues: Card[] = [
+  { title: '[Venue name]', href: '/venues/example', image: media.glenlivet, label: '[CITY]', meta: '[N] ROOMS / UP TO [N] GUESTS' },
+  { title: '[Venue name]', href: '/venues/example', image: media.audi, label: '[CITY]', meta: '[N] ROOMS / UP TO [N] GUESTS' },
   { title: '[Venue name]', href: '/venues/example', image: media.gala, label: '[CITY]', meta: '[N] ROOMS / UP TO [N] GUESTS' },
-  { title: '[Venue name]', href: '/venues/example', image: media.screens, label: '[CITY]', meta: '[N] ROOMS / UP TO [N] GUESTS' },
-  { title: '[Venue name]', href: '/venues/example', image: media.hall, label: '[CITY]', meta: '[N] ROOMS / UP TO [N] GUESTS' },
 ];
 
 export const quotes = [

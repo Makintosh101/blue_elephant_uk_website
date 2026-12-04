@@ -99,7 +99,7 @@ export function WorkTemplate() {
 export function ProjectTemplate() {
   return (
     <>
-      <PageHero label="Work / Corporate & Conference" title="[Project name]" lede="[One line about the result.]" image={sample.media.hall} />
+      <PageHero label="Work / Corporate & Conference" title="[Project name]" lede="[One line about the result.]" image={sample.media.cop28} />
       <Section>
         <MetaStrip cells={[['Client', '[CLIENT]'], ['Venue', '[VENUE]'], ['Date', '[MONTH YEAR]'], ['Audience', '[N]']]} />
         <div className="cols">
