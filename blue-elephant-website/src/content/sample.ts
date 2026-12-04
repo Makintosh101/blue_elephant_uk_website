@@ -40,6 +40,12 @@ export const media = {
   channel: '/media/event-channel.webp',
   toyota: '/media/event-toyota.webp',
   projectionMapping: '/media/event-projection-mapping.webp',
+  profound1: '/media/event-profound-1.webp',
+  profound2: '/media/event-profound-2.webp',
+  profound3: '/media/event-profound-3.webp',
+  profound4: '/media/event-profound-4.webp',
+  profound5: '/media/event-profound-5.webp',
+  profound6: '/media/event-profound-6.webp',
   camera: '/media/crew-camera.webp',
   audioConsole: '/media/crew-audio-console.webp',
   speakers: '/media/kit-l-acoustics.webp',
@@ -73,6 +79,7 @@ export const projects: Card[] = [
   { title: 'Amy Winehouse', href: '/work/example', image: media.amy, label: 'Walk Through Experiences', meta: '[VENUE] / [MONTH YEAR]' },
   { title: 'Dior Sauvage', href: '/work/example', image: media.dior2, label: 'Fashion', meta: '[VENUE] / [MONTH YEAR]' },
   { title: 'XeroCon', href: '/work/example', image: media.xerocon, label: 'Corporate & Conference', meta: '[VENUE] / [MONTH YEAR]' },
+  { title: 'Profound — Zero Click London', href: '/work/example', image: media.profound5, label: 'Corporate & Conference', meta: 'Tobacco Dock, London / [MONTH YEAR]' },
 ];
 
 export const venues: Card[] = [
