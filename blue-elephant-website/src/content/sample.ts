@@ -15,9 +15,12 @@ const serviceText: Record<string, string> = {
   Rigging: 'Safe points, truss and motors, planned and certified.',
   Power: 'Distribution and backup sized for the show.',
   Broadcast: 'Streaming and hybrid events with a broadcast look.',
+  'Development & Innovation': '[ONE LINE ON DEVELOPMENT & INNOVATION.]',
 };
 export type TileList = Tile[];
 export const services: Tile[] = brand.disciplines.map((label) => ({ label, href: `/services/${slug(label)}`, text: serviceText[label] }));
+/* Equipment hire filters until the catalogue API supplies its categories. Development & Innovation is a service, not a hire category. */
+export const hireCategories = brand.disciplines.filter((label) => label !== 'Development & Innovation');
 export const markets: Tile[] = brand.sectors.map((label) => ({ label, href: `/markets/${slug(label)}` }));
 
 export const media = {
@@ -61,6 +64,7 @@ export const serviceImages: Record<string, string> = {
   Rigging: media.billie,
   Power: media.xerocon,
   Broadcast: media.camera,
+  'Development & Innovation': '/media/projects/cop28/05-rack-front.webp',
 };
 export const marketImages: Record<string, string> = {
   'Corporate & Conference': media.cop28,

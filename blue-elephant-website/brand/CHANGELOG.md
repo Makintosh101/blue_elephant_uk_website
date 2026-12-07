@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 Development & Innovation
+
+- `copy.json`: new eighth discipline, `Development & Innovation`, in `brand.disciplines`. It is a service, with a page at `/services/development-innovation`, but not an equipment hire category.
+
 ## 0.6.3 Share card
 
 - New asset `public/brand/og.png` (1200 × 630): the white-name logo on the darkest surface with the full-strength slide grid, used as the default share image for social links and AI citation cards. Generated from tokens; regenerate if the logo or dark surface changes.
