@@ -71,3 +71,51 @@ test('work links resolve; unknown projects 404; drafts stay out of the sitemap',
   const xml = await sitemap.text();
   for (const { slug } of cases) assert.ok(!xml.includes(`/work/${slug}`));
 });
+
+const venuePages = [
+  { slug: 'somerset-house', spaces: ['Portico Rooms', 'Edmond J. Safra Fountain Court', 'Embankment Galleries'], hidden: 'River Terrace', work: [] },
+  { slug: 'copper-box-arena', spaces: ['Main arena'], work: ['zuffa-boxing-london', 'first-tech-challenge-uk', 'uts-london'] },
+  { slug: 'olympia-london', spaces: ['Grand Hall'], work: ['xerocon'] },
+  { slug: 'excel-london', spaces: [], work: ['monday-com'] },
+];
+
+for (const venue of venuePages) {
+  test(`/venues/${venue.slug} lists its spaces and links both ways with its productions`, async () => {
+    const response = await fetch(`${base}/venues/${venue.slug}`);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+    assert.match(html, /name="robots" content="noindex, nofollow"/);
+    assert.match(html, new RegExp(`rel="canonical" href="[^"]*/venues/${venue.slug}"`));
+    for (const space of venue.spaces) assert.ok(html.includes(`>${space}</h3>`), space);
+    if (venue.hidden) assert.ok(!html.includes(venue.hidden), `${venue.hidden} has no job yet`);
+    assert.doesNotMatch(html, /drive\.google\.com|docs\.google\.com|\[[A-Z][A-Z ,./]+\]/);
+    for (const slug of venue.work) {
+      assert.ok(html.includes(`href="/work/${slug}"`), slug);
+      const project = await (await fetch(`${base}/work/${slug}`)).text();
+      assert.ok(project.includes(`href="/venues/${venue.slug}"`), `${slug} links back to its venue`);
+    }
+    for (const [, src] of html.matchAll(/<img[^>]+src="(\/media\/(?:venues|projects)\/[^"]+)"/g)) {
+      const image = await fetch(`${base}${src}`);
+      assert.equal(image.status, 200, src);
+      await image.arrayBuffer();
+    }
+  });
+}
+
+test('venue index links each venue; unknown venues 404; venue pages stay out of the sitemap', async () => {
+  const [index, example, missing, sitemap] = await Promise.all([
+    fetch(`${base}/venues`),
+    fetch(`${base}/venues/example`),
+    fetch(`${base}/venues/unknown-venue`),
+    fetch(`${base}/sitemap.xml`),
+  ]);
+  assert.equal(index.status, 200);
+  const html = await index.text();
+  for (const { slug } of venuePages) assert.ok(html.includes(`href="/venues/${slug}"`), slug);
+  assert.ok(html.indexOf('/venues/somerset-house') < html.indexOf('/venues/olympia-london'), 'Venue partners come first');
+  assert.equal(example.status, 200);
+  assert.equal(missing.status, 404);
+  const xml = await sitemap.text();
+  for (const { slug } of venuePages) assert.ok(!xml.includes(`/venues/${slug}`));
+});

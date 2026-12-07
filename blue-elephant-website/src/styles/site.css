@@ -122,6 +122,7 @@ html[data-intro] [data-reveal].is-in { opacity: 1; }
 .cards, .quotes { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--be-layout-column-min)), 1fr)); }
 .card { display: flex; flex-direction: column; height: 100%; background: var(--be-color-surface-card); color: var(--be-color-text-primary); text-decoration: none; border: var(--be-shape-border) solid var(--be-color-border-strong); border-radius: var(--be-shape-radius); }
 .card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: var(--be-shape-border) solid var(--be-color-border-strong); }
+.card-plate { display: block; aspect-ratio: 16 / 10; border-bottom: var(--be-shape-border) solid var(--be-color-border-strong); }
 .card-body { display: flex; flex-direction: column; gap: var(--be-space-2); padding: var(--be-space-5); }
 .card .be-data { color: var(--be-color-text-muted); }
 
@@ -149,6 +150,13 @@ html[data-intro] [data-reveal].is-in { opacity: 1; }
 .project-equipment { overflow-wrap: anywhere; }
 .project-equipment caption { text-align: left; padding-bottom: var(--be-space-5); }
 .project-equipment td { vertical-align: top; }
+
+/* Venue pages: each space beside the jobs delivered in it --------------------- */
+.venue-space { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--be-space-6) var(--be-space-14); padding-top: var(--be-space-6); border-top: var(--be-shape-border-strong) solid var(--be-color-border-strong); }
+.venue-jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--be-space-10); min-width: 0; }
+.venue-jobs > li { display: flex; flex-direction: column; gap: var(--be-space-3); min-width: 0; }
+.venue-jobs > li > .be-data { color: var(--be-color-text-muted); }
+.venue-jobs .project-gallery { margin-top: var(--be-space-3); }
 
 /* Filter chips --------------------------------------------------------------- */
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--be-space-2); }
@@ -236,6 +244,7 @@ textarea.be-field { padding-block: var(--be-space-3); line-height: var(--be-type
 /* Above breakpoint md: a flipped split puts the photo first. */
 @media (min-width: 761px) {
   .split--flip .split-text { order: 2; }
+  .venue-space { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
 
 /* Below breakpoint md: phone layout. */

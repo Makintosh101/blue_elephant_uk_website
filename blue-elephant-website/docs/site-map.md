@@ -11,7 +11,7 @@ Six links, in this order, then two buttons.
 | Services | `/services` | `/services/audio`, `video`, `lighting`, `scenic`, `rigging`, `power`, `broadcast` | Seven services, one page each |
 | Markets | `/markets` | `/markets/corporate-conference`, `exhibition-trade-show`, `sports`, `fashion`, `brand-activation-product-launches`, `live-music`, `walk-through-experiences`, `virtual-production` | Eight markets, one page each |
 | Work | `/work` | `/work/<project>` | Filterable grid; one page per project, tagged by market and service |
-| Venues | `/venues` | `/venues/<venue>` | Index explains the venue service offering and lists partners; one page per partner venue. Page heading: Venue Services & Partners |
+| Venues | `/venues` | `/venues/<venue>` | Index explains the venue service offering and lists partners first, then other venues we have worked in; one page per venue with at least one job, listing the spaces used and the productions there. Page heading: Venue Services & Partners |
 | Equipment hire | `/equipment` | `/equipment/<category>`, `/equipment/<category>/<item>`, `/equipment/kit-list`, `/equipment/ex-hire` | Catalogue from the App's API Backend, refreshed daily. No prices, no login. Ex-hire sales sits here, not in the top menu |
 | About | `/about` | `/about/team`, `/about/values` | `values` is "What's important to us", including sustainability and social commitments |
 

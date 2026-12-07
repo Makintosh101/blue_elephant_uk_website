@@ -28,6 +28,9 @@ export type Project = {
   services: string[];
   client: string;
   venue: string;
+  // Links the project to its venue page in venues.ts, and to the spaces it used there.
+  venueSlug?: string;
+  spaces?: string[];
   date: string;
   audience: string;
   brief: string;
@@ -35,6 +38,8 @@ export type Project = {
   facts: [string, string][];
   highlights?: { title: string; text: string }[];
   equipment?: { name: string; quantity: string; role: string }[];
+  // Qualifies the equipment figures, e.g. quoted allocations rather than delivered quantities.
+  equipmentNote?: string;
   photos?: ProjectPhoto[];
   galleryNote?: string;
   film?: ProjectFilm;
@@ -53,6 +58,8 @@ export const previewProjects: Project[] = [
     services: ['Audio', 'Video', 'Lighting', 'Scenic', 'Rigging'],
     client: 'Yellow Fish Event Management Ltd',
     venue: 'Magazine London, London',
+    venueSlug: 'magazine-london',
+    spaces: ['space-2'],
     date: '22 October 2026',
     audience: 'More than 1,000 attendees, as reported by Profound',
     brief: 'Profound’s Zero Click conference needed a main stage for talks and panels, an LED entrance tunnel and a way to cue speakers before they went on stage. The production had one load-in day, with rehearsals that afternoon.',
@@ -108,6 +115,7 @@ export const previewProjects: Project[] = [
     services: ['Broadcast', 'Video', 'Audio'],
     client: 'Identity Global',
     venue: 'Dubai Exhibition Centre, Expo City Dubai',
+    venueSlug: 'dubai-exhibition-centre',
     date: 'November–December 2023',
     audience: '83,884 in-person and 2,089 virtual delegates across the summit',
     brief: 'Building on our hybrid engineering work at COP26 in Glasgow, we provided the complete hybrid participation and streaming service for the COP28 Blue Zone negotiation spaces. Delegates needed to contribute remotely, hear the correct interpretation and follow the discussion as it moved between speakers and presentation material.',
@@ -155,6 +163,208 @@ export const previewProjects: Project[] = [
       duration: '1:02',
     },
   },
+  {
+    slug: 'zuffa-boxing-london',
+    title: 'Zuffa Boxing 12',
+    pageTitle: 'Zuffa Boxing 12 at Copper Box Arena | Blue Elephant',
+    summary: 'Blue Elephant extended the flown rig at Copper Box Arena for Zuffa Boxing, adding lighting and angled LED displays before handing over to the show operators.',
+    market: 'Sports',
+    services: ['Lighting', 'Video', 'Rigging'],
+    client: '',
+    venue: 'Copper Box Arena, London',
+    venueSlug: 'copper-box-arena',
+    spaces: ['main-arena'],
+    date: '7 November 2026',
+    audience: '',
+    brief: 'Zuffa’s production team brought its lighting and video designs to Copper Box Arena. Our role was to implement those designs around the permanent flown equipment and prepare the rig for their operators.',
+    delivered: 'We installed additional LED video wall at 45° beneath the central four-sided display and supplemented the house lighting rig. We worked alongside Zuffa’s lighting, audio and video operators, then handed the installed rig to Zuffa’s production partner for the show.',
+    facts: [
+      ['Additional moving-head fixtures', '150'],
+      ['Angle of the additional LED wall', '45°'],
+    ],
+    highlights: [
+      {
+        title: 'Additional lighting and angled LED',
+        text: 'Blue Elephant added 150 moving-head fixtures to the house lighting rig. The wider lighting package included Ayrton Rivale, Martin MAC Viper XIP, CHAUVET onAir Panel, Robe LEDPointe, Robe iFORTE LTX WB, CHAUVET Nexus 4×4, Astera AX5, Robe Spiider and CHAUVET STRIKE V fixtures.',
+      },
+    ],
+  },
+  {
+    slug: 'xerocon',
+    title: 'Xerocon London 2026',
+    pageTitle: 'Xerocon London 2026 at Olympia London | Blue Elephant',
+    summary: 'Blue Elephant delivered technical production for INVNT at Xerocon London, covering the main plenary, breakout stages and Expo at Olympia London.',
+    market: 'Corporate & Conference',
+    services: ['Audio', 'Video', 'Lighting', 'Scenic', 'Rigging', 'Power', 'Broadcast'],
+    client: 'INVNT UK Ltd',
+    venue: 'Olympia London, London',
+    venueSlug: 'olympia-london',
+    spaces: ['grand-hall'],
+    date: 'July 2026',
+    audience: '',
+    brief: 'INVNT brought us in to deliver the technical production for Xerocon. The event design called for a plenary that could divide into breakout stages, alongside two Spotlight Stages and a Partner Stage in the Grand Hall.',
+    delivered: 'We ran screen management across the plenary and breakout configurations on five Barco E2 processors and recorded 20 channels of 4K video on three of our eight-channel Blackmagic Design HyperDeck racks. Our audio team used Sennheiser Spectera across the event, giving the band both a microphone input and an in-ear monitor feed through a single beltpack per performer.',
+    facts: [
+      ['Crew calls', '410'],
+      ['d&b audiotechnik cabinets', '96'],
+      ['Riedel Bolero positions', '100'],
+      ['4K recording channels used', '20'],
+    ],
+    highlights: [
+      {
+        title: 'Playback and screen control',
+        text: 'The plenary playback package called for seven Disguise EX 2C media servers. An eighth server was allocated to previsualisation so the team could check the screen content with the agency before arriving on site. Five Barco E2 processors handled screen management across the main plenary and its breakout configurations, with two for the plenary, two for the breakout package and one for Breakout 4.',
+      },
+      {
+        title: 'Crew',
+        text: 'The two main crew schedules list 410 crew calls across pre-production and the plenary and breakout work. Those included 24 Disguise programming calls and 23 Barco programming calls, covering both preparation and on-site work.',
+      },
+    ],
+    equipment: [
+      { name: 'Ayrton Rivale', quantity: '36 fixtures', role: 'Ceiling lighting used 12 twin kits (24 fixtures) to pick out the white-clad sections, and the mirror ball had 6 twin kits (12 fixtures).' },
+      { name: 'CHAUVET Professional STRIKE V', quantity: '60 fixtures', role: 'Hybrid strobe and wash fixtures in the plenary.' },
+      { name: 'Martin MAC Aura XIP', quantity: '60 fixtures', role: 'Plenary lighting.' },
+      { name: 'Robe iFORTE LTX', quantity: '6 fixtures', role: 'Followspots, operated from 3 GroundControl base stations.' },
+      { name: 'Sennheiser Spectera', quantity: 'Event-wide', role: 'Wireless microphones and in-ear monitoring across the plenary, breakouts, band and Expo stages.' },
+      { name: 'd&b audiotechnik PA', quantity: '96 cabinets', role: 'Plenary: 40 Y8 array cabinets, 18 E8 fills and 18 VG subwoofers. Grand Hall: 16 T10 cabinets and 4 B4 subwoofers.' },
+      { name: 'Riedel Bolero', quantity: '100 wireless positions', role: 'Production communications, with 12 antennas specified across the site.' },
+      { name: 'Panasonic AK-HC3900', quantity: '4 camera channels', role: 'Broadcast cameras with Canon CJ45 lenses, feeding a Ross Video UHD portable production unit.' },
+      { name: 'Panasonic AW-UE160', quantity: '1 PTZ camera', role: 'Fed the same Ross Video production unit.' },
+      { name: 'Blackmagic Design 8K HyperDeck record system', quantity: '3 racks', role: '24 channels of 4K recording capacity, of which 20 were used on this project.' },
+      { name: 'Disguise EX 2C', quantity: '8 servers', role: 'Seven for plenary playback and one for previsualisation.' },
+      { name: 'Barco E2', quantity: '5 processors', role: 'Screen management: two for the plenary, two for the breakout package and one for Breakout 4.' },
+      { name: 'Plenary truss', quantity: '203 m', role: 'Main truss in three runs of 66 m, 66 m and 71 m, with 45 venue top points.' },
+      { name: '32 A three-phase power distribution', quantity: '8 units', role: 'Grand Hall exhibition power, each unit with twelve 16 A outlets.' },
+    ],
+    equipmentNote: 'Most quantities are the equipment allocated to the production. The Sennheiser Spectera system, the five Barco E2 processors and the 20 recording channels are as delivered.',
+    photos: [
+      { src: '/media/event-xerocon.webp', width: 1800, height: 1013, caption: 'A full audience faces the long plenary stage and LED wall, beneath flown lighting, loudspeakers and fabric drapes in the glass-roofed hall.', main: true },
+    ],
+  },
+  {
+    slug: 'first-tech-challenge-uk',
+    title: 'FIRST Tech Challenge UK Championship',
+    pageTitle: 'FIRST Tech Challenge UK Championship at Copper Box Arena | Blue Elephant',
+    summary: 'Blue Elephant combined a six-camera production system, two LED walls and floor-level sound for the FIRST Tech Challenge UK Championship at Copper Box Arena.',
+    market: 'Corporate & Conference',
+    services: ['Audio', 'Video', 'Scenic', 'Broadcast'],
+    client: '',
+    venue: 'Copper Box Arena, London',
+    venueSlug: 'copper-box-arena',
+    spaces: ['main-arena'],
+    date: '2024–25 and 2025–26 seasons',
+    audience: '',
+    brief: 'Teams needed space to build, test and prepare their robots before competing. The two-day event divided the arena floor between the competition fields and the team preparation area.',
+    delivered: 'We installed a 4 m-high central set with two integrated 5 m × 3 m LED walls, wrapped in a single continuous canvas print. The championship also used the house four-sided display, with additional sound coverage focused on the stage and arena floor.',
+    facts: [
+      ['Camera channels', '6'],
+      ['LED walls in the set', '2 × 5 m × 3 m'],
+      ['Central set height', '4 m'],
+      ['Championship seasons', '2'],
+    ],
+    highlights: [
+      {
+        title: 'Following the robots from the corners and the floor',
+        text: 'Our six-channel Ross Video portable production unit (PPU) took feeds from six Blackmagic Design cameras. Four long-lens cameras covered the competition from the arena corners. Two wireless cameras roamed the floor for close-ups of the robots in action.',
+      },
+    ],
+    equipment: [
+      { name: 'LED walls', quantity: '2, each 5 m × 3 m', role: 'Built into the 4 m-high printed set.' },
+      { name: 'Additional d&b audiotechnik loudspeakers', quantity: '16 in 2026', role: 'Extended coverage from the house system into the stage and floor areas.' },
+      { name: 'Sennheiser Spectera', quantity: 'Around 20 ways', role: 'Wireless microphones and in-ear monitoring. Presenters could send headset audio and receive their monitor feed through one beltpack.' },
+      { name: 'Ross Video PPU with Blackmagic Design cameras', quantity: '6 channels', role: 'Four long-lens positions and two wireless roaming cameras.' },
+      { name: 'Riedel Bolero', quantity: '20 ways', role: 'Connected technical departments and the client team on intercom.' },
+    ],
+    equipmentNote: 'The championship returned for two seasons. The loudspeaker count is for 2026.',
+  },
+  {
+    slug: 'monday-com',
+    title: 'monday.com Global Sales Kick Off',
+    pageTitle: 'monday.com Global Sales Kick Off at ExCeL London | Blue Elephant',
+    summary: 'Blue Elephant delivered technical production for ACA Live at monday.com’s London sales kick-off, from main-stage LED playback to the broadcast link to New York.',
+    market: 'Corporate & Conference',
+    services: ['Audio', 'Video', 'Lighting', 'Scenic', 'Rigging', 'Power', 'Broadcast'],
+    client: 'ACA Live Ltd',
+    venue: 'ExCeL London, London',
+    venueSlug: 'excel-london',
+    date: 'January 2026',
+    audience: '',
+    brief: 'ACA Live brought us in to deliver the technical production for a three-day programme at ExCeL London. The event design called for a 30-metre LED backdrop, a central Hub and five breakout rooms, with a six-camera plenary and a video link to New York.',
+    delivered: 'Our video team brought presentation slides and Disguise playback together on a Barco E2 for the main LED wall. The broadcast package paired a Ross Video production unit with separate recordings of each camera feed and an AJA BRIDGE LIVE for the New York link.',
+    facts: [
+      ['Plenary LED wall', '30 m × 4 m'],
+      ['LED panels allocated', '565'],
+      ['Show days', '3'],
+      ['Plenary crew calls', '148'],
+    ],
+    highlights: [
+      {
+        title: 'Playback and screen control',
+        text: 'The plenary playback package called for three Disguise VX4 media servers for the main stage. A Barco E2 managed the presentation and playback sources for the 30-metre LED wall, while three redundant Brompton SX40 kits and 12 Tessera XD distribution units carried the picture to its 480 panels. Breakout 02 had its own Barco screen management and two Brompton S8 processors for its 8.5-metre wall.',
+      },
+      {
+        title: 'Plenary crew',
+        text: 'The main plenary schedule allocated 22 crew positions on each of the three show days, including a media server programmer, a Barco programmer, a vision mixer and five camera operators. Across the build, rehearsals, shows and load-out, the plenary schedule lists 148 crew calls.',
+      },
+    ],
+    equipment: [
+      { name: 'Theatrixx Nomad 2.6 mm LED', quantity: '565 panels', role: '480 for the 30 m × 4 m plenary wall and 85 for the 8.5 m × 2.5 m breakout wall, a combined display area of 141.25 m².' },
+      { name: 'Disguise VX4', quantity: '3 servers', role: 'Main-stage playback in the plenary.' },
+      { name: 'Barco E2', quantity: '1 system', role: 'Presentation and playback sources for the 30-metre plenary wall.' },
+      { name: 'Brompton Tessera SX40', quantity: '3 redundant kits', role: 'Processing for the plenary LED wall.' },
+      { name: 'Brompton Tessera XD', quantity: '12 units', role: 'Data distribution to the plenary wall’s 480 panels.' },
+      { name: 'Brompton Tessera S8', quantity: '2 processors', role: 'Processing for the 8.5-metre wall in Breakout 02.' },
+      { name: 'Ayrton Rivale', quantity: '36 fixtures', role: '28 in the plenary and 8 in the Hub.' },
+      { name: 'Martin MAC One', quantity: '60 fixtures', role: '32 in the plenary and 28 in the Hub.' },
+      { name: 'Martin MAC Aura XIP', quantity: '18 fixtures', role: '12 in the plenary and 6 in the breakout.' },
+      { name: 'CHAUVET Professional STRIKE V', quantity: '32 fixtures', role: 'Plenary lighting.' },
+      { name: 'Astera AX2 PixelBar', quantity: '40 fixtures', role: 'Plenary lighting.' },
+      { name: 'CHAUVET WELL Panel', quantity: '44 fixtures', role: 'Hub lighting.' },
+      { name: 'Panasonic AK-HC3900', quantity: '4 camera channels', role: 'Plenary cameras.' },
+      { name: 'Panasonic AW-UE160', quantity: '3 PTZ cameras', role: 'Two in the plenary and one in Breakout 02.' },
+      { name: 'Ross Video PPU', quantity: '1 unit', role: 'Portable production unit for the plenary cameras.' },
+      { name: 'Blackmagic Design HyperDeck', quantity: '8 recorders', role: 'Six isolated camera feeds and two transmission feeds.' },
+      { name: 'AJA BRIDGE LIVE', quantity: '1 unit', role: 'Video link to New York.' },
+      { name: 'd&b audiotechnik plenary PA', quantity: '56 cabinets', role: 'Main and delay hangs of 24 Y8 and 8 Y12, with 6 Y7P and 8 E8 fills and 8 VG and 2 SL subwoofers.' },
+      { name: 'Sennheiser EW-DX', quantity: '10 channels', role: 'Wireless microphones for the Hub and four smaller breakouts.' },
+      { name: 'Riedel Bolero', quantity: '30 wireless positions', role: 'Crew communications: 25 in the plenary and 5 in the breakout.' },
+      { name: 'Main stage and LED riser', quantity: '26 m × 3 m stage', role: 'A separate 30 m × 1 m LED riser, with a custom LED outline to the stage fascia.' },
+    ],
+    equipmentNote: 'Quantities are the equipment allocated to the production.',
+    photos: [
+      { src: '/media/event-monday.webp', width: 1800, height: 1019, caption: 'Two camera positions face rows of empty seats and the LED wall, lit with monday.com’s outline shapes, before the audience arrives.', main: true },
+    ],
+  },
+  {
+    slug: 'uts-london',
+    title: 'UTS London Grand Final',
+    pageTitle: 'UTS London Grand Final at Copper Box Arena | Blue Elephant',
+    summary: 'We lit the UTS tennis court with 64 additional Ayrton Rivales and carried the voices of mic’d-up players through the arena’s live sound mix.',
+    market: 'Sports',
+    services: ['Audio', 'Video', 'Lighting'],
+    client: '',
+    venue: 'Copper Box Arena, London',
+    venueSlug: 'copper-box-arena',
+    spaces: ['main-arena'],
+    date: '6–8 December 2024',
+    audience: '',
+    brief: 'UTS wanted a dramatic setting for its fast-paced tennis format, with spectators close to the action. The lighting had to draw attention to the court while accommodating the touring lighting designer’s and broadcast partner’s requirements.',
+    delivered: 'Blue Elephant provided full technical production, working with Sky and the touring lighting designer. We added 32 Ayrton Rivales down each side of the arena and shaped their beams to keep as much light as possible on the court, letting the surrounding bowl fall darker.',
+    facts: [
+      ['Additional Ayrton Rivales', '64'],
+      ['Fixtures down each side', '32'],
+      ['Radio microphone channels', '12'],
+    ],
+    equipment: [
+      { name: 'Ayrton Rivale', quantity: '64 fixtures', role: 'Court lighting, 32 per side, supplementing the permanent sports lights.' },
+      { name: 'Sennheiser Digital 6000', quantity: '12 radio microphone channels', role: 'Supported live sound, including player microphones during selected parts of play.' },
+      { name: 'Yamaha DM7 Compact (DM7C)', quantity: '1 console', role: 'Mixed show audio.' },
+    ],
+    photos: [
+      { src: '/media/projects/uts-london/01-arena-wide.webp', width: 1800, height: 1350, caption: 'Players rally on the blue UTS court, lit from the rig above, in front of a full seating bowl.', main: true },
+      { src: '/media/projects/uts-london/02-control-position.webp', width: 1800, height: 1350, caption: 'Operators at the control position overlook the court, with their consoles and a programme monitor in front of them.' },
+    ],
+  },
 ];
 
 // Intake sheets use square-bracket prompts when a value has not been supplied.
@@ -179,4 +389,13 @@ export function projectCard(project: Project): Card {
     label: project.market,
     meta: `${project.venue} / ${project.date}`,
   };
+}
+
+// Other productions at the same venue come first, then those in the same market, then the rest in list order.
+export function relatedProjects(project: Project, limit = 3): Project[] {
+  const rank = (item: Project) => (project.venueSlug && item.venueSlug === project.venueSlug ? 0 : item.market === project.market ? 1 : 2);
+  return previewProjects
+    .filter((item) => item.slug !== project.slug)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, limit);
 }

@@ -24,15 +24,25 @@ Not done yet: real content (phase 3), the catalogue connection to the App's API 
 
 The project-page preview is at `/work/example`. VS Code's integrated browser may use `127.0.0.1` instead of `localhost`; this address is allowed in `next.config.ts` for development so live reload works there too.
 
-Two populated test pages are available at `/work/profound-london` and `/work/cop28`, linked from `/work`. Their copy is curated from the supplied ZIP in [src/content/projects.ts](src/content/projects.ts); selected photos are resized, orientation-corrected WebPs in `public/media/projects/`. Internal sources and permission records are not included. This is a reviewed content snapshot, not an automatic ZIP sync.
+Seven populated project pages are linked from `/work`: Profound London, COP28, Zuffa Boxing, Xerocon, FIRST Tech Challenge UK, monday.com and UTS London. Their copy is curated from the supplied ZIPs in [src/content/projects.ts](src/content/projects.ts); selected photos are resized, orientation-corrected WebPs in `public/media/projects/`. Internal sources and permission records are not included. This is a reviewed content snapshot, not an automatic ZIP sync.
 
-Project sections appear only when populated. In the project record, add `feedback` entries with `text` (the approved quote) and `who` (its public attribution); entries missing either are not shown. Omit these fields when not available. Empty photo galleries and technical sections are also hidden.
+Project sections appear only when populated. In the project record, add `feedback` entries with `text` (the approved quote) and `who` (its public attribution); entries missing either are not shown. Omit these fields when not available. Empty photo galleries and technical sections are also hidden, as are blank or `[PLACEHOLDER]` client and audience facts. When equipment figures need a qualification (for example, quantities allocated rather than delivered), add it as `equipmentNote`; it appears under the equipment table.
 
 ### Main photo
 
 Each project's main photo is used on its card (the Work page and "More productions") and behind its page title. Choose it in the Drive brief by writing **Yes** in the photo table's **Hero** column for exactly one photo; `npm run projects:check-zip` reports which one is selected and flags none or more than one. On the website, add `main: true` to that photo in `src/content/projects.ts`. If no photo is marked, the first photo is used. The gallery keeps its listed order either way.
 
-Cards crop the photo to 16:10 and the page header crops it to the width of the screen, both from the centre, so choose a landscape photo whose subject sits near the middle, at least 1800 px wide.
+Cards crop the photo to 16:10 and the page header crops it to the width of the screen, both from the centre, so choose a landscape photo whose subject sits near the middle, at least 1800 px wide. A project without a photo shows the brand grid on its card until one is added.
+
+### Venues
+
+Venue pages are built from real jobs, so they never need a hand-kept list of productions. Venues come from the Drive venue and room register and live in [src/content/venues.ts](src/content/venues.ts):
+
+- **A venue** has a `slug`, `name` and `city`, plus its named `spaces` (rooms or areas, each with an `id`). Add `relationship` only once the venue's own designation for us (for example "Accredited supplier") is confirmed, with a link to the source where there is one. Venues with a relationship are listed first, as Venue partners.
+- **A case study** links to its venue with `venueSlug`, and to the rooms it used with `spaces` (the space ids), in `src/content/projects.ts`. Its page then links to the venue and names the space, and the venue page lists it under that space.
+- **A job without a case study** is added to the venue's `credits` with a `title`, `date` and `spaces`, plus optional `text`, `credits` (creative credits) and `photos`. Credits without a space appear under "Also at this venue".
+
+A venue page appears only once it has at least one job, and a space is listed only once a job used it, so the register can hold every room in advance. Unlisted venues still show on case studies as plain text. A venue's card and header use the credit photo marked `main: true`; failing that, the main photo of its first case study that has one, then its first credit photo. Venue photos go in `public/media/venues/<slug>/`.
 
 ### Project films
 
@@ -50,7 +60,7 @@ A project film plays on its page in an **Event film** section, between the brief
 
 A one-minute film is about 30 MB. If many projects get films, move them to Git LFS or a video host rather than growing the repository.
 
-Both pages remain `noindex` and outside the sitemap. Before publishing, complete media permissions, photo credits, catalogue matching and content sign-off. **Noindex is not access control:** these routes and images would be reachable if deployed. Keep review deployments protected until publication approval.
+Project and venue pages remain `noindex` and outside the sitemap. Before publishing, complete media permissions, photo credits, catalogue matching and content sign-off. **Noindex is not access control:** these routes and images would be reachable if deployed. Keep review deployments protected until publication approval.
 
 ## Publish on Vercel
 
@@ -81,8 +91,8 @@ This is done; the project is live at https://blueelephantukwebsite.vercel.app. T
 | `npm run check:brand` | Fails if a colour, font or piece of shared wording is typed into the code |
 | `npm run typecheck` | Checks the TypeScript without building |
 | `npm run projects:check-zip -- <archive.zip> <project-slug>` | Read-only check of one project folder in a ZIP; no files are extracted or published |
-| `node --test test/projects.test.mjs` | Checks the two draft pages, media, links and noindex safeguards against the local server on port 3000 |
-| `npx tsx --tsconfig test/tsconfig.json --test test/project-sections.test.tsx` | Checks that optional project sections disappear and reappear with their content |
+| `node --test test/projects.test.mjs` | Checks the project and venue pages, media, links between them and noindex safeguards against the local server on port 3000 |
+| `npx tsx --tsconfig test/tsconfig.json --test test/project-sections.test.tsx` | Checks that optional sections disappear and reappear with their content, and that every venue and space a project names exists |
 | `npx tsx --tsconfig sandbox/tsconfig.json sandbox/build.tsx` | Builds the design sandbox: every page template in one clickable page at `sandbox/out/index.html` |
 | `npx tsx --tsconfig test/tsconfig.json test/render.tsx` | Renders the pages to plain HTML in `test/out/` for a quick visual check |
 
@@ -103,6 +113,8 @@ src/app/                  Pages. One folder per address
 src/components/           Header, footer, buttons, logo, and the page sections (sections.tsx)
 src/templates/pages.tsx   The page templates, assembled from sections
 src/content/sample.ts     SAMPLE content for the design sandbox; replaced by real content in phase 3
+src/content/projects.ts   Case studies curated from the Drive project briefs
+src/content/venues.ts     Venues, their spaces and jobs without a case study, from the Drive venue register
 sandbox/                  Builds the clickable design sandbox from the real templates
 src/lib/brand.ts          The only door into brand/copy.json for components
 src/lib/site.ts           Settings read from the environment

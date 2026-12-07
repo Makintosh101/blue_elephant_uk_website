@@ -1,4 +1,4 @@
-/* Design preview page: real template, SAMPLE content (src/content/sample.ts). Kept out of search engines until real content is in. */
+/* Lists the venues in src/content/venues.ts. Kept out of search engines until the content is signed off. */
 import type { Metadata } from 'next';
 import { pageLabel } from '@/lib/brand';
 import { VenuesTemplate } from '@/templates/pages';

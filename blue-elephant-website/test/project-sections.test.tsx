@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { previewProjects, projectCard, type Project } from '../src/content/projects';
-import { ProjectTemplate } from '../src/templates/pages';
+import { publishedVenues, venueCard, venueOtherCredits, venues, venueSpaces, type Venue } from '../src/content/venues';
+import { ProjectTemplate, VenueTemplate } from '../src/templates/pages';
 
 const render = (overrides: Partial<Project>) =>
   renderToStaticMarkup(<ProjectTemplate project={{ ...previewProjects[0], ...overrides }} />);
@@ -56,4 +57,42 @@ test('the photo marked main is the card and page-header image; otherwise the fir
 
   const unmarked = { ...chosen, photos: [photo('/media/a.webp'), photo('/media/b.webp')] };
   assert.equal(projectCard(unmarked).image, '/media/a.webp');
+});
+
+test('every project and credit points at a published venue and at spaces listed for it', () => {
+  for (const project of previewProjects.filter(({ venueSlug }) => venueSlug)) {
+    const venue = publishedVenues.find(({ slug }) => slug === project.venueSlug);
+    assert.ok(venue, `${project.slug}: unknown venue ${project.venueSlug}`);
+    for (const id of project.spaces ?? []) assert.ok(venue.spaces?.some((space) => space.id === id), `${project.slug}: unknown space ${id}`);
+  }
+  for (const venue of venues) {
+    for (const credit of venue.credits ?? []) {
+      for (const id of credit.spaces ?? []) assert.ok(venue.spaces?.some((space) => space.id === id), `${venue.slug}: unknown space ${id}`);
+    }
+  }
+});
+
+test('venue pages list only spaces with jobs, and loose jobs under the venue', () => {
+  const venue: Venue = {
+    slug: 'test-venue', name: 'Test Venue', city: 'London',
+    spaces: [{ id: 'empty', name: 'Unused Room' }, { id: 'hall', name: 'Test Hall' }],
+    credits: [{ title: 'Hall job', spaces: ['hall'] }, { title: 'Loose job' }, { title: '[JOB TITLE]', spaces: ['empty'] }],
+  };
+  assert.deepEqual(venueSpaces(venue).map(({ space }) => space.id), ['hall']);
+  assert.deepEqual(venueOtherCredits(venue).map(({ title }) => title), ['Loose job']);
+  assert.equal(venueCard(venue).meta, '2 productions / 1 space');
+  const html = renderToStaticMarkup(<VenueTemplate venue={venue} />);
+  assert.match(html, /Test Hall[\s\S]*Hall job[\s\S]*Also at this venue[\s\S]*Loose job/);
+  assert.doesNotMatch(html, /Unused Room|\[JOB TITLE\]/);
+});
+
+test('case studies link their venue, name the space and drop blank facts', () => {
+  const html = render({ client: '', audience: '[AUDIENCE]', venue: 'Somerset House, London', venueSlug: 'somerset-house', spaces: ['portico-rooms'] });
+  assert.match(html, /<a [^>]*href="\/venues\/somerset-house"[^>]*>Somerset House, London<\/a>/);
+  assert.match(html, /<dt class="be-label">Space<\/dt><dd[^>]*>Portico Rooms<\/dd>/);
+  assert.doesNotMatch(html, />Client \/ agency<|>Audience<|\[AUDIENCE\]/);
+
+  const unlisted = render({ venue: 'Unlisted Hall, Leeds', venueSlug: 'unlisted-hall', spaces: ['main'] });
+  assert.ok(unlisted.includes('Unlisted Hall, Leeds'));
+  assert.doesNotMatch(unlisted, /href="\/venues\/unlisted-hall"|>Spaces?</);
 });

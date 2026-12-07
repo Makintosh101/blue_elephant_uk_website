@@ -79,13 +79,6 @@ export const projects: Card[] = [
   { title: '[Project name]', href: '/work/example', image: media.liveMusic, label: 'Live Music', meta: '[VENUE] / [MONTH YEAR]' },
   { title: 'Amy Winehouse', href: '/work/example', image: media.amy, label: 'Walk Through Experiences', meta: '[VENUE] / [MONTH YEAR]' },
   { title: 'Dior Sauvage', href: '/work/example', image: media.dior2, label: 'Fashion', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: 'XeroCon', href: '/work/example', image: media.xerocon, label: 'Corporate & Conference', meta: '[VENUE] / [MONTH YEAR]' },
-];
-
-export const venues: Card[] = [
-  { title: '[Venue name]', href: '/venues/example', image: media.glenlivet, label: '[CITY]', meta: '[N] ROOMS / UP TO [N] GUESTS' },
-  { title: '[Venue name]', href: '/venues/example', image: media.audi, label: '[CITY]', meta: '[N] ROOMS / UP TO [N] GUESTS' },
-  { title: '[Venue name]', href: '/venues/example', image: media.gala, label: '[CITY]', meta: '[N] ROOMS / UP TO [N] GUESTS' },
 ];
 
 export const quotes = [

@@ -96,7 +96,9 @@ export function CardGrid({ cards, swipe = false }: { cards: Card[]; swipe?: bool
       {cards.map((card) => (
         <li key={card.href + card.title}>
           <Link className="card be-raise" href={card.href}>
-            {card.image ? <img src={card.image} alt="" width={1800} height={900} loading="lazy" /> : null}
+            {card.image
+              ? <img src={card.image} alt="" width={1800} height={900} loading="lazy" />
+              : <span className="card-plate be-surface-darkest be-grid" aria-hidden="true" />}
             <span className="card-body">
               <span className="be-label">{card.label}</span>
               <span className="be-h3">{card.title}</span>
@@ -110,7 +112,7 @@ export function CardGrid({ cards, swipe = false }: { cards: Card[]; swipe?: bool
 }
 
 /** A ruled strip of facts in mono: client, venue, date, audience. */
-export function MetaStrip({ cells }: { cells: [string, string][] }) {
+export function MetaStrip({ cells }: { cells: [string, ReactNode][] }) {
   return (
     <dl className="meta">
       {cells.map(([k, v]) => (

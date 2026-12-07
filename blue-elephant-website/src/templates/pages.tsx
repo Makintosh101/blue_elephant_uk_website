@@ -10,10 +10,32 @@ import { SloganBand } from '@/components/SloganBand';
 import { actions, brand, copy, legal, pageLabel, sheetLabel, siteCopy } from '@/lib/brand';
 import { quotePath } from '@/lib/site';
 import * as sample from '@/content/sample';
-import { hasProjectText, previewProjects, projectCard, projectMainPhoto, projectPhotos, type Project } from '@/content/projects';
+import { hasProjectText, projectCard, projectMainPhoto, projectPhotos, relatedProjects, type Project, type ProjectPhoto } from '@/content/projects';
+import { findVenue, publishedVenues, venueCard, venueMainPhoto, venueOtherCredits, venueProductionCount, venueProjects, venueSpaces, type Venue, type VenueCredit } from '@/content/venues';
 
 const P = ({ children }: { children: ReactNode }) => <p className="be-body">{children}</p>;
 const [capability, mentality] = brand['secondary-slogan-parts'];
+
+// Missing details (blank or a [PLACEHOLDER]) are left out of a MetaStrip rather than shown empty.
+const filled = (cells: [string, ReactNode][]) => cells.filter(([, value]) => typeof value !== 'string' || hasProjectText(value));
+
+function PhotoGallery({ photos }: { photos: ProjectPhoto[] }) {
+  return (
+    <div className="project-gallery">
+      {photos.map((photo) => (
+        <figure key={photo.src}>
+          <a className="project-photo be-raise" href={photo.src}>
+            <img src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} loading="lazy" />
+          </a>
+          <figcaption className="be-body">
+            {photo.caption}
+            {hasProjectText(photo.credit) && <span className="project-credit be-small">{photo.credit}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export function HomeTemplate() {
   return (
@@ -131,12 +153,20 @@ function CaseStudyTemplate({ project }: { project: Project }) {
   const quotes = (project.feedback ?? []).filter(({ text, who }) => hasProjectText(text) && hasProjectText(who));
   const film = project.film && hasProjectText(project.film.src) && hasProjectText(project.film.poster) && hasProjectText(project.film.title)
     ? project.film : undefined;
-  const related = previewProjects.filter((item) => item.slug !== project.slug).map(projectCard);
+  const related = relatedProjects(project).map(projectCard);
+  const venue = findVenue(project.venueSlug);
+  const spaces = (venue?.spaces ?? []).filter(({ id }) => project.spaces?.includes(id)).map(({ name }) => name);
   return (
     <>
       <PageHero label={`Work / ${project.market}`} title={project.title} lede={project.summary} image={projectMainPhoto(project)?.src} />
       <Section>
-        <MetaStrip cells={[['Client / agency', project.client], ['Venue', project.venue], ['Date', project.date], ['Audience', project.audience]]} />
+        <MetaStrip cells={filled([
+          ['Client / agency', project.client],
+          ['Venue', venue ? <Link className="be-link" href={`/venues/${venue.slug}`}>{project.venue}</Link> : project.venue],
+          [spaces.length === 1 ? 'Space' : 'Spaces', spaces.join(', ')],
+          ['Date', project.date],
+          ['Audience', project.audience],
+        ])} />
         <div className="cols">
           <div><h2 className="be-h2">The brief</h2><P>{project.brief}</P></div>
           <div><h2 className="be-h2">What we delivered</h2><P>{project.delivered}</P></div>
@@ -166,19 +196,7 @@ function CaseStudyTemplate({ project }: { project: Project }) {
       </Section>}
       {photos.length > 0 && <Section tone="paper" title="Event photos">
         {hasProjectText(project.galleryNote) && <P>{project.galleryNote}</P>}
-        <div className="project-gallery">
-          {photos.map((photo) => (
-            <figure key={photo.src}>
-              <a className="project-photo be-raise" href={photo.src}>
-                <img src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} loading="lazy" />
-              </a>
-              <figcaption className="be-body">
-                {photo.caption}
-                {hasProjectText(photo.credit) && <span className="project-credit be-small">{photo.credit}</span>}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <PhotoGallery photos={photos} />
       </Section>}
       {(highlights.length > 0 || equipment.length > 0) && <Section title="Equipment and technical highlights">
         {highlights.length > 0 && <div className="cols">
@@ -197,6 +215,7 @@ function CaseStudyTemplate({ project }: { project: Project }) {
             </tbody>
           </table>
         </div>}
+        {equipment.length > 0 && hasProjectText(project.equipmentNote) && <p className="be-small">{project.equipmentNote}</p>}
       </Section>}
       {quotes.length > 0 && <Section title="Client and team feedback"><Quotes quotes={quotes} /></Section>}
       <Section tone="paper" title={related.length ? 'More productions' : undefined} link={{ href: '/work', label: actions['all-work'] }}>
@@ -208,6 +227,8 @@ function CaseStudyTemplate({ project }: { project: Project }) {
 }
 
 export function VenuesTemplate() {
+  const partners = publishedVenues.filter(({ relationship }) => relationship);
+  const others = publishedVenues.filter(({ relationship }) => !relationship);
   return (
     <>
       <PageHero label={sheetLabel(1, 'Venues')} title="Venue services and partners" lede="[One sentence on what Blue Elephant offers venues as an in-house or preferred technical partner.]" />
@@ -217,12 +238,88 @@ export function VenuesTemplate() {
           <div className="actions"><ButtonLink href={quotePath} raise="ink">{actions.quote}</ButtonLink></div>
         </Split>
       </Section>
-      <Section tone="paper" title="Venue partners"><CardGrid cards={sample.venues} /></Section>
+      {partners.length > 0 && <Section tone="paper" title="Venue partners"><CardGrid cards={partners.map(venueCard)} /></Section>}
+      {others.length > 0 && <Section tone={partners.length ? 'page' : 'paper'} title="More venues we’ve worked in"><CardGrid cards={others.map(venueCard)} /></Section>}
     </>
   );
 }
 
-export function VenueTemplate() {
+// The jobs in one space. Case studies link to their own page; credits carry their own notes and photos.
+function VenueJobs({ title, projects = [], credits = [] }: { title?: string; projects?: Project[]; credits?: VenueCredit[] }) {
+  const Heading = title ? 'h4' : 'h3';
+  return (
+    <div className="venue-space">
+      {title && <h3 className="be-h2">{title}</h3>}
+      <ul className="venue-jobs">
+        {projects.map((project) => (
+          <li key={project.slug}>
+            <Heading className="be-h3"><Link className="be-link" href={`/work/${project.slug}`}>{project.title}</Link></Heading>
+            {hasProjectText(project.date) && <span className="be-data">{project.date}</span>}
+          </li>
+        ))}
+        {credits.map((credit) => {
+          const photos = (credit.photos ?? []).filter(({ src, caption }) => hasProjectText(src) && hasProjectText(caption));
+          return (
+            <li key={credit.title}>
+              <Heading className="be-h3">{credit.title}</Heading>
+              {hasProjectText(credit.date) && <span className="be-data">{credit.date}</span>}
+              {hasProjectText(credit.text) && <P>{credit.text}</P>}
+              {hasProjectText(credit.credits) && <p className="be-small">{credit.credits}</p>}
+              {photos.length > 0 && <PhotoGallery photos={photos} />}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function VenuePage({ venue }: { venue: Venue }) {
+  const spaces = venueSpaces(venue);
+  const others = venueOtherCredits(venue);
+  const projects = venueProjects(venue);
+  const moreVenues = publishedVenues.filter(({ slug }) => slug !== venue.slug).slice(0, 3).map(venueCard);
+  const { relationship } = venue;
+  const about = (venue.about ?? []).filter(({ title, text }) => hasProjectText(title) && hasProjectText(text));
+  const hasJobs = spaces.length + others.length > 0;
+  const projectsTone = hasJobs ? 'page' : 'paper';
+  const lastTone = (projects.length ? projectsTone : hasJobs ? 'paper' : 'page') === 'paper' ? 'page' : 'paper';
+  return (
+    <>
+      <PageHero label={`Venues / ${venue.city}`} title={venue.name} lede={venue.intro} image={venueMainPhoto(venue)?.src} />
+      <Section>
+        <MetaStrip cells={filled([
+          ['Location', venue.location ?? venue.city],
+          ['Our role', relationship?.title ?? ''],
+          [spaces.length === 1 ? 'Space worked in' : 'Spaces worked in', spaces.length ? String(spaces.length) : ''],
+          ['Productions', String(venueProductionCount(venue))],
+        ])} />
+        {((relationship && hasProjectText(relationship.text)) || about.length > 0) && <div className="cols">
+          {relationship && hasProjectText(relationship.text) && <div>
+            <h2 className="be-h2">{relationship.title}</h2>
+            <P>{relationship.text}</P>
+            {relationship.source && <p className="be-small"><a className="be-link" href={relationship.source.href}>{relationship.source.label}</a></p>}
+          </div>}
+          {about.map(({ title, text }) => <div key={title}><h2 className="be-h2">{title}</h2><P>{text}</P></div>)}
+        </div>}
+      </Section>
+      {hasJobs && <Section tone="paper" title={spaces.length ? 'Spaces we have worked in' : 'Work at this venue'}>
+        {spaces.map(({ space, projects: spaceProjects, credits }) => (
+          <VenueJobs key={space.id} title={space.name} projects={spaceProjects} credits={credits} />
+        ))}
+        {others.length > 0 && <VenueJobs title={spaces.length ? 'Also at this venue' : undefined} credits={others} />}
+      </Section>}
+      {projects.length > 0 && <Section tone={projectsTone} title="Productions at this venue"><CardGrid cards={projects.map(projectCard)} /></Section>}
+      <Section tone={lastTone} title={moreVenues.length ? 'More venues' : undefined} link={{ href: '/venues', label: 'All venues' }}>
+        {moreVenues.length > 0 && <CardGrid cards={moreVenues} />}
+        <div className="actions"><ButtonLink href={quotePath}>{actions.quote}</ButtonLink></div>
+      </Section>
+    </>
+  );
+}
+
+export function VenueTemplate({ venue }: { venue?: Venue } = {}) {
+  if (venue) return <VenuePage venue={venue} />;
   return (
     <>
       <PageHero label="Venues / [City]" title="[Venue name]" lede="[One sentence on the venue and Blue Elephant's role there.]" image={sample.media.gala} />
