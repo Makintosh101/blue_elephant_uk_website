@@ -3,6 +3,7 @@
    No client names, figures or testimonials are invented here. */
 import { brand } from '@/lib/brand';
 import type { Card, KitGroup, Product, Tile } from '@/components/sections';
+import { previewProjects, projectCard } from './projects';
 
 export const slug = (text: string) => text.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -73,13 +74,12 @@ export const marketImages: Record<string, string> = {
 };
 
 export const projects: Card[] = [
+  ...previewProjects.map(projectCard),
   { title: 'Billie Eilish × American Express', href: '/work/example', image: media.billie, label: 'Brand Activation & Product Launches', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: 'COP28', href: '/work/example', image: media.cop28, label: 'Corporate & Conference', meta: '[VENUE] / [MONTH YEAR]' },
   { title: '[Project name]', href: '/work/example', image: media.liveMusic, label: 'Live Music', meta: '[VENUE] / [MONTH YEAR]' },
   { title: 'Amy Winehouse', href: '/work/example', image: media.amy, label: 'Walk Through Experiences', meta: '[VENUE] / [MONTH YEAR]' },
   { title: 'Dior Sauvage', href: '/work/example', image: media.dior2, label: 'Fashion', meta: '[VENUE] / [MONTH YEAR]' },
   { title: 'XeroCon', href: '/work/example', image: media.xerocon, label: 'Corporate & Conference', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: 'Profound — Zero Click London', href: '/work/example', image: media.profound5, label: 'Corporate & Conference', meta: 'Tobacco Dock, London / [MONTH YEAR]' },
 ];
 
 export const venues: Card[] = [

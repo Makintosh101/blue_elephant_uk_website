@@ -2,6 +2,7 @@
    In the design sandbox they are filled with src/content/sample.ts; in production (phase 3 and 4)
    they are filled from content files and the catalogue API. */
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { ButtonLink } from '@/components/Button';
 import { CardGrid, Chips, Field, KitList, MetaStrip, PageHero, People, ProductGrid, Prose, Quotes, Section, SpecTable, Split, TileGrid } from '@/components/sections';
 import { HeroIntro } from '@/components/HeroIntro';
@@ -9,6 +10,7 @@ import { SloganBand } from '@/components/SloganBand';
 import { actions, brand, copy, legal, pageLabel, sheetLabel, siteCopy } from '@/lib/brand';
 import { quotePath } from '@/lib/site';
 import * as sample from '@/content/sample';
+import { hasProjectText, previewProjects, projectCard, projectMainPhoto, projectPhotos, type Project } from '@/content/projects';
 
 const P = ({ children }: { children: ReactNode }) => <p className="be-body">{children}</p>;
 const [capability, mentality] = brand['secondary-slogan-parts'];
@@ -96,7 +98,8 @@ export function WorkTemplate() {
   );
 }
 
-export function ProjectTemplate() {
+export function ProjectTemplate({ project }: { project?: Project } = {}) {
+  if (project) return <CaseStudyTemplate project={project} />;
   return (
     <>
       <PageHero label="Work / Corporate & Conference" title="[Project name]" lede="[One line about the result.]" image={sample.media.cop28} />
@@ -106,10 +109,99 @@ export function ProjectTemplate() {
           <div><h2 className="be-h2">The brief</h2><P>[What the client needed, in one or two sentences.]</P></div>
           <div><h2 className="be-h2">What we delivered</h2><P>[The system, the crew and the result, in one or two sentences.]</P><Chips items={['Video', 'Lighting', 'Audio']} /></div>
         </div>
-        <Split title="[A detail worth showing]" image={sample.media.screens}><P>[A caption-length note on what this photo shows and why it mattered.]</P></Split>
+      </Section>
+      <Section tone="paper" title="Event photos">
+        <P>[Add approved event photos here. Supply a caption and useful alt text for each image, plus the photographer credit.]</P>
+        <Split title="[Photo detail]" image={sample.media.screens} alt="[Describe what this photo shows.]">
+          <P>[A caption-length note on what this photo shows and why it mattered.]</P>
+        </Split>
       </Section>
       <Section tone="paper" title="More productions" link={{ href: '/work', label: actions['all-work'] }}>
         <CardGrid cards={sample.projects.slice(1, 4)} />
+      </Section>
+    </>
+  );
+}
+
+function CaseStudyTemplate({ project }: { project: Project }) {
+  const photos = projectPhotos(project);
+  const highlights = (project.highlights ?? []).filter(({ title, text }) => hasProjectText(title) && hasProjectText(text));
+  const equipment = (project.equipment ?? []).filter(({ name, quantity, role }) =>
+    hasProjectText(name) && hasProjectText(quantity) && hasProjectText(role));
+  const quotes = (project.feedback ?? []).filter(({ text, who }) => hasProjectText(text) && hasProjectText(who));
+  const film = project.film && hasProjectText(project.film.src) && hasProjectText(project.film.poster) && hasProjectText(project.film.title)
+    ? project.film : undefined;
+  const related = previewProjects.filter((item) => item.slug !== project.slug).map(projectCard);
+  return (
+    <>
+      <PageHero label={`Work / ${project.market}`} title={project.title} lede={project.summary} image={projectMainPhoto(project)?.src} />
+      <Section>
+        <MetaStrip cells={[['Client / agency', project.client], ['Venue', project.venue], ['Date', project.date], ['Audience', project.audience]]} />
+        <div className="cols">
+          <div><h2 className="be-h2">The brief</h2><P>{project.brief}</P></div>
+          <div><h2 className="be-h2">What we delivered</h2><P>{project.delivered}</P></div>
+        </div>
+        {project.services.length > 0 && <nav aria-label="Project services">
+          <ul className="project-services">
+            {project.services.map((service) => (
+              <li key={service}><Link className="be-link" href={`/services/${sample.slug(service)}`}>{service}</Link></li>
+            ))}
+          </ul>
+        </nav>}
+        {project.facts.length > 0 && <MetaStrip cells={project.facts} />}
+      </Section>
+      {film && <Section tone="darkest" title="Event film">
+        <figure className="project-film">
+          {/* Plays only on request: preload none, so the poster is the only download until then. */}
+          <video className="project-film-player be-raise be-raise--md" controls preload="none" playsInline
+            poster={film.poster} width={1920} height={1080} aria-label={film.title}>
+            <source src={film.src} type="video/mp4" />
+            {hasProjectText(film.captions) && <track kind="captions" src={film.captions} srcLang="en" label="English" default />}
+          </video>
+          <figcaption className="be-body">
+            {film.title}
+            {hasProjectText(film.duration) && <span className="be-data">{film.duration}</span>}
+          </figcaption>
+        </figure>
+      </Section>}
+      {photos.length > 0 && <Section tone="paper" title="Event photos">
+        {hasProjectText(project.galleryNote) && <P>{project.galleryNote}</P>}
+        <div className="project-gallery">
+          {photos.map((photo) => (
+            <figure key={photo.src}>
+              <a className="project-photo be-raise" href={photo.src}>
+                <img src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} loading="lazy" />
+              </a>
+              <figcaption className="be-body">
+                {photo.caption}
+                {hasProjectText(photo.credit) && <span className="project-credit be-small">{photo.credit}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>}
+      {(highlights.length > 0 || equipment.length > 0) && <Section title="Equipment and technical highlights">
+        {highlights.length > 0 && <div className="cols">
+          {highlights.map((highlight) => (
+            <div key={highlight.title}><h3 className="be-h3">{highlight.title}</h3><P>{highlight.text}</P></div>
+          ))}
+        </div>}
+        {equipment.length > 0 && <div className="table-scroll" tabIndex={0} role="region" aria-label="Project equipment">
+          <table className="spec project-equipment">
+            <caption className="be-h3">Equipment used</caption>
+            <thead><tr><th scope="col">Equipment</th><th scope="col">Quantity</th><th scope="col">Role on the project</th></tr></thead>
+            <tbody>
+              {equipment.map((item) => (
+                <tr key={item.name}><th scope="row">{item.name}</th><td className="be-data">{item.quantity}</td><td>{item.role}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>}
+      </Section>}
+      {quotes.length > 0 && <Section title="Client and team feedback"><Quotes quotes={quotes} /></Section>}
+      <Section tone="paper" title={related.length ? 'More productions' : undefined} link={{ href: '/work', label: actions['all-work'] }}>
+        {related.length > 0 && <CardGrid cards={related} />}
+        <div className="actions"><ButtonLink href={quotePath}>{actions.quote}</ButtonLink></div>
       </Section>
     </>
   );

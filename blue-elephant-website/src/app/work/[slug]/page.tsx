@@ -1,15 +1,30 @@
-/* Design preview page: real template, SAMPLE content (src/content/sample.ts). Kept out of search engines until real content is in. */
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { ProjectTemplate } from '@/templates/pages';
+import { previewProjects } from '@/content/projects';
 
-/* One worked example for now. In phase 3 and 4 this route lists every real entry here. */
+type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams(): { slug: string }[] {
-  return [{ slug: 'example' }];
+  return [{ slug: 'example' }, ...previewProjects.map(({ slug }) => ({ slug }))];
 }
 
-export const metadata: Metadata = { title: 'Project example', robots: { index: false, follow: false } };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = previewProjects.find((item) => item.slug === slug);
+  if (!project && slug !== 'example') notFound();
+  return {
+    title: project ? { absolute: project.pageTitle } : 'Project example',
+    description: project?.summary,
+    alternates: { canonical: `/work/${slug}` },
+    robots: { index: false, follow: false },
+  };
+}
 
-export default function Page() {
-  return <ProjectTemplate />;
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  if (slug === 'example') return <ProjectTemplate />;
+  const project = previewProjects.find((item) => item.slug === slug);
+  if (!project) notFound();
+  return <ProjectTemplate project={project} />;
 }

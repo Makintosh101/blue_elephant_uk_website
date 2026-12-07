@@ -8,6 +8,8 @@
   "scripts": {
     "tokens": "node brand/build.mjs",
     "check:brand": "node scripts/check-brand.mjs",
+    "projects:check-zip": "node scripts/check-project-zip.mjs",
+    "projects:film": "node scripts/prepare-project-film.mjs",
     "typecheck": "tsc --noEmit",
     "predev": "npm run tokens",
     "dev": "next dev",

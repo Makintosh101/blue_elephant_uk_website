@@ -22,6 +22,36 @@ Not done yet: real content (phase 3), the catalogue connection to the App's API 
 
 3. Open the forwarded port 3000 when prompted. The site reloads as you edit.
 
+The project-page preview is at `/work/example`. VS Code's integrated browser may use `127.0.0.1` instead of `localhost`; this address is allowed in `next.config.ts` for development so live reload works there too.
+
+Two populated test pages are available at `/work/profound-london` and `/work/cop28`, linked from `/work`. Their copy is curated from the supplied ZIP in [src/content/projects.ts](src/content/projects.ts); selected photos are resized, orientation-corrected WebPs in `public/media/projects/`. Internal sources and permission records are not included. This is a reviewed content snapshot, not an automatic ZIP sync.
+
+Project sections appear only when populated. In the project record, add `feedback` entries with `text` (the approved quote) and `who` (its public attribution); entries missing either are not shown. Omit these fields when not available. Empty photo galleries and technical sections are also hidden.
+
+### Main photo
+
+Each project's main photo is used on its card (the Work page and "More productions") and behind its page title. Choose it in the Drive brief by writing **Yes** in the photo table's **Hero** column for exactly one photo; `npm run projects:check-zip` reports which one is selected and flags none or more than one. On the website, add `main: true` to that photo in `src/content/projects.ts`. If no photo is marked, the first photo is used. The gallery keeps its listed order either way.
+
+Cards crop the photo to 16:10 and the page header crops it to the width of the screen, both from the centre, so choose a landscape photo whose subject sits near the middle, at least 1800 px wide.
+
+### Project films
+
+A project film plays on its page in an **Event film** section, between the brief and the photos. It is self-hosted (the site's security policy only allows same-origin media), never autoplays and downloads nothing but its poster until a visitor presses play. To add one:
+
+1. Install `ffmpeg` (for example `sudo apt-get install ffmpeg` or `brew install ffmpeg`).
+2. From this folder, encode the master film downloaded from Drive, giving the project slug and the poster frame time in seconds:
+
+   ```bash
+   npm run projects:film -- "/path/to/BE_COP28_Aftermovie_V3.mp4" cop28 40
+   ```
+
+   This writes `public/media/projects/<slug>/film.mp4` (1080p H.264, about 4 Mbps) and `film-poster.webp`, then prints the `film` entry to paste into the project in `src/content/projects.ts`. Replace `[FILM TITLE]`; the section stays hidden until the title is real.
+3. When captions are ready, save them as WebVTT next to the film (for example `film.en.vtt`) and add `captions: '/media/projects/<slug>/film.en.vtt'`. They are offered as the default English track.
+
+A one-minute film is about 30 MB. If many projects get films, move them to Git LFS or a video host rather than growing the repository.
+
+Both pages remain `noindex` and outside the sitemap. Before publishing, complete media permissions, photo credits, catalogue matching and content sign-off. **Noindex is not access control:** these routes and images would be reachable if deployed. Keep review deployments protected until publication approval.
+
 ## Publish on Vercel
 
 This is done; the project is live at https://blueelephantukwebsite.vercel.app. The full setup, the CLI commands for checking and changing it, and the launch checklist are in `docs/deployment.md`. The short version:
@@ -50,6 +80,9 @@ This is done; the project is live at https://blueelephantukwebsite.vercel.app. T
 | `npm run tokens` | Regenerates `src/styles/generated/tokens.css` and `brand/generated/tokens.resolved.json` |
 | `npm run check:brand` | Fails if a colour, font or piece of shared wording is typed into the code |
 | `npm run typecheck` | Checks the TypeScript without building |
+| `npm run projects:check-zip -- <archive.zip> <project-slug>` | Read-only check of one project folder in a ZIP; no files are extracted or published |
+| `node --test test/projects.test.mjs` | Checks the two draft pages, media, links and noindex safeguards against the local server on port 3000 |
+| `npx tsx --tsconfig test/tsconfig.json --test test/project-sections.test.tsx` | Checks that optional project sections disappear and reappear with their content |
 | `npx tsx --tsconfig sandbox/tsconfig.json sandbox/build.tsx` | Builds the design sandbox: every page template in one clickable page at `sandbox/out/index.html` |
 | `npx tsx --tsconfig test/tsconfig.json test/render.tsx` | Renders the pages to plain HTML in `test/out/` for a quick visual check |
 

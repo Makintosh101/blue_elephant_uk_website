@@ -87,16 +87,16 @@ export function TileGrid({ tiles, swipe = false }: { tiles: Tile[]; swipe?: bool
   );
 }
 
-export type Card = { title: string; href: string; image: string; label: string; meta?: string };
+export type Card = { title: string; href: string; image?: string; label: string; meta?: string };
 
 /** Photo cards: projects and venues. */
 export function CardGrid({ cards, swipe = false }: { cards: Card[]; swipe?: boolean }) {
   return (
     <ul className={`cards${swipe ? ' swipe' : ''}`}>
       {cards.map((card) => (
-        <li key={card.title + card.image}>
+        <li key={card.href + card.title}>
           <Link className="card be-raise" href={card.href}>
-            <img src={card.image} alt="" width={1800} height={900} loading="lazy" />
+            {card.image ? <img src={card.image} alt="" width={1800} height={900} loading="lazy" /> : null}
             <span className="card-body">
               <span className="be-label">{card.label}</span>
               <span className="be-h3">{card.title}</span>
