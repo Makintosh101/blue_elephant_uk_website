@@ -192,6 +192,7 @@
   --be-layout-content-max: 1440px;
   --be-layout-content-width: 1296px;
   --be-layout-measure: 52ch;
+  --be-layout-person-measure: 34ch;
   --be-layout-logo-width: 170px;
   --be-layout-logo-width-mobile: 132px;
   --be-layout-header-height: 72px;
@@ -242,6 +243,13 @@
   --be-grid-rub-shrink-accel: 0.0022;
   --be-grid-rub-heal: 0.045;
   --be-grid-rub-solid: 0.6;
+
+  /* photo */
+  --be-photo-portrait-ratio: 4 / 5;
+  --be-photo-background: var(--be-color-core-paper);
+  --be-photo-grid-scale: 0.5;
+  --be-photo-object-position: 50% 20%;
+  --be-photo-shadow: var(--be-shadow-color-brand);
 
   /* motion */
   --be-motion-duration-fast: 150ms;

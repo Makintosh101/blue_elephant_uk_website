@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { actions, copy, siteCopy } from '@/lib/brand';
 import { ButtonLink } from './Button';
+import { PersonVideos } from './PersonVideos';
 
 const two = (n: number) => String(n).padStart(2, '0');
 
@@ -261,16 +262,56 @@ export function Field({ id, label, type = 'text', wide = false, placeholder }: {
   );
 }
 
-export function People({ people }: { people: { name: string; role: string }[] }) {
+export type Person = { name: string; title: string; line: string; photo?: string; video?: string };
+export type Department = { name: string; people: Person[] };
+
+const initials = (name: string) => name.includes('[') ? '' : name.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+
+/** The team, grouped by department. Each person: portrait, name, job title, and one line on what they do for the client.
+    Portraits are cut-outs with the grid behind the person, in a frame with the offset shadow (`photo.*`).
+    A short video plays over the still on hover or tap when supplied (src/lib/personVideo.ts). */
+export function People({ departments }: { departments: Department[] }) {
   return (
-    <ul className="people">
-      {people.map((p, i) => (
-        <li key={i} className="person">
-          <div className="person-photo be-surface-paper be-grid"><span className="be-data">[PHOTO]</span></div>
-          <span className="be-h4">{p.name}</span>
-          <span className="be-data">{p.role}</span>
-        </li>
+    <div className="team">
+      {departments.map((department, index) => (
+        <section key={department.name} className="team-group" aria-labelledby={`team-${index}`}>
+          <header className="team-head">
+            <h3 className="be-h3" id={`team-${index}`}>{department.name}</h3>
+            <span className="be-data">{two(department.people.length)}</span>
+          </header>
+          <ul className="people swipe">
+            {department.people.map((person) => (
+              <li key={person.name} className="person">
+                {person.photo && person.video ? (
+                  <button
+                    type="button"
+                    className="person-photo"
+                    data-video={person.video}
+                    data-person-name={person.name}
+                    data-label-play={siteCopy['person-play']}
+                    data-label-stop={siteCopy['person-stop']}
+                    aria-pressed="false"
+                    aria-label={`${siteCopy['person-play']} ${person.name}`}
+                  >
+                    <img src={person.photo} alt="" width={800} height={1000} loading="lazy" />
+                    <span className="person-cue" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <div className="person-photo">
+                    {person.photo
+                      ? <img src={person.photo} alt={`${person.name}, ${person.title}`} width={800} height={1000} loading="lazy" />
+                      : <span className="be-h2" aria-hidden="true">{initials(person.name)}</span>}
+                  </div>
+                )}
+                <h4 className="be-h4">{person.name}</h4>
+                <span className="be-data person-title">{person.title}</span>
+                <p className="be-small person-line">{person.line}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+      <PersonVideos />
+    </div>
   );
 }

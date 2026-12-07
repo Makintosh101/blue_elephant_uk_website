@@ -1,7 +1,7 @@
 {
   "$meta": {
     "name": "Blue Elephant brand tokens",
-    "version": "0.7.0",
+    "version": "0.9.1",
     "status": "Foundations and logo colours in review",
     "note": "Single source of truth. Edit values here only, then run: npm run tokens. Never edit the generated files.",
     "generated": true
@@ -494,6 +494,10 @@
     "value": "52ch",
     "description": "Maximum line length for running text."
   },
+  "layout.person-measure": {
+    "value": "34ch",
+    "description": "Maximum line length for a person's one-line team introduction."
+  },
   "layout.logo-width": {
     "value": "170px",
     "description": "Logo width in the site header and footer on desktop."
@@ -659,6 +663,26 @@
   "grid.rub.solid": {
     "value": 0.6,
     "description": "Share of the brush radius that is fully clear."
+  },
+  "photo.portrait-ratio": {
+    "value": "4 / 5",
+    "description": "Staff portrait crop, width to height. Head and shoulders, eyes about a third of the way down."
+  },
+  "photo.background": {
+    "value": "#F4F6FB",
+    "description": "Staff portrait: the colour behind the person. The photo is a cut-out, so this colour and the grid show behind the person only."
+  },
+  "photo.grid-scale": {
+    "value": "0.5",
+    "description": "Staff portrait: size of the grid behind the person, as a share of the page grid cell."
+  },
+  "photo.object-position": {
+    "value": "50% 20%",
+    "description": "Staff portrait: focal point within the crop, centred horizontally and set near the top."
+  },
+  "photo.shadow": {
+    "value": "#1F5BFF",
+    "description": "Staff portrait: colour of the offset shadow on the frame."
   },
   "motion.duration-fast": {
     "value": "150ms",

@@ -126,6 +126,22 @@ Use one per page hero. It is a page-opening mark, not a general divider; do not 
 
 ## Imagery
 
+### Staff portraits
+
+Every staff photo on the website uses the same crop and the same frame, so photos taken years apart read as one set.
+
+- **Shoot:** head and shoulders, facing the camera, plain white background, soft even light. Leave space above the head and at both sides; a landscape frame is fine.
+- **Crop:** `photo.portrait-ratio` (4:5, upright). Eyes about a third of the way down, shoulders running out of the bottom edge.
+- **File:** natural colour, 800 by 1000 pixels, with the background cut out (transparent), saved as WebP and named after the person (`firstname-surname.webp`) in `public/media/team/`. Check the cut-out on a strong colour before publishing: no white halo around the hair, no holes in white clothing.
+- **Treatment:** natural colour on the grid, framed. The grid (half size, on `photo.background`, Paper) sits behind the person and never over them; the frame has a 1px Ink border and the Electric offset shadow (`photo.shadow`). No duotone or black and white. Shoot on plain white so the cut-out is clean.
+- **Video (optional):** a short clip of the same person that plays over the still when the pointer passes over the card, or on a tap or click, in the manner of a motorsport driver line-up. It plays once, holds on the last frame, and resets when the pointer leaves or the card is tapped again. One clip plays at a time. With reduced motion switched on, pointing does nothing; a click still plays it.
+  - **Film:** same session, camera position, framing, white background and light as the still, camera locked off on a tripod. The person starts in the pose of the still, then does one simple move (turn to camera, fold arms, nod or smile) and holds the end pose for a second. 3 to 4 seconds. No sound.
+  - **Still:** take the photo from the first frame of the clip, or shoot it without the person moving between the two, so the change from photo to video is not a jump.
+  - **Grid:** a video has no cut-out, so the grid fades out of the frame while the clip plays and returns when it stops. The white background of the clip takes the Paper colour.
+  - **File:** same 4:5 crop as the photo, 800 by 1000 pixels, MP4 (H.264), 25 frames a second, no audio track, under 500 KB, named to match the photo (`firstname-surname.mp4`) in `public/media/team/`. The site loads a clip only when someone asks for it, so the page stays light.
+- **No photo yet:** the card shows the person's initials on the grid. Never use a stock photo or an illustration in place of a person.
+- **Consent:** a photo is published only with the person's agreement, and is removed when they leave.
+
 Four treatments, defined on the "Plot - photo treatments" board:
 
 1. **Framed:** full colour, 1px Ink border, offset shadow. The default.

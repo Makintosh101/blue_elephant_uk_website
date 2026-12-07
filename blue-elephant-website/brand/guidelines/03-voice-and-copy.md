@@ -63,6 +63,16 @@ Mono, uppercase, parts separated by a spaced slash.
 - Products: a discipline letter and three digits: `V-001`, `A-004`.
 - Data: `WEIGHT`, `DAY`, `WEEK`.
 
+## People
+
+Each person on the team page has three pieces of text, kept in `src/content/sample.ts` (`team`).
+
+- **Name:** first name and surname, as the person signs their emails.
+- **Job title:** the real title, as on their email signature. Shown in mono capitals. No invented or playful titles.
+- **One line:** a single sentence on what this person does for the client. Start with a verb, name the thing they look after, 12 words at most. Write "Plans the video system for your show and runs it on the day." Do not write "Passionate about delivering world-class solutions."
+
+The team is grouped by department, leadership first, then in the order a client meets them: project management, the technical departments, warehouse and logistics. Within a department, list by seniority, then by surname.
+
 ## Numbers
 
 - Money: `£1,234.56`. Always two decimals.

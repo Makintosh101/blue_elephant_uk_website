@@ -111,8 +111,21 @@ export const kit: KitGroup[] = [
   ] },
 ];
 
+/* The team. One entry per person, grouped by department, in the order they appear on the page.
+   Portraits are cut-outs; leave out photo until one is supplied. Optional video clips play on hover or tap.
+   Names, titles and one-line descriptions remain placeholders until supplied. */
 export const team = [
-  { name: '[Name]', role: '[ROLE]' }, { name: '[Name]', role: '[ROLE]' }, { name: '[Name]', role: '[ROLE]' }, { name: '[Name]', role: '[ROLE]' },
+  { name: 'Leadership', people: [
+    { name: 'Will [Surname]', title: '[JOB TITLE]', line: '[One sentence on what Will does for the client.]', photo: '/media/team/will.webp', video: '/media/team/will.mp4' },
+    { name: 'Jason [Surname]', title: '[JOB TITLE]', line: '[One sentence on what Jason does for the client.]', photo: '/media/team/jason.webp', video: '/media/team/jason.mp4' },
+    { name: 'Gareth [Surname]', title: '[JOB TITLE]', line: '[One sentence on what Gareth does for the client.]', photo: '/media/team/gareth.webp', video: '/media/team/gareth.mp4' },
+  ] },
+  { name: '[Department]', people: [
+    { name: '[First name] [Surname]', title: '[JOB TITLE]', line: '[One sentence on what this person does for the client.]' },
+    { name: '[First name] [Surname]', title: '[JOB TITLE]', line: '[One sentence on what this person does for the client.]' },
+    { name: '[First name] [Surname]', title: '[JOB TITLE]', line: '[One sentence on what this person does for the client.]' },
+    { name: '[First name] [Surname]', title: '[JOB TITLE]', line: '[One sentence on what this person does for the client.]' },
+  ] },
 ];
 
 export const guides: Card[] = [

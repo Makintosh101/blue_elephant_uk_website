@@ -183,7 +183,9 @@
     "footer-clients-label": "Clients",
     "footer-company-label": "Company",
     "ex-hire-title": "Ex-hire sales",
-    "scroll-hint": "Scroll"
+    "scroll-hint": "Scroll",
+    "person-play": "Play video of",
+    "person-stop": "Stop video of"
   },
   "holding": {
     "$description": "Wording for the temporary holding page served on the live domain until launch (holding/).",

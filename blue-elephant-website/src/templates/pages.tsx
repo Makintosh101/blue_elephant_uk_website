@@ -416,7 +416,7 @@ export function AboutTemplate() {
         </Split>
       </Section>
       <SloganBand />
-      <Section tone="paper" title="Team"><People people={sample.team} /></Section>
+      <Section tone="paper" title="Team"><People departments={sample.team} /></Section>
       <Section title="What's important to us">
         <div className="cols">
           <div><h3 className="be-h3">Sustainability</h3><P>[The commitment, with something measurable.]</P></div>
@@ -431,7 +431,7 @@ export function TeamTemplate() {
   return (
     <>
       <PageHero label="About / Team" title="Our team" lede="[One sentence on the team: its size, experience and how it works.]" image={sample.media.party} />
-      <Section tone="paper" title="Team"><People people={sample.team} /></Section>
+      <Section tone="paper" title="Team"><People departments={sample.team} /></Section>
       <Section>
         <Split title="[Working at Blue Elephant]" image={sample.media.hall}>
           <P>[Two or three sentences on the crew, the culture and the standards the team holds itself to.]</P>

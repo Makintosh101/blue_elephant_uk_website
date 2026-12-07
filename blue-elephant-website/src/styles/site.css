@@ -212,11 +212,32 @@ html[data-intro] [data-reveal].is-in { opacity: 1; }
 .field--wide { grid-column: 1 / -1; }
 textarea.be-field { padding-block: var(--be-space-3); line-height: var(--be-type-body-line); resize: vertical; }
 
-/* People --------------------------------------------------------------------- */
-.people { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--be-layout-tile-min)), 1fr)); gap: var(--be-space-6); }
-.person { display: flex; flex-direction: column; gap: var(--be-space-2); }
-.person-photo { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; color: var(--be-color-text-muted); border: var(--be-shape-border) solid var(--be-color-border-strong); border-radius: var(--be-shape-radius); }
-.person .be-data { color: var(--be-color-text-muted); }
+/* People ---------------------------------------------------------------------
+   Staff portraits are cut-outs, so the grid sits behind each person, never over them.
+   The frame carries the offset shadow. While a video plays the grid fades out. */
+.team { display: flex; flex-direction: column; gap: var(--be-space-12); }
+.team-group { display: flex; flex-direction: column; gap: var(--be-space-5); }
+.team-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--be-space-4); padding-bottom: var(--be-space-3); border-bottom: var(--be-shape-border) solid var(--be-color-border-strong); }
+.team-head .be-data { color: var(--be-color-text-muted); }
+.people { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--be-layout-tile-min)), 1fr)); gap: var(--be-space-8) var(--be-space-6); }
+.person { display: flex; flex-direction: column; gap: var(--be-space-2); min-width: 0; }
+.person-photo { --be-grid-line: var(--be-grid-line-on-light); position: relative; isolation: isolate; overflow: hidden; aspect-ratio: var(--be-photo-portrait-ratio); margin: 0 var(--be-shadow-offset-sm) calc(var(--be-shadow-offset-sm) + var(--be-space-2)) 0; display: flex; align-items: center; justify-content: center; color: var(--be-color-text-muted);
+  background-color: var(--be-photo-background); border: var(--be-shape-border) solid var(--be-color-border-strong); border-radius: var(--be-shape-radius); box-shadow: var(--be-shadow-offset-sm) var(--be-shadow-offset-sm) 0 var(--be-photo-shadow); }
+.person-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--be-grid-line) var(--be-shape-border), transparent var(--be-shape-border)), linear-gradient(90deg, var(--be-grid-line) var(--be-shape-border), transparent var(--be-shape-border)); background-size: calc(var(--be-grid-cell) * var(--be-photo-grid-scale)) calc(var(--be-grid-cell) * var(--be-photo-grid-scale)); }
+.person-photo.is-playing::before { opacity: 0; }
+.person-photo img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: var(--be-photo-object-position); }
+button.person-photo { padding: 0; font: inherit; cursor: pointer; width: calc(100% - var(--be-shadow-offset-sm)); }
+.person-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--be-photo-object-position); mix-blend-mode: multiply; opacity: 0; }
+.person-photo.is-playing video { opacity: 1; }
+.person-photo.is-playing img { opacity: 0; }
+.person-cue { position: absolute; left: var(--be-space-2); bottom: var(--be-space-2); width: var(--be-space-8); height: var(--be-space-8); display: grid; place-items: center; background: var(--be-color-surface-brand); border: var(--be-shape-border) solid var(--be-color-border-strong); }
+.person-cue::before { content: ""; border-style: solid; border-width: var(--be-space-1) 0 var(--be-space-1) var(--be-space-2); border-color: transparent transparent transparent var(--be-color-core-white); translate: var(--be-shape-border) 0; }
+.person-photo.is-playing .person-cue { opacity: 0; }
+.person-title { color: var(--be-color-text-label); text-transform: uppercase; }
+.person-line { max-width: var(--be-layout-person-measure); }
+@media (prefers-reduced-motion: no-preference) {
+  .person-photo::before, .person-photo img, .person-photo video, .person-cue { transition: opacity var(--be-motion-duration-fast) var(--be-motion-ease); }
+}
 
 /* Simple pages (placeholders, not found) ------------------------------------ */
 .page-simple { padding-block: var(--be-layout-section-y); min-height: 60vh; }
