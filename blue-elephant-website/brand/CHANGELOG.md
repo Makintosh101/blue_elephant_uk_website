@@ -5,6 +5,10 @@
 - Added `photo.*` tokens and grouped `People` by department, with cut-out portraits on the grid and optional video on hover or tap.
 - Added team photo and video guidance to the foundations and voice guidelines.
 
+## 0.7.1 Development & Innovation
+
+- `copy.json`: new eighth discipline, `Development & Innovation`, in `brand.disciplines`. It is a service, with a page at `/services/development-innovation`, but not an equipment hire category.
+
 ## 0.7.0 Dimension line
 
 - `DimensionLine` carries the page label across the top of every hero. On the home page it is visible over the showreel before the headline types in.

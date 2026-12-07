@@ -8,7 +8,7 @@ Six links, in this order, then two buttons.
 
 | Menu | Address | Sub-pages | Notes |
 |---|---|---|---|
-| Services | `/services` | `/services/audio`, `video`, `lighting`, `scenic`, `rigging`, `power`, `broadcast` | Seven services, one page each |
+| Services | `/services` | `/services/audio`, `video`, `lighting`, `scenic`, `rigging`, `power`, `broadcast`, `development-innovation` | Eight services, one page each. Development & Innovation is not an equipment hire category |
 | Markets | `/markets` | `/markets/corporate-conference`, `exhibition-trade-show`, `sports`, `fashion`, `brand-activation-product-launches`, `live-music`, `walk-through-experiences`, `virtual-production` | Eight markets, one page each |
 | Work | `/work` | `/work/<project>` | Filterable grid; one page per project, tagged by market and service |
 | Venues | `/venues` | `/venues/<venue>` | Index explains the venue service offering and lists partners first, then other venues we have worked in; one page per venue with at least one job, listing the spaces used and the productions there. Page heading: Venue Services & Partners |

@@ -112,7 +112,7 @@ export const previewProjects: Project[] = [
     pageTitle: 'COP28 Dubai | Hybrid Meetings and Streaming by Blue Elephant',
     summary: 'Blue Elephant delivered multilingual hybrid meetings and live streaming across all 60 COP28 negotiation spaces from a central operations centre in Dubai.',
     market: 'Corporate & Conference',
-    services: ['Broadcast', 'Video', 'Audio'],
+    services: ['Broadcast', 'Video', 'Audio', 'Development & Innovation'],
     client: 'Identity Global',
     venue: 'Dubai Exhibition Centre, Expo City Dubai',
     venueSlug: 'dubai-exhibition-centre',

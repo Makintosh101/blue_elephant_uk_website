@@ -345,7 +345,7 @@ export function EquipmentTemplate() {
           <input className="be-field" id="q" name="q" type="search" placeholder="Search equipment" />
           <button className="be-btn be-btn--strong" type="submit">{actions.search}</button>
         </form>
-        <Chips items={['All', ...brand.disciplines, siteCopy['ex-hire-title']]} current="All" />
+        <Chips items={['All', ...sample.hireCategories, siteCopy['ex-hire-title']]} current="All" />
         <ProductGrid products={[...sample.products, ...sample.products.slice(0, 2).map((p) => ({ ...p, ref: p.ref + 'b', isNew: false }))]} />
         <p className="be-small">{legal['kit-list']}</p>
       </Section>

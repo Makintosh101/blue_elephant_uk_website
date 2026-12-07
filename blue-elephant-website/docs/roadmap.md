@@ -21,7 +21,7 @@ Content Blue Elephant supplies (the bottleneck — start collecting now):
 
 | Content | For |
 |---|---|
-| Copy for the seven service pages and eight market pages | `/services/*`, `/markets/*` |
+| Copy for the eight service pages and eight market pages | `/services/*`, `/markets/*` |
 | Real projects: name, client (with the client's permission — never invented), photos, market and service tags | `/work/*` |
 | Partner venue list and the venue services offer | `/venues/*` |
 | Team names, roles and photos; values and sustainability commitments | `/about/*` |
