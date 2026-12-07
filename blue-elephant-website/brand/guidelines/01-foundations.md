@@ -116,6 +116,14 @@ The grid always starts at the top-left edge of the sheet, never at the edge of t
 
 On pointer devices the grid can be rubbed out by the cursor (`grid.rub.*`): a small brush while moving, growing while still until the section is clear, then closing back in place. It is off for touch screens and reduced motion, and must never be needed to read content.
 
+### Dimension line
+
+The dimension line is a thin rule with a tick at each end and a mono label in the middle, like the line that carries a measurement on a technical drawing. It runs the full width of the content column at the top of every page hero and carries the page label.
+
+The rule and ticks are one border thick (`shape.border`); the ticks are `layout.dimension-tick` tall. The whole mark takes the text colour of the surface it sits on.
+
+Use one per page hero. It is a page-opening mark, not a general divider; do not use it between ordinary sections. On slides and documents it sits in the same place: across the top of covers and section openers.
+
 ## Imagery
 
 Four treatments, defined on the "Plot - photo treatments" board:

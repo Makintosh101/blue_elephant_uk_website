@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 Dimension line
+
+- `DimensionLine` carries the page label across the top of every hero. On the home page it is visible over the showreel before the headline types in.
+- New token `layout.dimension-tick` sets the end tick height. The [foundations guideline](guidelines/01-foundations.md#dimension-line) covers use on page heroes, covers and section openers.
+
 ## 0.6.3 Share card
 
 - New asset `public/brand/og.png` (1200 × 630): the white-name logo on the darkest surface with the full-strength slide grid, used as the default share image for social links and AI citation cards. Generated from tokens; regenerate if the logo or dark surface changes.

@@ -1,5 +1,5 @@
-/* Home page intro. On landing the visitor sees the showreel under the grid, with just the logo and a small menu
-   button over it. On the first scroll the full top bar appears and the hero text types onto the page; back at the very top the page returns to the clean video.
+/* Home page intro. On landing the visitor sees the showreel under the grid, with the logo, menu button and
+   dimension line over it. On the first scroll the full top bar appears and the headline types onto the page; back at the very top the page returns to the clean video.
 
    Plain browser code with no framework, so the live site (through HeroIntro.tsx) and the design sandbox run the same file.
    The words are always in the page for search engines and screen readers; only their visibility is animated.

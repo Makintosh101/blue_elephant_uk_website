@@ -1,7 +1,7 @@
 {
   "$meta": {
     "name": "Blue Elephant brand tokens",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "status": "Foundations and logo colours in review",
     "note": "Single source of truth. Edit values here only, then run: npm run tokens. Never edit the generated files.",
     "generated": true
@@ -505,6 +505,10 @@
   "layout.header-height": {
     "value": "72px",
     "description": "Height of the site header bar."
+  },
+  "layout.dimension-tick": {
+    "value": "17px",
+    "description": "Dimension line: height of the tick at each end."
   },
   "layout.column-min": {
     "value": "320px",

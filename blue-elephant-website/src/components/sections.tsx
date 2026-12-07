@@ -8,9 +8,23 @@ import { ButtonLink } from './Button';
 
 const two = (n: number) => String(n).padStart(2, '0');
 
+/** Dimension line: the drafting mark that opens a page. A thin rule with a tick at each end and a mono label
+    in a break in the middle. It takes the text colour of whatever it sits on. */
+export function DimensionLine({ label }: { label: string }) {
+  return (
+    <div className="dimension">
+      <span className="dimension-tick" aria-hidden="true" />
+      <span className="dimension-rule" aria-hidden="true" />
+      <span className="dimension-label be-label">{label}</span>
+      <span className="dimension-rule" aria-hidden="true" />
+      <span className="dimension-tick" aria-hidden="true" />
+    </div>
+  );
+}
+
 /** Opening band of a page. Dark grid; with `image` or `video` the media sits under the tint and grid.
-    `intro` is for the home page only: the showreel fills the first screen with no text, and the label, title and
-    children type or fade in on the first scroll (see src/lib/heroIntro.ts). */
+    `intro` is for the home page only: the dimension line opens the showreel, and the title and children
+    type or fade in on the first scroll (see src/lib/heroIntro.ts). */
 export function PageHero({ label, title, lede, image, video, poster, children, size = 'page', intro = false }: {
   label: string; title: string; lede?: string; image?: string; video?: string; poster?: string; children?: ReactNode; size?: 'home' | 'page'; intro?: boolean;
 }) {
@@ -23,7 +37,7 @@ export function PageHero({ label, title, lede, image, video, poster, children, s
   );
   const words = (
     <div className="wrap">
-      <span className="be-label" data-type={intro ? 16 : undefined}>{label}</span>
+      {intro ? null : <DimensionLine label={label} />}
       <h1 className={size === 'home' ? 'be-display-xl' : 'be-display-l'} data-type={intro ? 34 : undefined}>{title}</h1>
       {lede ? <p className="be-lede">{lede}</p> : null}
       {children}
@@ -35,6 +49,7 @@ export function PageHero({ label, title, lede, image, video, poster, children, s
       <section className={`${classes} hero--intro`}>
         <div className="hero-stage">
           {media}
+          <div className="wrap hero-dim"><DimensionLine label={label} /></div>
           {words}
           <span className="hero-hint be-label" aria-hidden="true">{siteCopy['scroll-hint']}</span>
         </div>
