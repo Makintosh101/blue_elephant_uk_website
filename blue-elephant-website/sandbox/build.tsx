@@ -11,11 +11,18 @@ import ts from 'typescript';
 import { MobileBar } from '../src/components/MobileBar';
 import { SiteFooter } from '../src/components/SiteFooter';
 import { SiteHeader } from '../src/components/SiteHeader';
+import fixture from '../src/content/catalogue-fixture.json';
 import * as sample from '../src/content/sample';
+import { indexCatalogue, parseCatalogue, withoutImages, withoutPrices } from '../src/lib/catalogue';
 import * as T from '../src/templates/pages';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f: string) => readFileSync(join(root, f), 'utf8');
+
+// The catalogue views use the file Blue Elephant supplied, without pictures: its image addresses are not live.
+const catalogue = indexCatalogue(withoutPrices(withoutImages(parseCatalogue(fixture))).catalogue);
+const [category] = catalogue.catalogue.categories;
+const item = catalogue.items.get('l-acoustics-syva-system-white') ?? catalogue.catalogue.items[0];
 
 const views: [id: string, name: string, node: ReactNode][] = [
   ['home', 'Home', <T.HomeTemplate />],
@@ -27,11 +34,12 @@ const views: [id: string, name: string, node: ReactNode][] = [
   ['project', 'Project (example)', <T.ProjectTemplate />],
   ['venues', 'Venues', <T.VenuesTemplate />],
   ['venue', 'Venue (example)', <T.VenueTemplate />],
-  ['equipment', 'Equipment hire', <T.EquipmentTemplate />],
-  ['item', 'Equipment item (example)', <T.ItemTemplate />],
+  ['equipment', 'Equipment hire', <T.EquipmentTemplate index={catalogue} />],
+  ['category', `Equipment category: ${category.name}`, <T.CategoryTemplate index={catalogue} category={category} />],
+  ['item', 'Equipment item (example)', <T.ItemTemplate index={catalogue} item={item} />],
   ['kit-list', 'Kit list and quote request', <T.KitListTemplate />],
-  ['about', 'About', <T.AboutTemplate />],
-  ['team', 'About: Team', <T.TeamTemplate />],
+  ['about', 'About', <T.AboutTemplate departments={sample.team} />],
+  ['team', 'About: Team', <T.TeamTemplate departments={sample.team} />],
   ['values', "About: What's important to us", <T.ValuesTemplate />],
   ['guides', 'Guides', <T.GuidesTemplate />],
   ['guide', 'Guide article (example)', <T.GuideTemplate />],

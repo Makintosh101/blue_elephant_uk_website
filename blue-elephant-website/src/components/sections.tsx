@@ -1,6 +1,7 @@
 /* Page sections: the building blocks every page template is assembled from.
    Each one is styled in src/styles/site.css using tokens only. Text comes in as props;
    shared wording is read from brand/copy.json through src/lib/brand.ts. */
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { actions, copy, siteCopy } from '@/lib/brand';
@@ -184,29 +185,35 @@ export function Quotes({ quotes, swipe = false }: { quotes: { text: string; who:
   );
 }
 
-export type Product = { ref: string; brand: string; name: string; image: string; href: string; specs: [string, string][]; isNew?: boolean };
+export type Picture = { src: string; width: number; height: number };
+export type Product = { ref?: string; label: string; name: string; image?: Picture; href: string; specs: [string, string][]; isNew?: boolean };
 
-/** Equipment card. No prices: the website shows specifications only. */
-export function ProductGrid({ products, swipe = false }: { products: Product[]; swipe?: boolean }) {
+/** Equipment card. No prices: the website shows specifications only. A card without a picture keeps the grid plate.
+    `heading` is the level of the card titles: one below the heading the grid sits under. */
+export function ProductGrid({ products, swipe = false, heading: Heading = 'h3' }: { products: Product[]; swipe?: boolean; heading?: 'h2' | 'h3' | 'h4' }) {
   return (
     <ul className={`products${swipe ? ' swipe' : ''}`}>
       {products.map((p) => (
-        <li key={p.ref}>
+        <li key={p.ref ?? p.href}>
           <article className="product be-card">
             <Link className="product-img be-surface-paper be-grid" href={p.href} aria-label={p.name}>
-              <img src={p.image} alt="" width={900} height={1000} loading="lazy" />
-              <span className="be-tag product-ref">{p.ref}</span>
+              {p.image ? <Image src={p.image.src} alt="" width={p.image.width} height={p.image.height} sizes="(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 33vw" /> : null}
+              {p.ref ? <span className="be-tag product-ref">{p.ref}</span> : null}
               {p.isNew ? <span className="be-tag be-tag--new product-new">{copy.labels.new}</span> : null}
             </Link>
             <div className="product-body">
-              <span className="be-label">{p.brand}</span>
-              <h3 className="be-h4"><Link href={p.href}>{p.name}</Link></h3>
-              <dl className="product-specs">
-                {p.specs.map(([k, v]) => (
-                  <div key={k}><dt>{k}</dt><dd className="be-data">{v}</dd></div>
-                ))}
-              </dl>
-              <ButtonLink href="/equipment/kit-list">{actions['add-to-kit']}</ButtonLink>
+              {p.label ? <span className="be-label">{p.label}</span> : null}
+              <Heading className="be-h4 product-name"><Link href={p.href}>{p.name}</Link></Heading>
+              <div className="product-foot">
+                {p.specs.length > 0 && (
+                  <dl className="product-specs">
+                    {p.specs.map(([k, v]) => (
+                      <div key={k}><dt>{k}</dt><dd className="be-data">{v}</dd></div>
+                    ))}
+                  </dl>
+                )}
+                <ButtonLink href="/equipment/kit-list">{actions['add-to-kit']}</ButtonLink>
+              </div>
             </div>
           </article>
         </li>
@@ -262,26 +269,48 @@ export function Field({ id, label, type = 'text', wide = false, placeholder }: {
   );
 }
 
-export type Person = { name: string; title: string; line: string; photo?: string; video?: string };
-export type Department = { name: string; people: Person[] };
+export type Person = { id?: string; name: string; title?: string; line?: string; photo?: Picture; video?: string };
+/** A department and its people. A group with no name has no heading: people who have no department yet. */
+export type Department = { name?: string; people: Person[] };
 
 const initials = (name: string) => name.includes('[') ? '' : name.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
-/** The team, grouped by department. Each person: portrait, name, job title, and one line on what they do for the client.
-    Portraits are cut-outs with the grid behind the person, in a frame with the offset shadow (`photo.*`).
+// The portrait frame is upright (`photo.portrait-ratio`, 4:5) and at most this many pixels wide.
+const frameRatio = 4 / 5;
+const frameWidth = 340;
+
+/* Portraits kept in this site are plain images. One sent by the App's API is at another address, so it goes through
+   next/image, which fetches it on the server and serves it from this site's own address.
+   A photo fills the frame and is cropped from the centre. One that is wider than the frame loses its sides, so it has
+   to be fetched wider than the frame for its height to fill it: a 16:9 photo needs more than twice the frame's width. */
+function Portrait({ photo, alt }: { photo: Picture; alt: string }) {
+  if (photo.src.startsWith('/')) return <img src={photo.src} alt={alt} width={photo.width} height={photo.height} loading="lazy" />;
+  const widen = Math.max(1, photo.width / photo.height / frameRatio);
+  const sizes = `(max-width: 760px) ${Math.ceil(78 * widen)}vw, ${Math.ceil(frameWidth * widen)}px`;
+  return <Image src={photo.src} alt={alt} width={photo.width} height={photo.height} sizes={sizes} />;
+}
+
+/** The team, grouped by department. Each person: portrait, name, and where supplied a job title and one line on what
+    they do for the client. Portraits are cut-outs with the grid behind the person, in a frame with the offset shadow
+    (`photo.*`); without one the card shows the person's initials.
     A short video plays over the still on hover or tap when supplied (src/lib/personVideo.ts). */
 export function People({ departments }: { departments: Department[] }) {
   return (
     <div className="team">
-      {departments.map((department, index) => (
-        <section key={department.name} className="team-group" aria-labelledby={`team-${index}`}>
-          <header className="team-head">
-            <h3 className="be-h3" id={`team-${index}`}>{department.name}</h3>
-            <span className="be-data">{two(department.people.length)}</span>
-          </header>
+      {departments.map((department, index) => {
+        // Without a department heading the names sit one level up, directly under the section's heading.
+        const Name = department.name ? 'h4' : 'h3';
+        return (
+        <section key={department.name ?? index} className={`team-group${department.name ? '' : ' team-group--open'}`} aria-labelledby={department.name ? `team-${index}` : undefined}>
+          {department.name ? (
+            <header className="team-head">
+              <h3 className="be-h3" id={`team-${index}`}>{department.name}</h3>
+              <span className="be-data">{two(department.people.length)}</span>
+            </header>
+          ) : null}
           <ul className="people swipe">
-            {department.people.map((person) => (
-              <li key={person.name} className="person">
+            {department.people.map((person, position) => (
+              <li key={person.id ?? `${person.name}-${position}`} className="person">
                 {person.photo && person.video ? (
                   <button
                     type="button"
@@ -293,24 +322,25 @@ export function People({ departments }: { departments: Department[] }) {
                     aria-pressed="false"
                     aria-label={`${siteCopy['person-play']} ${person.name}`}
                   >
-                    <img src={person.photo} alt="" width={800} height={1000} loading="lazy" />
+                    <Portrait photo={person.photo} alt="" />
                     <span className="person-cue" aria-hidden="true" />
                   </button>
                 ) : (
                   <div className="person-photo">
                     {person.photo
-                      ? <img src={person.photo} alt={`${person.name}, ${person.title}`} width={800} height={1000} loading="lazy" />
+                      ? <Portrait photo={person.photo} alt={[person.name, person.title].filter(Boolean).join(', ')} />
                       : <span className="be-h2" aria-hidden="true">{initials(person.name)}</span>}
                   </div>
                 )}
-                <h4 className="be-h4">{person.name}</h4>
-                <span className="be-data person-title">{person.title}</span>
-                <p className="be-small person-line">{person.line}</p>
+                <Name className="be-h4">{person.name}</Name>
+                {person.title ? <span className="be-data person-title">{person.title}</span> : null}
+                {person.line ? <p className="be-small person-line">{person.line}</p> : null}
               </li>
             ))}
           </ul>
         </section>
-      ))}
+        );
+      })}
       <PersonVideos />
     </div>
   );
