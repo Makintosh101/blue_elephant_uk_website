@@ -25,7 +25,7 @@ The domain **blueelephantuk.com** (registered at Bluehost until 2033) has its DN
 
 ## Security
 
-- Both projects send security headers on every response: a Content-Security-Policy matched to what each site actually loads, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` and a locked-down `Permissions-Policy`. The website's live in `next.config.ts`; the holding page's in `holding/vercel.json`. **Phase 4: the catalogue image host must be added to the website's `img-src` and to `images.remotePatterns`.**
+- Both projects send security headers on every response: a Content-Security-Policy matched to what each site actually loads, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` and a locked-down `Permissions-Policy`. The website's live in `next.config.ts`; the holding page's in `holding/vercel.json`. Catalogue pictures come from the App's API Backend through `next/image`: its two hosts are the only outside addresses allowed in `images.remotePatterns`, and because the resized copies are served from the website's own address, `img-src` stays `'self'`.
 - Dependabot (`.github/dependabot.yml` at the repository root) raises a weekly PR for dependency updates — routine bumps grouped into one PR, each with its own Vercel preview to check before merging.
 - The DMARC record sends reports to `dmarc-reports@blueelephantuk.com`; that alias must exist in Google Workspace or the reports are lost. After months of clean reports, tighten the DMARC policy from `p=none` to `p=quarantine`.
 
@@ -53,7 +53,32 @@ Set under Project > Settings > Environment Variables. Names and meanings live in
 | `SITE_URL` | Production only | The real public address, no trailing slash. Leave **unset** until the custom domain exists: the code falls back to the address Vercel gives the project. Never leave it on the example.com placeholder — the sitemap and canonical links would point at the wrong site |
 | `SITE_INDEXABLE` | Production only | `false` until launch. Previews are never indexable regardless |
 | `NEXT_PUBLIC_APP_LOGIN_URL` | All | The App's login page, for the "Client login" button |
-| `CATALOGUE_API_URL`, `CATALOGUE_API_KEY` | Production and Preview, phase 4 | Server only, read by the catalogue fetch. Never prefix with `NEXT_PUBLIC_`, never send to a browser |
+| `CATALOGUE_API_URL`, `CATALOGUE_API_KEY` | Production and Preview | Server only, read by the catalogue fetch. Never prefix with `NEXT_PUBLIC_`, never send to a browser. Mark the key **Sensitive**. See Catalogue below |
+
+## Catalogue
+
+The equipment pages are built from the App's API Backend (`docs/catalogue-api.md`; the backend's hand-off has the full detail). The App has two separate systems, each with its own key:
+
+| | `CATALOGUE_API_URL` | Key |
+|---|---|---|
+| Dev | `https://be-app-api-service-dev-ot6qzqpgva-ew.a.run.app` | Dev key |
+| Production (not released yet on 8 December 2026) | `https://be-app-api-service-qc652ookkq-ew.a.run.app` | Production key |
+
+Which Vercel environment uses which:
+
+| Vercel environment | Now | From the catalogue's production release |
+|---|---|---|
+| Preview | Dev URL and dev key | Dev URL and dev key |
+| Production | Dev URL and dev key, while `main` is still the development site | Production URL and production key |
+| Local | Neither: the supplied file is used | Neither |
+
+- A key starts with `bei_` and is shown once when Blue Elephant issues it. Put it straight into Vercel as a Sensitive variable. Never in the repository, a URL, a ticket or a message.
+- If either variable is missing, the build does not fail: it uses the supplied file (`src/content/catalogue-fixture.json`) and shows no pictures, and says so in the build log. The exception is a launched site (`SITE_INDEXABLE=true`), which refuses to build without both.
+- A variable change does not rebuild anything: redeploy afterwards. Check the connection first with the `curl` line in the hand-off's Quick start; expect `200`.
+- When Blue Elephant replaces a key the old one stops at once. Agree a time, update the variable, redeploy. Until then the site keeps serving its last good pages.
+- The catalogue is fetched once per build and once a day after that. If the key's request limit is used up (`429`), the build waits for the time the API gives and asks again, three attempts at most; the dev key allows one request a minute. If a build fails with `Catalogue API answered <status> <code> (correlation <id>)`, the previous deployment stays live; send Blue Elephant the status, the code, the correlation id and the time, never the key.
+- In a Codespace the two values can be kept as **Codespaces secrets** named `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` instead of in `.env.local`; they take priority over the empty lines in that file. Terminals opened before a secret was added do not have it: open a new one.
+- Pictures are resized by Vercel's image optimisation, which is billed by use. Watch the project's Usage tab in the first month with the full catalogue.
 
 ## The Vercel CLI
 
@@ -93,7 +118,7 @@ Expect `200`. A `404` with header `x-vercel-error: NOT_FOUND` means no deploymen
 ## Before launch
 
 1. Follow "Launch day" above to move the domain from the holding project to the website project.
-2. Make sure every launched page is in `src/app/sitemap.ts` and no longer `noindex` (see `AGENTS.md`).
+2. Make sure every launched page is in `src/app/sitemap.ts` and no longer `noindex` (see `AGENTS.md`). Catalogue pages add themselves; the catalogue must be on the production API and key by then (Catalogue above), because production issues its own slugs and a launched site will not build without both variables.
 3. Ship the **301 redirect map from the old Wix addresses** to the matching new pages (via `redirects` in `next.config.ts`), so the domain's accumulated search ranking transfers instead of dying on 404s. Capture the old URL list from Google Search Console (the site's existing verification records still work) while Google still lists them.
 4. Add `src/app/llms.txt` (served at `/llms.txt`): a plain-text summary of the company and the site's main pages, for AI crawlers. Pointless before launch while the site is noindexed.
 5. Add `BreadcrumbList` JSON-LD to the deep pages (services, markets, work, equipment items) once real content is in place; the `Organization` and `WebSite` blocks already ship in the layout.

@@ -2,12 +2,15 @@
    In the design sandbox they are filled with src/content/sample.ts; in production (phase 3 and 4)
    they are filled from content files and the catalogue API. */
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ButtonLink } from '@/components/Button';
-import { CardGrid, Chips, Field, KitList, MetaStrip, PageHero, People, ProductGrid, Prose, Quotes, Section, SpecTable, Split, TileGrid } from '@/components/sections';
+import { EquipmentSearch } from '@/components/EquipmentSearch';
+import { CardGrid, Chips, Field, KitList, MetaStrip, PageHero, People, ProductGrid, Prose, Quotes, Section, SpecTable, Split, TileGrid, type Product } from '@/components/sections';
 import { HeroIntro } from '@/components/HeroIntro';
 import { SloganBand } from '@/components/SloganBand';
-import { actions, brand, copy, legal, pageLabel, sheetLabel, siteCopy } from '@/lib/brand';
+import { actions, bigNumber, brand, copy, legal, pageLabel, sheetLabel, siteCopy } from '@/lib/brand';
+import { categoryPath, categorySections, equipmentPath, groupTrail, itemPath, type CatalogueCategory, type CatalogueIndex, type CatalogueItem } from '@/lib/catalogue';
 import { quotePath } from '@/lib/site';
 import * as sample from '@/content/sample';
 import { hasProjectText, projectCard, projectMainPhoto, projectPhotos, relatedProjects, type Project, type ProjectPhoto } from '@/content/projects';
@@ -335,45 +338,137 @@ export function VenueTemplate({ venue }: { venue?: Venue } = {}) {
   );
 }
 
-export function EquipmentTemplate() {
+const equipmentLabel = pageLabel(equipmentPath);
+const itemCount = (count: number) => `${bigNumber(count)} ${count === 1 ? 'item' : 'items'}`;
+
+/* A catalogue item as an equipment card. `label` names where the item sits; it is left off under a heading that already says so. */
+function itemCard(index: CatalogueIndex, item: CatalogueItem, labelled = true): Product {
+  const [picture] = item.images;
+  const place = [index.categories.get(item.category), ...groupTrail(index, item.group).slice(-1)].flatMap((entry) => entry?.name ?? []);
+  return {
+    label: labelled ? place.join(' / ') : '',
+    name: item.name,
+    href: itemPath(item),
+    image: picture ? { src: picture.url, width: picture.width, height: picture.height } : undefined,
+    specs: item.specs.map(({ label, value }) => [label, value]),
+  };
+}
+
+/** The catalogue's front page: search, then one tile per category. */
+export function EquipmentTemplate({ index }: { index: CatalogueIndex }) {
+  const tiles = index.catalogue.categories.map((category) => ({
+    label: category.name, href: categoryPath(category.slug), text: itemCount(index.itemsByCategory.get(category.slug)?.length ?? 0),
+  }));
   return (
     <>
-      <PageHero label={sheetLabel(1, 'Equipment hire')} title="Equipment hire" lede="[One sentence on the range: the same kit Blue Elephant uses on its own productions.]" />
-      <Section tone="paper">
-        <form className="search" role="search">
-          <label className="be-label" htmlFor="q" hidden>{actions.search}</label>
-          <input className="be-field" id="q" name="q" type="search" placeholder="Search equipment" />
-          <button className="be-btn be-btn--strong" type="submit">{actions.search}</button>
-        </form>
-        <Chips items={['All', ...sample.hireCategories, siteCopy['ex-hire-title']]} current="All" />
-        <ProductGrid products={[...sample.products, ...sample.products.slice(0, 2).map((p) => ({ ...p, ref: p.ref + 'b', isNew: false }))]} />
+      <PageHero label={sheetLabel(1, equipmentLabel)} title={equipmentLabel} lede="[One sentence on the range: the same kit Blue Elephant uses on its own productions.]" />
+      <Section tone="paper"><EquipmentSearch label={actions.search} /></Section>
+      <Section title="Categories" link={{ href: `${equipmentPath}/ex-hire`, label: siteCopy['ex-hire-title'] }}>
+        <TileGrid tiles={tiles} />
         <p className="be-small">{legal['kit-list']}</p>
       </Section>
     </>
   );
 }
 
-export function ItemTemplate() {
-  const item = sample.products[0];
+/** One category: every item in it, under the catalogue's own groups. Groups organise the page; they are never part of an address. */
+export function CategoryTemplate({ index, category }: { index: CatalogueIndex; category: CatalogueCategory }) {
+  const { ungrouped, sections } = categorySections(index, category.slug);
+  const cards = (items: CatalogueItem[]) => items.map((item) => itemCard(index, item, false));
   return (
     <>
-      <PageHero label="Equipment hire / Video / Racks & systems" title={item.name} />
+      <PageHero label={`${equipmentLabel} / ${category.name}`} title={category.name} />
+      <Section tone="paper">
+        {sections.length > 1 && (
+          <nav aria-label={`${category.name} groups`}>
+            <ul className="chips">
+              {sections.map(({ group }) => <li key={group.slug}><a className="chip be-data" href={`#${group.slug}`}>{group.name}</a></li>)}
+            </ul>
+          </nav>
+        )}
+        <div className="catalogue">
+          {ungrouped.length > 0 && <ProductGrid products={cards(ungrouped)} heading="h2" />}
+          {sections.map(({ group, items, nested, count }) => (
+            <section key={group.slug} className="catalogue-group" id={group.slug} aria-labelledby={`${group.slug}-title`}>
+              <header className="catalogue-head">
+                <h2 className="be-h2" id={`${group.slug}-title`}>{group.name}</h2>
+                <span className="be-data">{itemCount(count)}</span>
+              </header>
+              {items.length > 0 && <ProductGrid products={cards(items)} />}
+              {nested.map((entry) => (
+                <div key={entry.group.slug} className="catalogue-sub" id={entry.group.slug}>
+                  <div className="catalogue-sub-head">
+                    {entry.within.length > 0 && <span className="be-label">{entry.within.map(({ name }) => name).join(' / ')}</span>}
+                    <h3 className="be-h3">{entry.group.name}</h3>
+                  </div>
+                  <ProductGrid products={cards(entry.items)} heading="h4" />
+                </div>
+              ))}
+            </section>
+          ))}
+        </div>
+        <p className="be-small">{legal['kit-list']}</p>
+      </Section>
+    </>
+  );
+}
+
+/** One item. Only what the catalogue holds is shown: no picture, description or specification means no such block. */
+export function ItemTemplate({ index, item }: { index: CatalogueIndex; item: CatalogueItem }) {
+  const category = index.categories.get(item.category);
+  const trail = groupTrail(index, item.group);
+  const [picture, ...morePictures] = item.images;
+  const paragraphs = (item.description ?? '').split(/\n\s*\n/).map((text) => text.trim()).filter(Boolean);
+  const related = item.related.flatMap((slug) => index.items.get(slug) ?? []);
+  return (
+    <>
+      <PageHero label={[equipmentLabel, category?.name].filter(Boolean).join(' / ')} title={item.name} />
       <Section>
         <div className="cols">
-          <div className="item-img be-surface-paper be-grid be-raise be-raise--lg"><img src={item.image} alt={item.name} width={900} height={1000} /></div>
+          {picture && (
+            <div>
+              <div className="item-img be-surface-paper be-grid be-raise be-raise--lg">
+                <Image src={picture.url} alt={picture.alt} width={picture.width} height={picture.height} sizes="(max-width: 760px) 100vw, 50vw" preload />
+              </div>
+              {morePictures.length > 0 && (
+                <ul className="item-thumbs">
+                  {morePictures.map((image, position) => (
+                    <li key={image.url}>
+                      <a className="be-surface-paper be-grid" href={image.url} aria-label={`${item.name}, picture ${position + 2}`}>
+                        <Image src={image.url} alt="" width={image.width} height={image.height} sizes="(max-width: 760px) 33vw, 160px" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
           <div>
-            <span className="be-label">{item.brand} / {item.ref}</span>
-            <P>[The item description from the catalogue: what it is, what it is used for, and what comes in the case.]</P>
+            <nav aria-label="Breadcrumb">
+              <ol className="crumbs be-label">
+                <li><Link className="be-link" href={equipmentPath}>{equipmentLabel}</Link></li>
+                {category && <li><Link className="be-link" href={categoryPath(category.slug)}>{category.name}</Link></li>}
+                {trail.map((group, position) => (
+                  <li key={group.slug}>
+                    {/* The outermost group and the item's own group always have a section on the category page. */}
+                    {position === 0 || position === trail.length - 1
+                      ? <Link className="be-link" href={`${categoryPath(item.category)}#${group.slug}`}>{group.name}</Link>
+                      : group.name}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            {paragraphs.map((text, position) => <p key={position} className="be-body item-text">{text}</p>)}
             <div className="actions">
               <ButtonLink href="/equipment/kit-list" size="lg" raise="ink">{actions['add-to-kit']}</ButtonLink>
               <ButtonLink href={quotePath} variant="outline" size="lg">{actions.quote}</ButtonLink>
             </div>
             <p className="be-small">{legal['kit-list']}</p>
-            <SpecTable rows={sample.itemSpecs} />
+            {item.specs.length > 0 && <SpecTable rows={item.specs.map(({ label, value }) => [label, value])} />}
           </div>
         </div>
       </Section>
-      <Section tone="paper" title="Often hired with"><ProductGrid products={sample.products.slice(1, 4)} /></Section>
+      {related.length > 0 && <Section tone="paper" title="Often hired with"><ProductGrid products={related.map((entry) => itemCard(index, entry))} /></Section>}
     </>
   );
 }

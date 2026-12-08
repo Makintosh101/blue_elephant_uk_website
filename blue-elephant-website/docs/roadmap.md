@@ -38,11 +38,16 @@ Decisions needed before phase 3 starts:
 
 ## Phase 4 — catalogue and kit list
 
-- The equipment catalogue is read from the App's API Backend by the server only, with a read-only key from the environment (`CATALOGUE_API_URL`, `CATALOGUE_API_KEY`), cached for 24 hours. Never from the browser; no prices on the website.
-- A working kit list; "Request a quote" moves from `/contact` to the kit list flow (`quotePath` in `src/lib/site.ts`).
-- Catalogue pages join the sitemap automatically.
+- ~~The equipment catalogue is read from the App's API Backend by the server only, with a read-only key from the environment (`CATALOGUE_API_URL`, `CATALOGUE_API_KEY`), cached for 24 hours. Never from the browser; no prices on the website.~~ Built, 8 December 2026: `/equipment`, a page per category and a page per item, with search, redirects for former addresses and the image allowlist (`docs/catalogue-api.md` > Delivered and built).
+- ~~Catalogue pages join the sitemap automatically.~~ Done with the above: categories, and items once their description reaches 160 characters.
+- A working kit list; "Request a quote" moves from `/contact` to the kit list flow (`quotePath` in `src/lib/site.ts`). Not started: "Add to kit list" still opens the sample kit list. It waits on the form destination decision below.
 
-Waiting on the App team: the endpoint, a read-only key, and an agreed response shape. The draft contract both sides build to is `docs/catalogue-api.md`; the next step is a **sample response from the backend developer** so the website side can be built and tested against it before the real API is live.
+Still to do for the catalogue:
+
+1. **Set the dev key in Vercel** for Preview, and for Production while that is still the development site (`docs/deployment.md` > Catalogue). Until then the site shows the supplied file without pictures.
+2. **Production release of the endpoint** by the App team, then the production key (`docs/catalogue-api.md`).
+3. **Content**: only 3 of 936 items have a description long enough to be indexed, and the equipment page's introduction is still a placeholder. Every description written in the App becomes an indexable page at the next daily refresh.
+4. **Home page**: "Hire the kit we use" still shows three sample cards. Blue Elephant chooses which items to feature; the API has no "featured" field today.
 
 ## Launch
 
@@ -63,5 +68,6 @@ Decision needed: **the domain name.** Buying and pointing it early costs nothing
 | Form destination (email service or App backend) | Phase 3 forms | Blue Elephant + App team |
 | Legal copy author and approver | Phase 3 footer pages | Blue Elephant |
 | Guides: first topics or park it | Phase 3 guides | Blue Elephant |
-| Catalogue API shape, key and sample response | Phase 4 | App team |
+| Catalogue: dev key into Vercel; production release of the endpoint and its key | Phase 4 pictures and going live | Blue Elephant + App team |
+| Which items the home page features | Home page equipment section | Blue Elephant |
 | Domain name | Launch | Blue Elephant |

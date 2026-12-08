@@ -1,0 +1,379 @@
+{
+  "data": {
+    "generatedAt": "2026-12-07T21:20:07Z",
+    "categories": [
+      {
+        "slug": "audio",
+        "name": "Audio",
+        "previousSlugs": []
+      },
+      {
+        "slug": "av-networking",
+        "name": "AV Networking",
+        "previousSlugs": []
+      },
+      {
+        "slug": "cable",
+        "name": "Cable",
+        "previousSlugs": []
+      },
+      {
+        "slug": "heavy-mains-power-cable",
+        "name": "Heavy Mains Power Cable",
+        "previousSlugs": []
+      },
+      {
+        "slug": "it",
+        "name": "IT",
+        "previousSlugs": []
+      },
+      {
+        "slug": "lighting",
+        "name": "Lighting",
+        "previousSlugs": []
+      },
+      {
+        "slug": "power-cable-and-infrastructure",
+        "name": "Power Cable & Infrastructure",
+        "previousSlugs": []
+      },
+      {
+        "slug": "power-distribution-units",
+        "name": "Power Distribution Units",
+        "previousSlugs": []
+      },
+      {
+        "slug": "rigging",
+        "name": "Rigging",
+        "previousSlugs": []
+      },
+      {
+        "slug": "sfx",
+        "name": "SFX",
+        "previousSlugs": []
+      },
+      {
+        "slug": "staging-and-set",
+        "name": "Staging and Set",
+        "previousSlugs": []
+      },
+      {
+        "slug": "trussing-and-pipe",
+        "name": "Trussing & Pipe",
+        "previousSlugs": []
+      },
+      {
+        "slug": "video",
+        "name": "Video",
+        "previousSlugs": []
+      }
+    ],
+    "groups": [
+      {
+        "slug": "2-way-radios",
+        "name": "2- Way Radios",
+        "category": "audio",
+        "parent": null
+      },
+      {
+        "slug": "amplifiers",
+        "name": "Amplifiers",
+        "category": "audio",
+        "parent": null
+      },
+      {
+        "slug": "audio-packages",
+        "name": "Audio Packages",
+        "category": "audio",
+        "parent": null
+      },
+      {
+        "slug": "bolero-comms",
+        "name": "Bolero Comms",
+        "category": "audio",
+        "parent": null
+      },
+      {
+        "slug": "microphones-and-accessories",
+        "name": "Microphones & Accessories",
+        "category": "audio",
+        "parent": null
+      },
+      {
+        "slug": "lectern-microphones",
+        "name": "Lectern Microphones",
+        "category": "audio",
+        "parent": "microphones-and-accessories"
+      },
+      {
+        "slug": "wireless-instrument-microphones",
+        "name": "Wireless Instrument Microphones",
+        "category": "audio",
+        "parent": "microphones-and-accessories"
+      },
+      {
+        "slug": "wireless-instrument-microphone-clips",
+        "name": "Wireless Instrument Microphone Clips",
+        "category": "audio",
+        "parent": "wireless-instrument-microphones"
+      },
+      {
+        "slug": "wireless-microphone-systems",
+        "name": "Wireless Microphone Systems",
+        "category": "audio",
+        "parent": null
+      },
+      {
+        "slug": "wireless-microphone-components",
+        "name": "Wireless Microphone Components",
+        "category": "audio",
+        "parent": "wireless-microphone-systems"
+      },
+      {
+        "slug": "sennheiser-spectera-2",
+        "name": "Sennheiser Spectera",
+        "category": "audio",
+        "parent": "wireless-microphone-components"
+      }
+    ],
+    "items": [
+      {
+        "slug": "d-b-audiotechnik-d40-and-ds10-dual-amplifier-rack",
+        "category": "audio",
+        "group": "amplifiers",
+        "name": "d&b audiotechnik - D40 & DS10 Dual Amplifier Rack",
+        "summary": "Amplifier - Dual Tour Rack",
+        "description": "Amplifier - Dual Tour Rack",
+        "specs": [
+          {
+            "label": "Weight",
+            "value": "86.45 kg"
+          }
+        ],
+        "images": [
+          {
+            "url": "https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/catalog/images/f2d3ae61-72bc-4ec9-b2cc-f51199d71620/208e9646b68d",
+            "width": 1000,
+            "height": 1000,
+            "alt": "d&b audiotechnik - D40 & DS10 Dual Amplifier Rack"
+          },
+          {
+            "url": "https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/catalog/images/55f0cb95-fd2c-49c5-b0ec-823226fe1b41/36136db33a29",
+            "width": 1000,
+            "height": 1000,
+            "alt": "d&b audiotechnik - D40 & DS10 Dual Amplifier Rack"
+          }
+        ],
+        "related": [],
+        "previousPaths": [
+          "audio/d-b-audiotechnik-d40-ds10-dual-amplifier-rack"
+        ],
+        "updatedAt": "2026-12-07T21:20:07Z"
+      },
+      {
+        "slug": "l-acoustics-syva-system-white",
+        "category": "audio",
+        "group": "audio-packages",
+        "name": "L Acoustics - Syva System - White",
+        "summary": "L Acoustics - 5XT - 2-way passive, 5\" - White Thank you for hiring L-Acoustics Syva system. In the interest of keeping this system in the best possible…",
+        "description": "L Acoustics - 5XT - 2-way passive, 5\" - White \n\nThank you for hiring L-Acoustics Syva system. \n\nIn the interest of keeping this system in the best possible condition we've designed a casing system that enables the setup with minimal handling of the products. Please ensure anyone setting up the system has clean hands or is using the white gloves provided for the minimal handling that is required. \n\nPlease pay special attention to the grills and avoid handling. \n\nAny damage or excessive marking requiring repair will be charged post hire.",
+        "specs": [
+          {
+            "label": "Weight",
+            "value": "270.85 kg"
+          },
+          {
+            "label": "Dimensions",
+            "value": "1.3 × 0.14 × 0.2 m"
+          }
+        ],
+        "images": [
+          {
+            "url": "https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/catalog/images/ac8a7f98-aab0-4158-ac53-4f153355dddf/386999d10860",
+            "width": 1000,
+            "height": 1000,
+            "alt": "L Acoustics - Syva System - White"
+          }
+        ],
+        "related": [],
+        "previousPaths": [],
+        "updatedAt": "2026-12-07T21:20:07Z"
+      },
+      {
+        "slug": "sennheiser-hmd-301-dual-ear-comms-headset",
+        "category": "audio",
+        "group": "bolero-comms",
+        "name": "Sennheiser - HMD 301 - Dual Ear Comms Headset",
+        "summary": "Dual Ear Comms Headset",
+        "description": "Dual Ear Comms Headset",
+        "specs": [
+          {
+            "label": "Weight",
+            "value": "0.5 kg"
+          },
+          {
+            "label": "Dimensions",
+            "value": "0.08 × 0.24 × 0.51 m"
+          }
+        ],
+        "images": [
+          {
+            "url": "https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/catalog/images/bb8087cd-109e-43b6-901e-9052e910e1fd/6a4fa4588b33",
+            "width": 1000,
+            "height": 1000,
+            "alt": "Sennheiser - HMD 301 - Dual Ear Comms Headset"
+          }
+        ],
+        "related": [],
+        "previousPaths": [],
+        "updatedAt": "2026-12-07T21:20:07Z"
+      },
+      {
+        "slug": "hytera-digital-two-way-radio-kit-6pcs",
+        "category": "audio",
+        "group": "2-way-radios",
+        "name": "Hytera - Digital Two Way Radio Kit - (6pcs)",
+        "summary": "2- Way Radios",
+        "description": null,
+        "specs": [
+          {
+            "label": "Weight",
+            "value": "14.34 kg"
+          }
+        ],
+        "images": [
+          {
+            "url": "https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/catalog/images/563e3612-1f59-4a92-bbed-99b96bca093c/619902567ead",
+            "width": 900,
+            "height": 600,
+            "alt": "Hytera - Digital Two Way Radio Kit - (6pcs)"
+          }
+        ],
+        "related": [],
+        "previousPaths": [],
+        "updatedAt": "2026-12-07T21:20:07Z"
+      },
+      {
+        "slug": "d-b-audiotechnik-d80-and-ds10-dual-amplifier-rack",
+        "category": "audio",
+        "group": "amplifiers",
+        "name": "d&b audiotechnik - D80 & DS10 Dual Amplifier Rack",
+        "summary": "d&b audiotechnik - D80 - Dual Amplifier Tour Rack - 32a/3ph Power Input",
+        "description": "d&b audiotechnik -  D80 - Dual Amplifier Tour Rack - 32a/3ph Power Input",
+        "specs": [
+          {
+            "label": "Weight",
+            "value": "94.25 kg"
+          }
+        ],
+        "images": [],
+        "related": [],
+        "previousPaths": [],
+        "updatedAt": "2026-12-07T21:20:07Z"
+      },
+      {
+        "slug": "sennheiser-spectera-skm-com",
+        "category": "audio",
+        "group": "sennheiser-spectera-2",
+        "name": "Sennheiser - Spectera SKM COM",
+        "summary": "Sennheiser Spectera",
+        "description": null,
+        "specs": [],
+        "images": [],
+        "related": [],
+        "previousPaths": [],
+        "updatedAt": "2026-12-07T21:20:07Z"
+      },
+      {
+        "slug": "audio-technica-es935-lectern-mic-kit-2pcs",
+        "category": "audio",
+        "group": "lectern-microphones",
+        "name": "Audio Technica - ES935 Lectern Mic - Kit (2pcs)",
+        "summary": "Dual Lectern",
+        "description": "Dual Lectern",
+        "specs": [
+          {
+            "label": "Weight",
+            "value": "0.51 kg"
+          },
+          {
+            "label": "Dimensions",
+            "value": "0.02 × 0.2 × 0.02 m"
+          }
+        ],
+        "images": [
+          {
+            "url": "https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/catalog/images/bef3b89a-e834-46d5-8466-16f5761d1693/373446c6648d",
+            "width": 1000,
+            "height": 1000,
+            "alt": "Audio Technica - ES935 Lectern Mic - Kit (2pcs)"
+          }
+        ],
+        "related": [],
+        "previousPaths": [],
+        "updatedAt": "2026-12-07T21:20:07Z"
+      },
+      {
+        "slug": "chauvet-amhaze-eco-haze-machine-with-2-fans",
+        "category": "sfx",
+        "group": null,
+        "name": "Chauvet - Amhaze Eco Haze Machine with 2 Fans",
+        "summary": "SFX",
+        "description": null,
+        "specs": [
+          {
+            "label": "Weight",
+            "value": "72.75 kg"
+          }
+        ],
+        "images": [
+          {
+            "url": "https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/catalog/images/244eeb74-a60f-4235-a85f-990fe5a84e9f/44a7bca493b6",
+            "width": 1000,
+            "height": 1000,
+            "alt": "Chauvet - Amhaze Eco Haze Machine with 2 Fans"
+          },
+          {
+            "url": "https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/catalog/images/d17c3dc2-d07f-43c5-98e7-63d66c9d9a0f/05e85755a1b0",
+            "width": 1000,
+            "height": 1000,
+            "alt": "Chauvet - Amhaze Eco Haze Machine with 2 Fans"
+          }
+        ],
+        "related": [],
+        "previousPaths": [],
+        "updatedAt": "2026-12-07T21:20:07Z"
+      },
+      {
+        "slug": "dpa-bc4099-clip-for-bass",
+        "category": "audio",
+        "group": "wireless-instrument-microphone-clips",
+        "name": "DPA - BC4099 - Clip for Bass",
+        "summary": "Clip for Bass",
+        "description": "Clip for Bass",
+        "specs": [
+          {
+            "label": "Weight",
+            "value": "0.5 kg"
+          },
+          {
+            "label": "Dimensions",
+            "value": "0.11 × 0.02 × 0.01 m"
+          }
+        ],
+        "images": [
+          {
+            "url": "https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/catalog/images/b510a546-cf1b-4dc4-b126-4bbbf2a55108/8c38eb15d728",
+            "width": 1000,
+            "height": 1000,
+            "alt": "DPA - BC4099 - Clip for Bass"
+          }
+        ],
+        "related": [],
+        "previousPaths": [],
+        "updatedAt": "2026-12-07T21:20:07Z"
+      }
+    ]
+  },
+  "correlation_id": "7871232c-a608-4f18-b16f-99405f7d3f8b"
+}

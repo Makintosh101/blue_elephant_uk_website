@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "ES2022", "module": "esnext", "moduleResolution": "bundler", "jsx": "react-jsx", "strict": true,
     "resolveJsonModule": true, "esModuleInterop": true, "skipLibCheck": true, "baseUrl": "..",
-    "paths": { "@/*": ["./src/*"], "@brand/*": ["./brand/*"], "next/link": ["./sandbox/stubs/link.tsx"] }
+    "paths": { "@/*": ["./src/*"], "@brand/*": ["./brand/*"], "next/link": ["./sandbox/stubs/link.tsx"], "next/image": ["./sandbox/stubs/image.tsx"] }
   },
   "include": ["../src/**/*", "./**/*"]
 }

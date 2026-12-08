@@ -1,6 +1,7 @@
 /* Page sections: the building blocks every page template is assembled from.
    Each one is styled in src/styles/site.css using tokens only. Text comes in as props;
    shared wording is read from brand/copy.json through src/lib/brand.ts. */
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { actions, copy, siteCopy } from '@/lib/brand';
@@ -184,29 +185,35 @@ export function Quotes({ quotes, swipe = false }: { quotes: { text: string; who:
   );
 }
 
-export type Product = { ref: string; brand: string; name: string; image: string; href: string; specs: [string, string][]; isNew?: boolean };
+export type Picture = { src: string; width: number; height: number };
+export type Product = { ref?: string; label: string; name: string; image?: Picture; href: string; specs: [string, string][]; isNew?: boolean };
 
-/** Equipment card. No prices: the website shows specifications only. */
-export function ProductGrid({ products, swipe = false }: { products: Product[]; swipe?: boolean }) {
+/** Equipment card. No prices: the website shows specifications only. A card without a picture keeps the grid plate.
+    `heading` is the level of the card titles: one below the heading the grid sits under. */
+export function ProductGrid({ products, swipe = false, heading: Heading = 'h3' }: { products: Product[]; swipe?: boolean; heading?: 'h2' | 'h3' | 'h4' }) {
   return (
     <ul className={`products${swipe ? ' swipe' : ''}`}>
       {products.map((p) => (
-        <li key={p.ref}>
+        <li key={p.ref ?? p.href}>
           <article className="product be-card">
             <Link className="product-img be-surface-paper be-grid" href={p.href} aria-label={p.name}>
-              <img src={p.image} alt="" width={900} height={1000} loading="lazy" />
-              <span className="be-tag product-ref">{p.ref}</span>
+              {p.image ? <Image src={p.image.src} alt="" width={p.image.width} height={p.image.height} sizes="(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 33vw" /> : null}
+              {p.ref ? <span className="be-tag product-ref">{p.ref}</span> : null}
               {p.isNew ? <span className="be-tag be-tag--new product-new">{copy.labels.new}</span> : null}
             </Link>
             <div className="product-body">
-              <span className="be-label">{p.brand}</span>
-              <h3 className="be-h4"><Link href={p.href}>{p.name}</Link></h3>
-              <dl className="product-specs">
-                {p.specs.map(([k, v]) => (
-                  <div key={k}><dt>{k}</dt><dd className="be-data">{v}</dd></div>
-                ))}
-              </dl>
-              <ButtonLink href="/equipment/kit-list">{actions['add-to-kit']}</ButtonLink>
+              {p.label ? <span className="be-label">{p.label}</span> : null}
+              <Heading className="be-h4 product-name"><Link href={p.href}>{p.name}</Link></Heading>
+              <div className="product-foot">
+                {p.specs.length > 0 && (
+                  <dl className="product-specs">
+                    {p.specs.map(([k, v]) => (
+                      <div key={k}><dt>{k}</dt><dd className="be-data">{v}</dd></div>
+                    ))}
+                  </dl>
+                )}
+                <ButtonLink href="/equipment/kit-list">{actions['add-to-kit']}</ButtonLink>
+              </div>
             </div>
           </article>
         </li>

@@ -2,7 +2,7 @@
 
 The agreement between the website and the App's API Backend for the equipment catalogue (phase 4). Both sides build to this document; change it here first, by agreement, before changing either side.
 
-Status: **final, agreed by both sides on 30 November 2026.** Nothing is open; the next step is the backend's sample JSON, base URL and image host (see Next step).
+Status: **final, agreed by both sides on 30 November 2026 and confirmed on 7 December 2026.** The backend delivered the endpoint on dev, the sample and the full test file on 8 December 2026, and the website side is built against them (see Delivered and built). What remains is the backend's release of the endpoint to production.
 
 ## Principles (fixed, from `AGENTS.md`)
 
@@ -101,14 +101,42 @@ Pages with only a name, category, image and a few specs still render — nothing
 - Serves 301 redirects for `previousPaths` and for retired items (to their category page).
 - Never calls the API from the browser, never exposes the key, never shows a price, never invents content for empty fields.
 
-## Next step
+## Delivered and built
 
-The backend supplies:
+The backend's hand-off of 8 December 2026 (`website-catalogue-api-developer-handoff.md`, kept at the repository root) carries the base URLs, image hosts, error codes, limits and the go-live steps. Where it is more specific than the text above, it wins:
 
-1. A **sample JSON response built from real production items**, including at least one item with no description, one with no images, and one with `previousPaths` (that entry will be invented and marked as such, since slugs are not stored yet).
-2. The **API base URL** and the **image host name**, so the website can set `CATALOGUE_API_URL` and add the image host to the Next.js image allowlist (`images.remotePatterns` in `next.config.ts`).
+- **Dimensions are in metres**, height × length × width: `0.08 × 0.24 × 0.51 m`. Many items have none yet. Specs are shown exactly as sent, never parsed.
+- **`summary` is never empty**: it is the description on one line (160 characters at most), or the group's name when there is no description.
+- **Groups nest up to three deep** below a category (217 groups in production on 7 December 2026).
+- **`related` is always empty** for now; the "Often hired with" section appears by itself once it is filled.
+- **Image addresses are versioned and permanent**, but only ever taken from the latest response. They answer 404 once an item or image leaves the catalogue.
+- Dev and production are separate systems with their own keys, data and slugs. Nothing is carried from one to the other.
 
-The website side is then built and tested against the fixture, so going live is only setting `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` in Vercel — plus the backend's production promotion of the new catalogue endpoint (the integrations platform itself is already live).
+Checked against the live dev API on 8 December 2026:
+
+- The response has exactly the agreed shape. Dev holds **one category (Audio), 31 groups and 119 items**, so previews show a much smaller catalogue than production will.
+- All 312 pictures are on the dev image host under the allowed path and load without a key.
+- Every item's `updatedAt` is the time of the first call made with a key (when dev issued its slugs) and did not move on later calls.
+- **The dev key allows one request a minute, not 60.** The response says `RateLimit-Limit: 1`, and a second call inside the same minute gets `429 rate_limit_exceeded` with `Retry-After`. The website waits for `Retry-After` and asks again, up to three times, so two builds started together both finish; the hand-off's 60 a minute should still be confirmed with the App team, and for the production key before launch.
+
+How the website side works:
+
+| Part | Where | Notes |
+|---|---|---|
+| Rules | `src/lib/catalogue.ts` | Types, addresses, redirects, the 160-character rule, the sitemap list, the category page grouping. No fetching, so it is tested directly (`test/catalogue.test.tsx`) |
+| Reading the API | `src/lib/catalogue-api.ts` | Server only. One call, cached 24 hours, shared by every page; a 60-second limit. On `429` it waits for `Retry-After` and asks again, three attempts at most. Any other failed call, a missing list or an empty `items` throws, so the last good pages stay in place |
+| Pages | `src/app/equipment/` | `/equipment` (search and the categories), `/equipment/<category>` and `/equipment/<category>/<item>`, all pre-rendered and refreshed daily. An item that appears between builds is rendered on its first visit |
+| Search | `src/app/equipment/search.json`, `src/components/EquipmentSearch.tsx` | The browser fetches a list of names built by the website's own server. It never calls the catalogue API |
+| Pictures | `images.remotePatterns` in `next.config.ts` | Both image hosts are allowed. `next/image` fetches and resizes them on the server, so the site's Content-Security-Policy needs no outside image host |
+| Sitemap | `src/app/sitemap.ts` | Every category, plus each item whose description reaches 160 characters, with `lastModified` from `updatedAt` |
+
+Three points to know:
+
+- **Without `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` the site uses the supplied file** (`src/content/catalogue-fixture.json`: all 936 production items as built on 7 December 2026), as agreed for local development. It is shown **without pictures**, because the file's image addresses are production ones that are not live yet and image addresses are only good from the latest response. A launched site (`SITE_INDEXABLE=true`) refuses to build without both variables rather than publish the file.
+- **Redirects are sent as 308**, the permanent redirect Next.js issues from a page. Search engines treat it exactly as a 301. The API does not list removed items and the website keeps no record of its own, so **any unknown item address under a real category redirects to that category's page**; an unknown category is a 404.
+- **A price in free text is withheld.** The API has no price field, but one item's description in the 7 December file contains a purchase price (`g2-digital-1u-nano-w310-rack-mount-computer-unit`). When a summary or description contains a money amount, the website shows neither for that item and names it in the build log, until the text is corrected in the App.
+
+Going live on production is the hand-off's last section: the backend releases the endpoint and issues the production key, then `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` are set for Production in Vercel (`docs/deployment.md` > Catalogue). The first production call fixes every item's slug for good.
 
 ## Settled
 

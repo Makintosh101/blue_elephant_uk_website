@@ -19,8 +19,6 @@ const serviceText: Record<string, string> = {
 };
 export type TileList = Tile[];
 export const services: Tile[] = brand.disciplines.map((label) => ({ label, href: `/services/${slug(label)}`, text: serviceText[label] }));
-/* Equipment hire filters until the catalogue API supplies its categories. Development & Innovation is a service, not a hire category. */
-export const hireCategories = brand.disciplines.filter((label) => label !== 'Development & Innovation');
 export const markets: Tile[] = brand.sectors.map((label) => ({ label, href: `/markets/${slug(label)}` }));
 
 export const media = {
@@ -91,16 +89,13 @@ export const quotes = [
   { text: '[A short quote from a client about working with Blue Elephant.]', who: '[NAME], [ROLE], [COMPANY]' },
 ];
 
+/* The home page's equipment taster. The catalogue pages themselves are filled from the catalogue API (src/lib/catalogue-api.ts);
+   these three stay until Blue Elephant chooses which items to feature, and link to the catalogue's front page. */
+const rack = (file: string) => ({ src: `/media/${file}.webp`, width: 900, height: 1000 });
 export const products: Product[] = [
-  { ref: 'V-001', brand: 'Analog Way', name: 'Aquilon RS2 presentation system rack', image: '/media/rack-aquilon.webp', href: '/equipment/video/aquilon-rs2-rack', isNew: true, specs: [['WEIGHT', '131.16 kg'], ['CASE', 'Flight case']] },
-  { ref: 'V-002', brand: 'Barco', name: 'E2 Event Master processing rack', image: '/media/rack-barco-e2.webp', href: '/equipment/video/aquilon-rs2-rack', specs: [['WEIGHT', '129.15 kg'], ['CASE', 'Flight case']] },
-  { ref: 'A-001', brand: 'd&b audiotechnik', name: 'D40 & DS10 dual amplifier rack', image: '/media/rack-d40-ds10.webp', href: '/equipment/video/aquilon-rs2-rack', isNew: true, specs: [['WEIGHT', '86.45 kg'], ['CASE', 'Flight case']] },
-  { ref: 'V-003', brand: '[BRAND]', name: '[Item name]', image: '/media/rack-barco-e2.webp', href: '/equipment/video/aquilon-rs2-rack', specs: [['WEIGHT', '[N] kg'], ['CASE', '[CASE]']] },
-];
-
-export const itemSpecs: [string, string][] = [
-  ['Reference', 'V-001'], ['Brand', 'Analog Way'], ['Category', 'Video / Racks & systems'], ['Weight', '131.16 kg'],
-  ['Outputs', '[FROM THE API]'], ['Inputs', '[FROM THE API]'], ['Power', '[FROM THE API]'], ['In the case', '[FROM THE API]'],
+  { ref: 'V-001', label: 'Analog Way', name: 'Aquilon RS2 presentation system rack', image: rack('rack-aquilon'), href: '/equipment', isNew: true, specs: [['WEIGHT', '131.16 kg'], ['CASE', 'Flight case']] },
+  { ref: 'V-002', label: 'Barco', name: 'E2 Event Master processing rack', image: rack('rack-barco-e2'), href: '/equipment', specs: [['WEIGHT', '129.15 kg'], ['CASE', 'Flight case']] },
+  { ref: 'A-001', label: 'd&b audiotechnik', name: 'D40 & DS10 dual amplifier rack', image: rack('rack-d40-ds10'), href: '/equipment', isNew: true, specs: [['WEIGHT', '86.45 kg'], ['CASE', 'Flight case']] },
 ];
 
 export const kit: KitGroup[] = [

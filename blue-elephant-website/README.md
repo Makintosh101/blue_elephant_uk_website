@@ -6,9 +6,9 @@ Built with Next.js and TypeScript, hosted on Vercel. All design values and share
 
 ## Status
 
-In build. Live and working: the full page set from `docs/site-map.md` (40 pages) on the development site at https://blueelephantukwebsite.vercel.app, filled with SAMPLE content (`src/content/sample.ts`) and `noindex` on every page until launch. The real domain `www.blueelephantuk.com` serves a holding page (`holding/`) and its DNS is managed in Vercel. Favicons, the share card and the Organization/WebSite structured data are in place.
+In build. Live and working: the full page set from `docs/site-map.md` on the development site at https://blueelephantukwebsite.vercel.app, filled with SAMPLE content (`src/content/sample.ts`) and `noindex` on every page until launch. The equipment catalogue is connected (phase 4): `/equipment`, a page per category and a page per item are built from the App's API Backend and refreshed once a day. The real domain `www.blueelephantuk.com` serves a holding page (`holding/`) and its DNS is managed in Vercel. Favicons, the share card and the Organization/WebSite structured data are in place.
 
-Not done yet: real content (phase 3), the catalogue connection to the App's API Backend (phase 4, contract agreed in `docs/catalogue-api.md`), a working kit list, and forms that send. Forms and filters are for show. The plan is `docs/roadmap.md`; deployment and the launch checklist are `docs/deployment.md`.
+Not done yet: real content (phase 3), the catalogue's production release and keys in Vercel (`docs/catalogue-api.md`, `docs/deployment.md` > Catalogue), a working kit list, and forms that send. Forms and the Work filters are for show. The plan is `docs/roadmap.md`; deployment and the launch checklist are `docs/deployment.md`.
 
 ## Start in a Codespace
 
@@ -43,6 +43,15 @@ Venue pages are built from real jobs, so they never need a hand-kept list of pro
 - **A job without a case study** is added to the venue's `credits` with a `title`, `date` and `spaces`, plus optional `text`, `credits` (creative credits) and `photos`. Credits without a space appear under "Also at this venue".
 
 A venue page appears only once it has at least one job, and a space is listed only once a job used it, so the register can hold every room in advance. Unlisted venues still show on case studies as plain text. A venue's card and header use the credit photo marked `main: true`; failing that, the main photo of its first case study that has one, then its first credit photo. Venue photos go in `public/media/venues/<slug>/`.
+
+### Equipment catalogue
+
+The equipment pages are built from the App's catalogue API by the server ([src/lib/catalogue-api.ts](src/lib/catalogue-api.ts)); the rules for addresses, redirects and the sitemap are in [src/lib/catalogue.ts](src/lib/catalogue.ts). The contract and what was delivered are in `docs/catalogue-api.md`.
+
+- **Local work needs no key.** With `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` empty in `.env.local`, the site uses the file Blue Elephant supplied, [src/content/catalogue-fixture.json](src/content/catalogue-fixture.json): all 936 production items as built on 7 December 2026. It is shown without pictures, because that file's image addresses are not live. Do not edit the file; replace it whole when Blue Elephant sends a newer one.
+- **To see live data and pictures**, put the dev address and a dev key in `.env.local` (see `.env.example`), or add them as Codespaces secrets with the same two names and open a new terminal. Never commit a key. Dev holds one category (Audio, 119 items).
+- Pages show only what the catalogue holds: an item with no picture, description or specification simply has no such block. Nothing is invented, and no price is ever shown.
+- An item page is offered to search engines only when its description reaches 160 characters. Writing a description in the App is what makes a page indexable; nothing changes here.
 
 ### Project films
 
@@ -93,6 +102,8 @@ This is done; the project is live at https://blueelephantukwebsite.vercel.app. T
 | `npm run projects:check-zip -- <archive.zip> <project-slug>` | Read-only check of one project folder in a ZIP; no files are extracted or published |
 | `node --test test/projects.test.mjs` | Checks the project and venue pages, media, links between them and noindex safeguards against the local server on port 3000 |
 | `npx tsx --tsconfig test/tsconfig.json --test test/project-sections.test.tsx` | Checks that optional sections disappear and reappear with their content, and that every venue and space a project names exists |
+| `npx tsx --tsconfig test/tsconfig.json --test test/catalogue.test.tsx` | Checks the catalogue rules (addresses, redirects, sitemap, the price guard) and the category and item templates against the supplied sample |
+| `node --test test/equipment.test.mjs` | Checks the equipment pages, their metadata, the sitemap and the permanent redirects against the local server on port 3000 |
 | `npx tsx --tsconfig sandbox/tsconfig.json sandbox/build.tsx` | Builds the design sandbox: every page template in one clickable page at `sandbox/out/index.html` |
 | `npx tsx --tsconfig test/tsconfig.json test/render.tsx` | Renders the pages to plain HTML in `test/out/` for a quick visual check |
 
@@ -115,16 +126,19 @@ src/templates/pages.tsx   The page templates, assembled from sections
 src/content/sample.ts     SAMPLE content for the design sandbox; replaced by real content in phase 3
 src/content/projects.ts   Case studies curated from the Drive project briefs
 src/content/venues.ts     Venues, their spaces and jobs without a case study, from the Drive venue register
+src/content/catalogue-fixture.json  The catalogue file Blue Elephant supplied, used when no API key is set
 sandbox/                  Builds the clickable design sandbox from the real templates
 src/lib/brand.ts          The only door into brand/copy.json for components
+src/lib/catalogue.ts      The catalogue rules: addresses, redirects, what is indexable
+src/lib/catalogue-api.ts  Reads the catalogue API. Server only
 src/lib/site.ts           Settings read from the environment
 src/styles/core.css       Shared brand styles: type, surfaces, grid, buttons, interaction rules
 src/styles/site.css       Site layout
 src/styles/generated/     GENERATED. Do not edit
-test/                     Plain-HTML render for visual checks
+test/                     Tests, the supplied catalogue sample (fixtures/), and the plain-HTML render for visual checks
 AGENTS.md                 Rules for AI tools working in this repository. Read first
 ```
 
 ## Search engines
 
-The site asks search engines not to index it until `SITE_INDEXABLE=true` is set on the Production environment in Vercel. Preview links are never indexable. Placeholder pages are marked `noindex` and are left out of the sitemap; add a page to `src/app/sitemap.ts` when its real content is in place.
+The site asks search engines not to index it until `SITE_INDEXABLE=true` is set on the Production environment in Vercel. Preview links are never indexable. Placeholder pages are marked `noindex` and are left out of the sitemap; add a page to `src/app/sitemap.ts` when its real content is in place. Catalogue pages add themselves: every category, and each item once its description reaches 160 characters.

@@ -6,7 +6,7 @@ Read this file first. It applies to every change in this repository: the Blue El
 
 - The public, client-facing website. Next.js (App Router) and TypeScript, deployed on Vercel from the `main` branch.
 - It is NOT the App. The App is a separate client portal and internal tool on Google Cloud (API Backend, Auth Backend, App Front End). Do not add login, accounts or sessions here. The website only links to the App's login page (`appLoginUrl` in `src/lib/site.ts`).
-- From phase 4 the equipment catalogue is read from the App's API Backend by the server only, with a read-only key from the environment, and cached for 24 hours. Never call that API from browser code and never expose the key. Prices are not shown on the website.
+- The equipment catalogue is read from the App's API Backend by the server only (`src/lib/catalogue-api.ts`), with a read-only key from the environment, and cached for 24 hours. Never call that API from browser code and never expose the key. Prices are not shown on the website. The contract is `docs/catalogue-api.md`.
 
 ## The three rules
 
@@ -27,6 +27,7 @@ Read this file first. It applies to every change in this repository: the Blue El
 | A page | `src/app/<address>/page.tsx` |
 | Layout styles | `src/styles/site.css` (tokens only) |
 | Environment settings | `.env.example`, `src/lib/site.ts` |
+| How catalogue data is addressed, redirected or indexed | `src/lib/catalogue.ts` (rules, no fetching), then `test/catalogue.test.tsx` |
 | The holding page on the live domain | `holding/build.mjs`, then `node holding/build.mjs` |
 
 Generated files, never edited by hand: `src/styles/generated/tokens.css`, `brand/generated/tokens.resolved.json`, `holding/index.html`, `holding/coming-soon/index.html`.

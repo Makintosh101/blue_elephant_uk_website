@@ -2,7 +2,8 @@ import type { NextConfig } from 'next';
 
 /* Security headers for every page. The CSP matches what the site actually uses:
    self-hosted fonts (next/font), same-origin media and the Vercel analytics script.
-   Phase 4: add the catalogue image host to img-src (and to images.remotePatterns).
+   Catalogue pictures need no entry in img-src: next/image fetches them on the server (images.remotePatterns below)
+   and serves the resized copy from this site's own address.
    Dev needs 'unsafe-eval' for fast refresh; production stays strict. */
 const scriptSrc = `'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`;
 const securityHeaders = [
@@ -28,10 +29,17 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ];
 
+/* The only outside hosts next/image may fetch from: the App's API Backend, dev and production, which serve the
+   catalogue pictures (docs/catalogue-api.md). Both are listed so previews and production work from one build setting. */
+const catalogueImageHosts = ['be-app-api-service-dev-ot6qzqpgva-ew.a.run.app', 'be-app-api-service-qc652ookkq-ew.a.run.app'];
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1'],
   reactStrictMode: true,
   poweredByHeader: false,
+  images: {
+    remotePatterns: catalogueImageHosts.map((hostname) => ({ protocol: 'https' as const, hostname, pathname: '/api/public/catalog/images/**' })),
+  },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
   },
