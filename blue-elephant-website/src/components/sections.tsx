@@ -275,12 +275,19 @@ export type Department = { name?: string; people: Person[] };
 
 const initials = (name: string) => name.includes('[') ? '' : name.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
+// The portrait frame is upright (`photo.portrait-ratio`, 4:5) and at most this many pixels wide.
+const frameRatio = 4 / 5;
+const frameWidth = 340;
+
 /* Portraits kept in this site are plain images. One sent by the App's API is at another address, so it goes through
-   next/image, which fetches it on the server and serves it from this site's own address. */
+   next/image, which fetches it on the server and serves it from this site's own address.
+   A photo fills the frame and is cropped from the centre. One that is wider than the frame loses its sides, so it has
+   to be fetched wider than the frame for its height to fill it: a 16:9 photo needs more than twice the frame's width. */
 function Portrait({ photo, alt }: { photo: Picture; alt: string }) {
-  return photo.src.startsWith('/')
-    ? <img src={photo.src} alt={alt} width={photo.width} height={photo.height} loading="lazy" />
-    : <Image src={photo.src} alt={alt} width={photo.width} height={photo.height} sizes="(max-width: 760px) 78vw, 320px" />;
+  if (photo.src.startsWith('/')) return <img src={photo.src} alt={alt} width={photo.width} height={photo.height} loading="lazy" />;
+  const widen = Math.max(1, photo.width / photo.height / frameRatio);
+  const sizes = `(max-width: 760px) ${Math.ceil(78 * widen)}vw, ${Math.ceil(frameWidth * widen)}px`;
+  return <Image src={photo.src} alt={alt} width={photo.width} height={photo.height} sizes={sizes} />;
 }
 
 /** The team, grouped by department. Each person: portrait, name, and where supplied a job title and one line on what

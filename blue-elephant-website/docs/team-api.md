@@ -33,13 +33,17 @@ Decisions:
 Live on dev since 8 December 2026 (the addendum at the end of the hand-off). A person who has a photo carries its address on the API host, under `/api/public/team/photos/`, with its size and the person's name as `alt`.
 
 - **Allowed in two places, which must match:** `teamPhotoPaths` in `src/lib/team.ts` and `images.remotePatterns` in `next.config.ts`, each for the dev and the production host. A photo from any other address is not shown, and the build log says how many were held back.
-- **Fitted to the frame.** The portrait frame is 4:5 upright. A photo fills it and is cropped from the centre (`object-fit: cover`), through `next/image`, which never enlarges the file it fetches.
+- **Fitted to the frame.** The portrait frame is 4:5 upright. A photo fills it and is cropped from the centre (`object-fit: cover`), through `next/image`, which never enlarges the file it fetches. A landscape photo loses its sides, so it is fetched wider than the frame for its height to fill it: a 16:9 photo is fetched at more than twice the frame's width, about 50 to 120 KB each. An upright 4:5 photo needs less than half that.
 - **Kept for an hour.** The API serves photos with `max-age=3600`, so that someone who leaves is gone promptly. `images.minimumCacheTTL` in `next.config.ts` is set to an hour to match; the Next.js default of four hours would otherwise win. Catalogue pictures are served as permanent and are still kept for a year.
 - **The page itself is refreshed once a night.** Between someone leaving the response and that refresh, their card stays on the page, and once the hour is up its photo no longer loads. Blue Elephant chose one nightly refresh for everything over a more frequent one for the team.
 
-What dev sent on 8 December 2026: nine photos, all PNG. Eight are 400 by 225 (landscape) and one is 168 by 300. In the frame a landscape photo keeps the middle 180 pixels of its width and is shown at 1.3 to 1.9 times its size, so it is soft, more so on phones and other dense screens. All are head and shoulders on a background, not cut-outs, so the grid does not show behind the person; one is black and white.
+What dev sent on 8 December 2026:
 
-A portrait kept in the website (`public/media/team/`, listed in `src/content/team.ts`) is used when the API sends none. Where the website also holds a video clip for that person, its own portrait is used even when the API sends one, because the clip is filmed to start from that still. That applies to three people today.
+- **19:07 UTC:** nine photos, all PNG. Eight were 400 by 225 (landscape) and one 168 by 300. In the frame a landscape photo of that size keeps the middle 180 pixels of its width and is shown at 1.3 to 1.9 times its size, so it is soft.
+- **20:37 UTC:** one photo only, a 1920 by 1080 JPEG; the other eight people's `photo` was `null` again. It is sharp on every screen. It is still landscape on a background, not a cut-out, so the grid does not show behind the person.
+- **A new field, `photos`,** appeared at 20:37 on every person: a list, empty for someone with no photo, otherwise entries of `{ number, url, width, height, alt }`, with `photo` equal to entry number 1. It is not in the hand-off. The website ignores it, as agreed for unknown fields, and shows `photo`.
+
+The website holds no portraits or clips of its own (`src/content/team.ts` is empty). The three stand-in portraits and clips supplied on 7 December 2026 were removed on 8 December at Blue Elephant's request. If one is added there later, it is used when the API sends none; with a video clip, the website's own portrait is used even when the API sends one, because a clip is filmed to start from its own still.
 
 ## Open points for the App team
 
@@ -48,5 +52,6 @@ The hand-off says the response is open to review. These are the gaps between it 
 1. **No way to keep someone off the website.** Everyone recorded as a current employee with an active sign-in is published. The brand rule is that a person appears with their agreement. A per-person "show on website" switch in the App would settle it.
 2. **Removal depends on a refresh run by hand.** A leaver stays in the response until Blue Elephant's next data refresh, so the website cannot promise removal within a day until that refresh runs on a schedule.
 3. **No order within a department.** The brand rule is by seniority, then surname. That needs a position set in the App; until then the order is by first name.
-4. **Photo size and shape.** Dev sends 400 by 225 landscape photos on a background. The design is a 4:5 upright cut-out with a transparent background, 800 by 1000, so the grid shows behind the person and the picture is sharp on phones. The hand-off asks to be told if the design needs larger pictures: it does.
-5. **Email is sent but not used.** If it stays unused it could be left out of the response.
+4. **Photo shape.** Dev now sends a 1920 by 1080 landscape photo on a background, which is sharp. The design is a 4:5 upright cut-out with a transparent background, 800 by 1000, so the grid shows behind the person and the file is lighter.
+5. **What `photos` is for.** The list appeared on 8 December 2026 without a note. If the website should show more than the first photo, that needs agreeing.
+6. **Email is sent but not used.** If it stays unused it could be left out of the response.

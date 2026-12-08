@@ -8,8 +8,4 @@
    an entry for someone who is not in the API's response is ignored. */
 import type { TeamExtras } from '@/lib/team';
 
-export const teamExtras: TeamExtras = {
-  'William Kemp': { photo: '/media/team/will.webp', video: '/media/team/will.mp4' },
-  'Jason Hartnoll': { photo: '/media/team/jason.webp', video: '/media/team/jason.mp4' },
-  'Gareth Dean': { photo: '/media/team/gareth.webp', video: '/media/team/gareth.mp4' },
-};
+export const teamExtras: TeamExtras = {};

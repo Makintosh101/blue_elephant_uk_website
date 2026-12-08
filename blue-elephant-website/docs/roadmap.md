@@ -51,11 +51,11 @@ Still to do for the catalogue:
 
 The team (`/about`, `/about/team`) is read from the same API, built 8 December 2026 and checked against the dev API (`docs/team-api.md`). Still to do:
 
-1. **Departments and photos** in the App. On the evening of 8 December 2026, 23 of 31 people had no department and 22 had no photo. The photos sent are small (400 by 225) and not cut-outs (`docs/team-api.md` > Photos).
+1. **Departments and photos** in the App. At 20:37 UTC on 8 December 2026, 23 of 31 people had no department and 30 had no photo. The one photo sent was high resolution but landscape, not a cut-out (`docs/team-api.md` > Photos).
 2. **The production key needs the team endpoint as well as the catalogue**, or the build fails with `403 endpoint_not_allowed`.
 3. The open points in `docs/team-api.md`: a way to keep someone off the website, a scheduled data refresh, an order within departments, and the photo shape.
 
-The three existing portraits and video clips are linked to their people by name in `src/content/team.ts`.
+The website holds no portraits or clips of its own; the three stand-ins supplied on 7 December were removed on 8 December 2026.
 
 ## Launch
 
@@ -77,6 +77,6 @@ Decision needed: **the domain name.** Buying and pointing it early costs nothing
 | Legal copy author and approver | Phase 3 footer pages | Blue Elephant |
 | Guides: first topics or park it | Phase 3 guides | Blue Elephant |
 | Catalogue: dev key into Vercel; production release of the endpoint and its key | Phase 4 pictures and going live | Blue Elephant + App team |
-| Team: a "show on website" switch; order within departments; larger cut-out photos; the endpoint on the production key | The team page going live | Blue Elephant + App team |
+| Team: a "show on website" switch; order within departments; upright cut-out photos; the endpoint on the production key | The team page going live | Blue Elephant + App team |
 | Which items the home page features | Home page equipment section | Blue Elephant |
 | Domain name | Launch | Blue Elephant |

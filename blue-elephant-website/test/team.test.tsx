@@ -45,6 +45,15 @@ test('a photo from the API is shown only from an allowed address', () => {
   assert.deepEqual(card(['https://api.example/api/public/team/']).photo, { src: photo.url, width: 800, height: 800 });
 });
 
+test('a landscape photo is asked for wide enough to fill the upright frame after its sides are cropped', () => {
+  const sized = (width: number, height: number) => {
+    const wide: Team = { ...team, people: team.people.map((person) => (person.firstName === 'Bea' ? { ...person, photo: { ...photo, width, height } } : person)) };
+    return renderToStaticMarkup(<People departments={teamDepartments(wide, {}, ['https://api.example/'])} />).match(/sizes="([^"]*)"/)?.[1];
+  };
+  assert.equal(sized(1920, 1080), '(max-width: 760px) 174vw, 756px');
+  assert.equal(sized(800, 1000), '(max-width: 760px) 78vw, 340px');
+});
+
 test('the website adds its own line, portrait and clip by name, and only for people the API sends', () => {
   const extras = {
     'Bea Sample': { line: 'Plans your show.', photo: '/media/team/bea-sample.webp', video: '/media/team/bea-sample.mp4' },
