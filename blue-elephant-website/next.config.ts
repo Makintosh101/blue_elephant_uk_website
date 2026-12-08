@@ -33,10 +33,16 @@ const securityHeaders = [
    catalogue pictures (docs/catalogue-api.md). Both are listed so previews and production work from one build setting. */
 const catalogueImageHosts = ['be-app-api-service-dev-ot6qzqpgva-ew.a.run.app', 'be-app-api-service-qc652ookkq-ew.a.run.app'];
 
+/* Each deployment keeps its own copy of what it fetches from the App's API. Next.js saves a response for 24 hours and
+   reuses it across deployments, so without this a redeploy would rebuild from yesterday's copy and miss a change made
+   in the App. With it, every deployment starts from a fresh response and then refreshes daily as before. */
+const deployment = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? '';
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1'],
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: { fetchCacheKeyPrefix: deployment },
   images: {
     remotePatterns: catalogueImageHosts.map((hostname) => ({ protocol: 'https' as const, hostname, pathname: '/api/public/catalog/images/**' })),
   },
