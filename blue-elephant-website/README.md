@@ -6,7 +6,7 @@ Built with Next.js and TypeScript, hosted on Vercel. All design values and share
 
 ## Status
 
-In build. Live and working: the full page set from `docs/site-map.md` on the development site at https://blueelephantukwebsite.vercel.app, filled with SAMPLE content (`src/content/sample.ts`) and `noindex` on every page until launch. The equipment catalogue is connected (phase 4): `/equipment`, a page per category and a page per item are built from the App's API Backend and refreshed once a day. The team on `/about` and `/about/team` is read from the same API, also daily. The real domain `www.blueelephantuk.com` serves a holding page (`holding/`) and its DNS is managed in Vercel. Favicons, the share card and the Organization/WebSite structured data are in place.
+In build. Live and working: the full page set from `docs/site-map.md` on the development site at https://blueelephantukwebsite.vercel.app, filled with SAMPLE content (`src/content/sample.ts`) and `noindex` on every page until launch. The equipment catalogue is connected (phase 4): `/equipment`, a page per category and a page per item are built from the App's API Backend. The team on `/about` and `/about/team` is read from the same API. Both are refreshed together once a night. The real domain `www.blueelephantuk.com` serves a holding page (`holding/`) and its DNS is managed in Vercel. Favicons, the share card and the Organization/WebSite structured data are in place.
 
 Not done yet: real content (phase 3), the production release of the catalogue and team endpoints and their key (`docs/catalogue-api.md`, `docs/team-api.md`, `docs/deployment.md` > Catalogue), a working kit list, and forms that send. Forms and the Work filters are for show. The plan is `docs/roadmap.md`; deployment and the launch checklist are `docs/deployment.md`.
 
@@ -114,6 +114,7 @@ This is done; the project is live at https://blueelephantukwebsite.vercel.app. T
 | `npx tsx --tsconfig test/tsconfig.json --test test/catalogue.test.tsx` | Checks the catalogue rules (addresses, redirects, sitemap, the price guard) and the category and item templates against the supplied sample |
 | `npx tsx --tsconfig test/tsconfig.json --test test/team.test.tsx` | Checks the team rules (grouping, order, no email addresses, photos) and the People section against the supplied sample |
 | `node --test test/equipment.test.mjs` | Checks the equipment pages, their metadata, the sitemap and the permanent redirects against the local server on port 3000 |
+| `node --test test/refresh.test.mjs` | Checks that the nightly refresh address refuses callers without the secret, against the local server on port 3000 |
 | `npx tsx --tsconfig sandbox/tsconfig.json sandbox/build.tsx` | Builds the design sandbox: every page template in one clickable page at `sandbox/out/index.html` |
 | `npx tsx --tsconfig test/tsconfig.json test/render.tsx` | Renders the pages to plain HTML in `test/out/` for a quick visual check |
 

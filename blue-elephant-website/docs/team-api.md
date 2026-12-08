@@ -16,14 +16,14 @@ The contract is the backend's hand-off of 8 December 2026, `website-team-api-dev
 | Part | Where | Notes |
 |---|---|---|
 | Rules | `src/lib/team.ts` | What is kept from a response, how people are grouped, which photo is used. No fetching, so it is tested directly (`test/team.test.tsx`) |
-| Reading the API | `src/lib/team-api.ts`, through `src/lib/integrations-api.ts` | Server only. One call, cached 24 hours. The catalogue uses the same reader, so both endpoints share the key, the wait on `429` and the error wording. A failed call, a missing list or an empty `people` throws, so the last good page stays in place |
-| Pages | `src/app/about/team/page.tsx`, `src/app/about/page.tsx` | Both show the team, pre-rendered and refreshed once a day |
+| Reading the API | `src/lib/team-api.ts`, through `src/lib/integrations-api.ts` | Server only. The catalogue uses the same reader, so both endpoints share the key, the nightly refresh, the wait on `429` and the error wording. A failed call, a missing list or an empty `people` throws, so the last good page stays in place |
+| Pages | `src/app/about/team/page.tsx`, `src/app/about/page.tsx` | Both show the team, pre-rendered and refreshed once a night with the catalogue (`docs/deployment.md` > Nightly refresh) |
 | Website-side additions | `src/content/team.ts` | The one-line description, and a portrait with its video clip, for a person by name. The API carries neither a description nor video |
 
 Decisions:
 
 - **Email addresses are not shown** (Blue Elephant, 8 December 2026). The address is left behind at the moment the response is read, so it cannot reach a page.
-- **Refreshed once a day, not once a week.** The hand-off asks that nobody stays on the site once they are gone from the response; daily keeps that gap to a day at most and costs one request a day.
+- **Refreshed once a night, together with the catalogue** (Blue Elephant, 8 December 2026). The hand-off asks that nobody stays on the site once they are gone from the response; nightly keeps that gap to a day at most.
 - **Order:** departments in the order the API sends, which Blue Elephant sets. People in the order the API sends: by first name, then last name. A department with nobody in it is left out. People with no department follow the departments as a last group with no heading.
 - **Shown as sent:** names, job titles and department names are not corrected on the website. `Managment` is spelled that way at the source and needs correcting there. A person with no job title has no title line; a person with no photo shows their initials.
 - **Without `CATALOGUE_API_URL` and `CATALOGUE_API_KEY`** the site uses the supplied sample (`src/content/team-fixture.json`), whose six people are invented. A launched site (`SITE_INDEXABLE=true`) refuses to build without both variables.
@@ -35,7 +35,7 @@ Live on dev since 8 December 2026 (the addendum at the end of the hand-off). A p
 - **Allowed in two places, which must match:** `teamPhotoPaths` in `src/lib/team.ts` and `images.remotePatterns` in `next.config.ts`, each for the dev and the production host. A photo from any other address is not shown, and the build log says how many were held back.
 - **Fitted to the frame.** The portrait frame is 4:5 upright. A photo fills it and is cropped from the centre (`object-fit: cover`), through `next/image`, which never enlarges the file it fetches.
 - **Kept for an hour.** The API serves photos with `max-age=3600`, so that someone who leaves is gone promptly. `images.minimumCacheTTL` in `next.config.ts` is set to an hour to match; the Next.js default of four hours would otherwise win. Catalogue pictures are served as permanent and are still kept for a year.
-- **The page itself is refreshed once a day.** Between someone leaving the response and that refresh, their card stays on the page, and once the hour is up its photo no longer loads. Refreshing the team pages hourly would close that gap, at one request an hour.
+- **The page itself is refreshed once a night.** Between someone leaving the response and that refresh, their card stays on the page, and once the hour is up its photo no longer loads. Blue Elephant chose one nightly refresh for everything over a more frequent one for the team.
 
 What dev sent on 8 December 2026: nine photos, all PNG. Eight are 400 by 225 (landscape) and one is 168 by 300. In the frame a landscape photo keeps the middle 180 pixels of its width and is shown at 1.3 to 1.9 times its size, so it is soft, more so on phones and other dense screens. All are head and shoulders on a background, not cut-outs, so the grid does not show behind the person; one is black and white.
 

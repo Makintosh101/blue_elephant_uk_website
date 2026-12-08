@@ -6,7 +6,7 @@ Read this file first. It applies to every change in this repository: the Blue El
 
 - The public, client-facing website. Next.js (App Router) and TypeScript, deployed on Vercel from the `main` branch.
 - It is NOT the App. The App is a separate client portal and internal tool on Google Cloud (API Backend, Auth Backend, App Front End). Do not add login, accounts or sessions here. The website only links to the App's login page (`appLoginUrl` in `src/lib/site.ts`).
-- The equipment catalogue and the team are read from the App's API Backend by the server only (`src/lib/integrations-api.ts`), with a read-only key from the environment, and cached for 24 hours. Never call that API from browser code and never expose the key. Prices are not shown on the website, and neither are staff email addresses. The contracts are `docs/catalogue-api.md` and `docs/team-api.md`.
+- The equipment catalogue and the team are read from the App's API Backend by the server only (`src/lib/integrations-api.ts`), with a read-only key from the environment, and refreshed together once a night (`docs/deployment.md` > Nightly refresh). Never call that API from browser code and never expose the key. Prices are not shown on the website, and neither are staff email addresses. The contracts are `docs/catalogue-api.md` and `docs/team-api.md`.
 
 ## The three rules
 

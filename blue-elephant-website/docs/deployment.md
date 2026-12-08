@@ -54,6 +54,19 @@ Set under Project > Settings > Environment Variables. Names and meanings live in
 | `SITE_INDEXABLE` | Production only | `false` until launch. Previews are never indexable regardless |
 | `NEXT_PUBLIC_APP_LOGIN_URL` | All | The App's login page, for the "Client login" button |
 | `CATALOGUE_API_URL`, `CATALOGUE_API_KEY` | Production and Preview | Server only, read by the catalogue and team fetches. Never prefix with `NEXT_PUBLIC_`, never send to a browser. Mark the key **Sensitive**. See Catalogue below |
+| `CRON_SECRET` | Production | A long random value of your own, marked **Sensitive**. Vercel sends it with the nightly refresh, and the site refuses the refresh without it. See Nightly refresh below |
+
+## Nightly refresh
+
+The equipment catalogue and the team are refreshed together, once a night.
+
+- **How:** `vercel.json` has Vercel call `/api/refresh` at 03:00 UTC every day (`crons`). That marks everything saved from the App's API as out of date. The next visit to an equipment or team page fetches that endpoint once, and each page rebuilds from it the next time it is visited. So a night costs one request per endpoint, however many pages there are.
+- **Set `CRON_SECRET` on Production**, or the refresh is refused (`401`) and nothing changes at night. Any long random value will do, for example from `openssl rand -hex 32`. Vercel sends it automatically as `Authorization: Bearer <value>`. Redeploy after adding it.
+- **Production only.** Vercel runs scheduled jobs on the production deployment, not on previews. On some Vercel plans the job runs at any point within the hour.
+- **Safety net:** anything saved from the API is also refetched once it is more than 24 hours old, so previews, and production on a night the job does not run, still refresh daily on their own.
+- **Order matters with the App.** The App's own data refresh is still run by hand. Once it has a schedule, keep 03:00 UTC after it, or change the time in `vercel.json`; otherwise the website picks up the App's changes a night late.
+- **To check it:** Vercel > the project > Settings > Cron Jobs lists the job and can run it on demand; each run appears in the project's logs as a request to `/api/refresh` answering `200`.
+- **To refresh at once** without waiting for the night, redeploy (see Catalogue below), or run the job from that Cron Jobs page.
 
 ## Catalogue
 
@@ -77,7 +90,7 @@ Which Vercel environment uses which:
 - If either variable is missing, the build does not fail: it uses the supplied file (`src/content/catalogue-fixture.json`) and shows no pictures, and says so in the build log. The exception is a launched site (`SITE_INDEXABLE=true`), which refuses to build without both.
 - A variable change does not rebuild anything: redeploy afterwards. Check the connection first with the `curl` line in the hand-off's Quick start; expect `200`.
 - When Blue Elephant replaces a key the old one stops at once. Agree a time, update the variable, redeploy. Until then the site keeps serving its last good pages.
-- **To show a change made in the App straight away, redeploy** (or push a commit). Every deployment fetches both endpoints afresh when it builds, then refreshes once a day. This relies on `experimental.fetchCacheKeyPrefix` in `next.config.ts`, set to the deployment's id: without it Next.js reuses a response saved by an earlier deployment for up to 24 hours, and a redeploy would show yesterday's data.
+- **To show a change made in the App straight away, redeploy** (or push a commit). Every deployment fetches both endpoints afresh when it builds, then follows the nightly refresh above. This relies on `experimental.fetchCacheKeyPrefix` in `next.config.ts`, set to the deployment's id: without it Next.js reuses a response saved by an earlier deployment for up to 24 hours, and a redeploy would show yesterday's data.
 - If the key's request limit is used up (`429`), the build waits for the time the API gives and asks again, three attempts at most; the dev key allowed five requests a minute on 8 December 2026 (`docs/catalogue-api.md`), and if the API asks for a wait longer than a minute, such as a spent daily allowance, the build fails instead of waiting. If a build fails with `Catalogue API answered <status> <code> (correlation <id>)`, the previous deployment stays live; send Blue Elephant the status, the code, the correlation id and the time, never the key.
 - In a Codespace the two values can be kept as **Codespaces secrets** named `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` instead of in `.env.local`; they take priority over the empty lines in that file. Terminals opened before a secret was added do not have it: open a new one.
 - Pictures are resized by Vercel's image optimisation, which is billed by use. Watch the project's Usage tab in the first month with the full catalogue.
