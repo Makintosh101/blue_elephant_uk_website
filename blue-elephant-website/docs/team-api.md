@@ -7,7 +7,7 @@ The contract is the backend's hand-off of 8 December 2026, `website-team-api-dev
 ## Status on 8 December 2026
 
 - Built and tested against the six invented people supplied with the hand-off, and against the dev API once Blue Elephant had added the team endpoint to the dev key.
-- **Dev on 8 December 2026:** 31 people, in the agreed shape and order. By the evening, 8 were in a department and 23 had none, four had no job title, and 9 had a photo (photos went live on dev that day).
+- **Dev on 8 December 2026:** 31 people, in the agreed shape and order. By the evening, 8 were in a department and 23 had none, and four had no job title. Photos went live on dev that day: nine people had one at 19:07 UTC and one person at 20:37 UTC (Photos, below).
 - **Each endpoint is granted to a key separately.** A key that has the catalogue but not the team fails the build with `Team API answered 403 endpoint_not_allowed`, so the production key needs both before launch.
 - Most people have no photo and no department yet. The page copes with both.
 

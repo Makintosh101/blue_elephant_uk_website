@@ -7,7 +7,7 @@ Status: **final, agreed by both sides on 30 November 2026 and confirmed on 7 Dec
 ## Principles (fixed, from `AGENTS.md`)
 
 - The website's **server** calls the API with a read-only key from the environment (`CATALOGUE_API_URL`, `CATALOGUE_API_KEY`). The key and the API are never exposed to a browser.
-- Responses are cached for **24 hours** (Next.js ISR, `revalidate: 86400`). Every category and item page is pre-rendered to static HTML, so search engines and AI crawlers — which largely do not run JavaScript — read finished pages. If the API is down, visitors keep getting the last good version.
+- Responses are at most **24 hours** old. Since 8 December 2026 they are refreshed together once a night, and afresh on every deployment (`docs/deployment.md` > Nightly refresh); the 24-hour limit (`revalidate: 86400`) remains as the safety net. Every category and item page is pre-rendered to static HTML, so search engines and AI crawlers — which largely do not run JavaScript — read finished pages. If the API is down, visitors keep getting the last good version.
 - **No prices** in the responses or on the website.
 
 ## The endpoint
@@ -90,7 +90,7 @@ Groups nest two to four levels deep via `parent` (a group slug, or `null` at the
 Pages with only a name, category, image and a few specs still render — nothing is hidden from visitors. But per this site's standing rule (a page joins the sitemap only when its real content is in place):
 
 - An item is indexable only when its description reaches a **minimum length of 160 characters** — a short label such as "Power Cable" does not count as content. Below that, the page is served with `robots: noindex` and left out of the sitemap. The length check lives on the website side.
-- The moment a real description is added, the next daily revalidation flips the item to indexable automatically. This makes content writing incremental: every description written is a new page in search.
+- The moment a real description is added, the next nightly refresh flips the item to indexable automatically. This makes content writing incremental: every description written is a new page in search.
 - Today only 3 items pass 160 characters, so effectively the whole catalogue starts as noindex and grows visible as copy is written.
 
 ## What the website does with it (commitments on this side)
@@ -127,7 +127,7 @@ How the website side works:
 |---|---|---|
 | Rules | `src/lib/catalogue.ts` | Types, addresses, redirects, the 160-character rule, the sitemap list, the category page grouping. No fetching, so it is tested directly (`test/catalogue.test.tsx`) |
 | Reading the API | `src/lib/catalogue-api.ts`, through `src/lib/integrations-api.ts` | Server only. One call, shared by every page, refreshed once a night with the team (`docs/deployment.md` > Nightly refresh); a 60-second limit. On `429` it waits for `Retry-After` and asks again, three attempts at most. Any other failed call, a missing list or an empty `items` throws, so the last good pages stay in place |
-| Pages | `src/app/equipment/` | `/equipment` (search and the categories), `/equipment/<category>` and `/equipment/<category>/<item>`, all pre-rendered and refreshed daily. An item that appears between builds is rendered on its first visit |
+| Pages | `src/app/equipment/` | `/equipment` (search and the categories), `/equipment/<category>` and `/equipment/<category>/<item>`, all pre-rendered and refreshed once a night. An item that appears between builds is rendered on its first visit |
 | Search | `src/app/equipment/search.json`, `src/components/EquipmentSearch.tsx` | The browser fetches a list of names built by the website's own server. It never calls the catalogue API |
 | Pictures | `images.remotePatterns` in `next.config.ts` | Both image hosts are allowed. `next/image` fetches and resizes them on the server, so the site's Content-Security-Policy needs no outside image host. A picture carries only `url`, `width`, `height` and `alt`: the order of the list is the only ordering, and there is no flag for a muted, hidden or main picture. The website shows every picture sent, in the order sent: the first on the item's card and as the large picture on its page, the rest as thumbnails. A picture that must not appear has to be left out by the API |
 | Sitemap | `src/app/sitemap.ts` | Every category, plus each item whose description reaches 160 characters, with `lastModified` from `updatedAt` |
@@ -138,7 +138,28 @@ Three points to know:
 - **Redirects are sent as 308**, the permanent redirect Next.js issues from a page. Search engines treat it exactly as a 301. The API does not list removed items and the website keeps no record of its own, so **any unknown item address under a real category redirects to that category's page**; an unknown category is a 404.
 - **A price in free text is withheld.** The API has no price field, but one item's description in the 7 December file contains a purchase price (`g2-digital-1u-nano-w310-rack-mount-computer-unit`). When a summary or description contains a money amount, the website shows neither for that item and names it in the build log, until the text is corrected in the App.
 
-Going live on production is the hand-off's last section: the backend releases the endpoint and issues the production key, then `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` are set for Production in Vercel (`docs/deployment.md` > Catalogue). The first production call fixes every item's slug for good.
+## Search engines
+
+Checked on 8 December 2026 with a local build in launched mode (`SITE_INDEXABLE=true`), against a stand-in API whose data changed between two nightly refreshes. Nothing is indexed yet: the whole site asks crawlers to stay away until launch.
+
+What a launched site offers:
+
+| Pages | Offered to search engines |
+|---|---|
+| Each category page | Yes, and in the sitemap, dated by its most recently changed item |
+| An item whose description reaches 160 characters | Yes, and in the sitemap, dated by its `updatedAt` |
+| Every other item | No: `noindex, follow`. Visitors can still use the page |
+| `/equipment` itself | No, until its introduction is written (`noindex` set in `src/app/equipment/page.tsx`) |
+
+- **On the production file of 7 December 2026 that is 13 categories and 2 items of 936.** A third item is long enough, but its text is withheld because it contains a price. The two are a handling note to hirers and a specification list, not sales copy.
+- **The sitemap follows the nightly refresh.** In the check, an item whose description was written overnight was in the sitemap on the first request after the refresh, with its new date, and its page had changed from `noindex` to `index`. An item that had left the catalogue redirected to its category and was gone from the site's search.
+- **Every item page** has its own canonical address and `Product` structured data (name, category, description, specifications, pictures; no `offers`). The name, description and specifications are in the HTML itself. With no prices, the price-and-rating style of search result is not expected.
+- **Not built yet**, both on the launch checklist in `docs/deployment.md`: `/llms.txt` and `BreadcrumbList` structured data.
+- **Do not go indexable on dev data.** Dev has one category and its own slugs. The site must be on the App's production API first.
+
+Open with Blue Elephant since 8 December 2026: whether to offer more of the catalogue. The 160-character rule (Settled, below) guards against thousands of near-empty pages. The routes are to write descriptions in the App (recommended), to lower the length, or to index items that have a picture and specifications without a description. The last two are small changes to `isIndexable` in `src/lib/catalogue.ts`. No change has been decided.
+
+Going live on production is `docs/deployment.md` > Moving to the App's production API. The first production call fixes every item's slug for good.
 
 ## Settled
 

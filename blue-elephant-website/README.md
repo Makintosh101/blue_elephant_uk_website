@@ -1,6 +1,6 @@
 # Blue Elephant website
 
-The public, client-facing website for Blue Elephant. It is separate from the App (the client portal and internal tool on Google Cloud): the website links to the App for login and, from phase 4, reads the equipment catalogue from the App's API Backend once a day.
+The public, client-facing website for Blue Elephant. It is separate from the App (the client portal and internal tool on Google Cloud): the website links to the App for login and reads the equipment catalogue and the team from the App's API Backend once a night.
 
 Built with Next.js and TypeScript, hosted on Vercel. All design values and shared wording come from two files in `brand/`.
 
@@ -8,7 +8,7 @@ Built with Next.js and TypeScript, hosted on Vercel. All design values and share
 
 In build. Live and working: the full page set from `docs/site-map.md` on the development site at https://blueelephantukwebsite.vercel.app, filled with SAMPLE content (`src/content/sample.ts`) and `noindex` on every page until launch. The equipment catalogue is connected (phase 4): `/equipment`, a page per category and a page per item are built from the App's API Backend. The team on `/about` and `/about/team` is read from the same API. Both are refreshed together once a night. The real domain `www.blueelephantuk.com` serves a holding page (`holding/`) and its DNS is managed in Vercel. Favicons, the share card and the Organization/WebSite structured data are in place.
 
-Not done yet: real content (phase 3), the production release of the catalogue and team endpoints and their key (`docs/catalogue-api.md`, `docs/team-api.md`, `docs/deployment.md` > Catalogue), a working kit list, and forms that send. Forms and the Work filters are for show. The plan is `docs/roadmap.md`; deployment and the launch checklist are `docs/deployment.md`.
+Not done yet: real content (phase 3), the move to the App's production API (`docs/deployment.md` > Moving to the App's production API), a working kit list, and forms that send. Where each part stands is in `docs/roadmap.md` > Status. Forms and the Work filters are for show. The plan is `docs/roadmap.md`; deployment and the launch checklist are `docs/deployment.md`.
 
 ## Start in a Codespace
 
@@ -57,7 +57,7 @@ The equipment pages are built from the App's catalogue API by the server ([src/l
 
 The people on `/about` and `/about/team` come from the App's team API ([src/lib/team-api.ts](src/lib/team-api.ts)), with the same key as the catalogue; the rules are in [src/lib/team.ts](src/lib/team.ts) and the detail in `docs/team-api.md`.
 
-- **Who appears, their names, job titles and departments are set in the App**, never here. Someone who leaves is gone from the page at the next daily refresh. Email addresses are not shown.
+- **Who appears, their names, job titles and departments are set in the App**, never here. Someone who leaves is gone from the page at the next nightly refresh. Email addresses are not shown.
 - **Without a key** the site shows the six invented people Blue Elephant supplied ([src/content/team-fixture.json](src/content/team-fixture.json)).
 - **A one-line description, or a portrait with its video clip**, is added per person in [src/content/team.ts](src/content/team.ts), under their full name exactly as the App has it. Files go in `public/media/team/`. An entry for someone the App no longer sends is ignored.
 - A person with no photo shows their initials. A photo from the API fills the 4:5 frame, cropped from the centre, and is kept for an hour at most (`docs/team-api.md` > Photos).

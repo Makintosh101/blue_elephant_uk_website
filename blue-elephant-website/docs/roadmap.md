@@ -6,6 +6,23 @@ Agreed 30 November 2026. Where the website is, what comes next, and what each st
 
 Phases 1 and 2 are done, and the site map is fully built: every agreed address has a real page (40 pages) on the development site at https://blueelephantukwebsite.vercel.app, with SAMPLE content and `noindex` on every page. The real domain serves a holding page and its DNS is managed in Vercel (`docs/deployment.md`). Favicons, the share card and Organization/WebSite structured data are in place. Pushes to `main` publish automatically; every branch gets a private preview.
 
+## Status on 8 December 2026
+
+The equipment catalogue and the team are connected to the App's API and checked against its **dev** system. The work is in pull request #5 (`feature/equipment-catalogue`), **not merged**: Blue Elephant will merge it once the App's production API is ready, so both go to `main` together. Until then the development site still shows the sample equipment and team pages, and the new ones are only on the pull request's preview link.
+
+| Part | State | Detail |
+|---|---|---|
+| Equipment pages, search, redirects, sitemap | Built, checked against dev | `docs/catalogue-api.md` |
+| Team on `/about` and `/about/team`, with photos from the API | Built, checked against dev | `docs/team-api.md` |
+| One nightly refresh for both, and a fresh fetch on every deployment | Built; the Vercel schedule itself only runs on production, so it is untested | `docs/deployment.md` > Nightly refresh |
+| Moving to the App's production API | Waiting on the App team | `docs/deployment.md` > Moving to the App's production API |
+
+Not confirmed, and worth a look when work resumes:
+
+- Whether `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` are ticked for **Production** in Vercel as well as Preview and Development, and whether `CRON_SECRET` has been added.
+- Why two preview builds failed at 20:41 and 20:43 UTC on 8 December. The same files built on the next three attempts; Vercel's log was not read (`docs/deployment.md` > Change log).
+- `sandbox/build.tsx` fails on `main` since the TypeScript 7 upgrade (`ts.ScriptTarget` is no longer there). It is separate from this work and not fixed.
+
 ## Phase 3 — real content
 
 The templates do not change; the sample content does.
@@ -44,9 +61,9 @@ Decisions needed before phase 3 starts:
 
 Still to do for the catalogue:
 
-1. **Set the dev key in Vercel** for Preview, and for Production while that is still the development site (`docs/deployment.md` > Catalogue). Until then the site shows the supplied file without pictures.
-2. **Production release of the endpoint** by the App team, then the production key (`docs/catalogue-api.md`).
-3. **Content**: only 3 of 936 items have a description long enough to be indexed, and the equipment page's introduction is still a placeholder. Every description written in the App becomes an indexable page at the next daily refresh.
+1. ~~Set the dev key in Vercel~~ Done for Preview and Development, 8 December 2026. Confirm it is ticked for Production too, while `main` is still the development site (`docs/deployment.md` > Catalogue).
+2. **Production release of both endpoints** by the App team, then the production key and the switch (`docs/deployment.md` > Moving to the App's production API).
+3. **Content**: only 3 of 936 items have a description long enough to be indexed, and the equipment page's introduction is still a placeholder. Every description written in the App becomes an indexable page at the next nightly refresh (`docs/catalogue-api.md` > Search engines).
 4. **Home page**: "Hire the kit we use" still shows three sample cards. Blue Elephant chooses which items to feature; the API has no "featured" field today.
 
 The team (`/about`, `/about/team`) is read from the same API, built 8 December 2026 and checked against the dev API (`docs/team-api.md`). Still to do:
@@ -76,7 +93,8 @@ Decision needed: **the domain name.** Buying and pointing it early costs nothing
 | Form destination (email service or App backend) | Phase 3 forms | Blue Elephant + App team |
 | Legal copy author and approver | Phase 3 footer pages | Blue Elephant |
 | Guides: first topics or park it | Phase 3 guides | Blue Elephant |
-| Catalogue: dev key into Vercel; production release of the endpoint and its key | Phase 4 pictures and going live | Blue Elephant + App team |
+| App production API: release of both endpoints, a production key with both granted, its request limits | Merging #5 and going live on real data | App team |
+| How much of the catalogue search engines are offered (today 2 of 936 items) | Equipment pages being found in search | Blue Elephant |
 | Team: a "show on website" switch; order within departments; upright cut-out photos; the endpoint on the production key | The team page going live | Blue Elephant + App team |
 | Which items the home page features | Home page equipment section | Blue Elephant |
 | Domain name | Launch | Blue Elephant |

@@ -79,11 +79,12 @@ The equipment pages are built from the App's API Backend (`docs/catalogue-api.md
 
 Which Vercel environment uses which:
 
-| Vercel environment | Now | From the catalogue's production release |
+| Vercel environment | Now | From the App's production release |
 |---|---|---|
-| Preview | Dev URL and dev key | Dev URL and dev key |
-| Production | Dev URL and dev key, while `main` is still the development site | Production URL and production key |
-| Local | Neither: the supplied file is used | Neither |
+| Preview | Dev URL and dev key (set 8 December 2026) | Dev URL and dev key |
+| Development | Dev URL and dev key (set 8 December 2026) | Dev URL and dev key |
+| Production | Dev URL and dev key, while `main` is still the development site. **Not confirmed as ticked on 8 December 2026** | Production URL and production key |
+| Local | Neither: the supplied files are used | Neither |
 
 - A key starts with `bei_` and is shown once when Blue Elephant issues it. Put it straight into Vercel as a Sensitive variable. Never in the repository, a URL, a ticket or a message.
 - **The same key reads the team** (`docs/team-api.md`), and Blue Elephant grants each endpoint to a key separately. A key that has the catalogue but not the team fails the build with `Team API answered 403 endpoint_not_allowed`. Check both with the `curl` lines in the two hand-offs before deploying.
@@ -94,6 +95,49 @@ Which Vercel environment uses which:
 - If the key's request limit is used up (`429`), the build waits for the time the API gives and asks again, three attempts at most; the dev key allowed five requests a minute on 8 December 2026 (`docs/catalogue-api.md`), and if the API asks for a wait longer than a minute, such as a spent daily allowance, the build fails instead of waiting. If a build fails with `Catalogue API answered <status> <code> (correlation <id>)`, the previous deployment stays live; send Blue Elephant the status, the code, the correlation id and the time, never the key.
 - In a Codespace the two values can be kept as **Codespaces secrets** named `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` instead of in `.env.local`; they take priority over the empty lines in that file. Terminals opened before a secret was added do not have it: open a new one.
 - Pictures are resized by Vercel's image optimisation, which is billed by use. Watch the project's Usage tab in the first month with the full catalogue.
+
+## Moving to the App's production API
+
+On 8 December 2026 both endpoints (catalogue and team) are live on the App's dev system only, and the website work is in pull request #5, unmerged. Blue Elephant is promoting the dev API to production on the backend and will then merge.
+
+**The website needs no code change for the move.** Both API hosts are already allowed for catalogue pictures and for staff photos (`images.remotePatterns` in `next.config.ts`, `teamPhotoPaths` in `src/lib/team.ts`). The move is settings in Vercel.
+
+Before anything calls production:
+
+1. **Slugs.** The first call to the production catalogue fixes every item's slug for good. Agree any change to how names or slugs look with the App team first. The check in step 3 is such a call.
+
+Then, in order:
+
+2. **The App team confirms** that production serves all four of these, with the team data loaded:
+   - `/api/integrations/v1/catalogue` and `/api/integrations/v1/team`
+   - `/api/public/catalog/images/…` and `/api/public/team/photos/…`
+
+   and issues a production key (it starts `bei_`) that is **granted both endpoints**. Ask what its request limits are. Each deployment and each night uses one request per endpoint; the hand-offs say 60 a minute, but the dev key began at one a minute and ten a day.
+3. **Check the key** from a terminal, with the production values in the two variables. Do not paste the key anywhere else.
+
+   ```bash
+   for endpoint in catalogue team; do
+     curl -sS -H "X-API-Key: $CATALOGUE_API_KEY" "$CATALOGUE_API_URL/api/integrations/v1/$endpoint" \
+       -o "$endpoint.json" -w "$endpoint %{http_code} %{time_total}s\n"
+   done
+   ```
+
+   Expect `200` twice: about 936 items in 13 categories, and about 31 people. `403 endpoint_not_allowed` means the key lacks that endpoint. Open one picture address from each file in a browser: both must load without a key. Delete the two files afterwards; the team file holds email addresses.
+4. **In Vercel, for Production only**, set `CATALOGUE_API_URL` to `https://be-app-api-service-qc652ookkq-ew.a.run.app` and `CATALOGUE_API_KEY` to the production key, marked Sensitive, and add `CRON_SECRET` if it is not there (Nightly refresh above). Leave Preview and Development on the dev values.
+5. **Merge pull request #5** with "Squash and merge" (it carries several empty rebuild commits), or redeploy production if it is already merged.
+6. **Check the development site**, https://blueelephantukwebsite.vercel.app:
+   - `/equipment` shows 13 categories, and a category page shows pictures.
+   - `/about/team` shows the team.
+   - The build log has no line saying `the supplied file is used`. A line saying `text withheld because it contains a price` names items whose description must be corrected in the App; one was known on 7 December 2026.
+7. **Run the nightly job once** from Settings > Cron Jobs and expect `200`.
+
+What changes with production data:
+
+- **Addresses.** Production issues its own slugs. They differ from dev's and may differ from the supplied file's, which were a preview. Carry no addresses or redirects over from dev.
+- **Size.** 936 items against dev's 119, so about 1,000 pages per build instead of about 175, and many more pictures passing through Vercel's image optimisation (watch the Usage tab).
+- **The supplied file.** `src/content/catalogue-fixture.json` is the production catalogue as built on 7 December 2026. To keep local work in step, replace it whole with a fresh production response.
+
+Not part of this step: the site stays closed to search engines (`SITE_INDEXABLE=false`) until the launch checklist below is done.
 
 ## The Vercel CLI
 
@@ -148,3 +192,7 @@ Expect `200`. A `404` with header `x-vercel-error: NOT_FOUND` means no deploymen
 - 30 Nov 2026 — `SITE_INDEXABLE` set explicitly to `false`; Node version pinned to 22.x; function region set to London (`lhr1`).
 - 3 Dec 2026 — holding project created and deployed; `blueelephantuk.com` + `www` attached to it; Vercel DNS zone created with all email and verification records; awaiting the nameserver switch at Bluehost.
 - 3 Dec 2026 — full Wix DNS audit from the Wix panel: 10 further live records copied (internal apps, expenses app, Zoho/ZeptoMail/Mailgun email infrastructure); dead and mail-campaign records dropped (see Domains and DNS).
+- 8 Dec 2026 — `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` (the App's dev system) added in Vercel by Blue Elephant. The first attempt did not reach Preview, so the preview built from the supplied file; they were re-added with Preview and Development ticked. Whether Production is ticked was not confirmed.
+- 8 Dec 2026 — on the App side: the dev key's request limit raised (it began at one a minute and ten a day; five a minute afterwards), and the team endpoint granted to the dev key.
+- 8 Dec 2026 — in the repository, on `feature/equipment-catalogue` (pull request #5, unmerged): `vercel.json` added with the nightly job at 03:00 UTC, which takes effect on production once merged; `images.remotePatterns`, `images.minimumCacheTTL` of one hour and `experimental.fetchCacheKeyPrefix` set in `next.config.ts`. `CRON_SECRET` was asked for but not confirmed as added.
+- 8 Dec 2026 — two preview builds of commit `c3104b0` and its retry failed at 20:41 and 20:43 UTC (deployments `5RhJWdiWS1VnykAyxfBBqyGMvu64` and `3yF5kT69VDgqsipGQhHhuLV2qa9o`). The cause was not found: Vercel's log was not read, the dev API answered normally between the two, and the same files built on a test branch and then on the pull request's branch at 20:51. If it recurs, read the log first (`npx vercel inspect <id> --logs`).
