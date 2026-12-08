@@ -244,6 +244,8 @@ textarea.be-field { padding-block: var(--be-space-3); line-height: var(--be-type
 .team-group { display: flex; flex-direction: column; gap: var(--be-space-5); }
 .team-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--be-space-4); padding-bottom: var(--be-space-3); border-bottom: var(--be-shape-border) solid var(--be-color-border-strong); }
 .team-head .be-data { color: var(--be-color-text-muted); }
+/* People with no department yet follow the departments under a rule of their own, so they do not read as part of the last one. */
+.team-group + .team-group--open { padding-top: var(--be-space-8); border-top: var(--be-shape-border) solid var(--be-color-border-strong); }
 .people { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--be-layout-tile-min)), 1fr)); gap: var(--be-space-8) var(--be-space-6); }
 .person { display: flex; flex-direction: column; gap: var(--be-space-2); min-width: 0; }
 .person-photo { --be-grid-line: var(--be-grid-line-on-light); position: relative; isolation: isolate; overflow: hidden; aspect-ratio: var(--be-photo-portrait-ratio); margin: 0 var(--be-shadow-offset-sm) calc(var(--be-shadow-offset-sm) + var(--be-space-2)) 0; display: flex; align-items: center; justify-content: center; color: var(--be-color-text-muted);

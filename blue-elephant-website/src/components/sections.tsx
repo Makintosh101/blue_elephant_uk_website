@@ -269,26 +269,41 @@ export function Field({ id, label, type = 'text', wide = false, placeholder }: {
   );
 }
 
-export type Person = { name: string; title: string; line: string; photo?: string; video?: string };
-export type Department = { name: string; people: Person[] };
+export type Person = { id?: string; name: string; title?: string; line?: string; photo?: Picture; video?: string };
+/** A department and its people. A group with no name has no heading: people who have no department yet. */
+export type Department = { name?: string; people: Person[] };
 
 const initials = (name: string) => name.includes('[') ? '' : name.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
-/** The team, grouped by department. Each person: portrait, name, job title, and one line on what they do for the client.
-    Portraits are cut-outs with the grid behind the person, in a frame with the offset shadow (`photo.*`).
+/* Portraits kept in this site are plain images. One sent by the App's API is at another address, so it goes through
+   next/image, which fetches it on the server and serves it from this site's own address. */
+function Portrait({ photo, alt }: { photo: Picture; alt: string }) {
+  return photo.src.startsWith('/')
+    ? <img src={photo.src} alt={alt} width={photo.width} height={photo.height} loading="lazy" />
+    : <Image src={photo.src} alt={alt} width={photo.width} height={photo.height} sizes="(max-width: 760px) 78vw, 320px" />;
+}
+
+/** The team, grouped by department. Each person: portrait, name, and where supplied a job title and one line on what
+    they do for the client. Portraits are cut-outs with the grid behind the person, in a frame with the offset shadow
+    (`photo.*`); without one the card shows the person's initials.
     A short video plays over the still on hover or tap when supplied (src/lib/personVideo.ts). */
 export function People({ departments }: { departments: Department[] }) {
   return (
     <div className="team">
-      {departments.map((department, index) => (
-        <section key={department.name} className="team-group" aria-labelledby={`team-${index}`}>
-          <header className="team-head">
-            <h3 className="be-h3" id={`team-${index}`}>{department.name}</h3>
-            <span className="be-data">{two(department.people.length)}</span>
-          </header>
+      {departments.map((department, index) => {
+        // Without a department heading the names sit one level up, directly under the section's heading.
+        const Name = department.name ? 'h4' : 'h3';
+        return (
+        <section key={department.name ?? index} className={`team-group${department.name ? '' : ' team-group--open'}`} aria-labelledby={department.name ? `team-${index}` : undefined}>
+          {department.name ? (
+            <header className="team-head">
+              <h3 className="be-h3" id={`team-${index}`}>{department.name}</h3>
+              <span className="be-data">{two(department.people.length)}</span>
+            </header>
+          ) : null}
           <ul className="people swipe">
-            {department.people.map((person) => (
-              <li key={person.name} className="person">
+            {department.people.map((person, position) => (
+              <li key={person.id ?? `${person.name}-${position}`} className="person">
                 {person.photo && person.video ? (
                   <button
                     type="button"
@@ -300,24 +315,25 @@ export function People({ departments }: { departments: Department[] }) {
                     aria-pressed="false"
                     aria-label={`${siteCopy['person-play']} ${person.name}`}
                   >
-                    <img src={person.photo} alt="" width={800} height={1000} loading="lazy" />
+                    <Portrait photo={person.photo} alt="" />
                     <span className="person-cue" aria-hidden="true" />
                   </button>
                 ) : (
                   <div className="person-photo">
                     {person.photo
-                      ? <img src={person.photo} alt={`${person.name}, ${person.title}`} width={800} height={1000} loading="lazy" />
+                      ? <Portrait photo={person.photo} alt={[person.name, person.title].filter(Boolean).join(', ')} />
                       : <span className="be-h2" aria-hidden="true">{initials(person.name)}</span>}
                   </div>
                 )}
-                <h4 className="be-h4">{person.name}</h4>
-                <span className="be-data person-title">{person.title}</span>
-                <p className="be-small person-line">{person.line}</p>
+                <Name className="be-h4">{person.name}</Name>
+                {person.title ? <span className="be-data person-title">{person.title}</span> : null}
+                {person.line ? <p className="be-small person-line">{person.line}</p> : null}
               </li>
             ))}
           </ul>
         </section>
-      ))}
+        );
+      })}
       <PersonVideos />
     </div>
   );

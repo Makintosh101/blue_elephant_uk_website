@@ -65,13 +65,13 @@ Mono, uppercase, parts separated by a spaced slash.
 
 ## People
 
-Each person on the team page has three pieces of text, kept in `src/content/sample.ts` (`team`).
+Each person on the team page has up to three pieces of text. The name and job title come from the App's team API, exactly as held there; correct them in the App, not on the website. The one line is added on the website, in `src/content/team.ts`, and is left off until it is written.
 
 - **Name:** first name and surname, as the person signs their emails.
 - **Job title:** the real title, as on their email signature. Shown in mono capitals. No invented or playful titles.
 - **One line:** a single sentence on what this person does for the client. Start with a verb, name the thing they look after, 12 words at most. Write "Plans the video system for your show and runs it on the day." Do not write "Passionate about delivering world-class solutions."
 
-The team is grouped by department, leadership first, then in the order a client meets them: project management, the technical departments, warehouse and logistics. Within a department, list by seniority, then by surname.
+The team is grouped by department, leadership first, then in the order a client meets them: project management, the technical departments, warehouse and logistics. That order is set in the App. Within a department, list by seniority, then by surname; until the App can hold that order, people are listed by first name. Email addresses are not shown.
 
 ## Numbers
 

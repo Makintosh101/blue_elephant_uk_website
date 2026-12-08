@@ -53,7 +53,7 @@ Set under Project > Settings > Environment Variables. Names and meanings live in
 | `SITE_URL` | Production only | The real public address, no trailing slash. Leave **unset** until the custom domain exists: the code falls back to the address Vercel gives the project. Never leave it on the example.com placeholder — the sitemap and canonical links would point at the wrong site |
 | `SITE_INDEXABLE` | Production only | `false` until launch. Previews are never indexable regardless |
 | `NEXT_PUBLIC_APP_LOGIN_URL` | All | The App's login page, for the "Client login" button |
-| `CATALOGUE_API_URL`, `CATALOGUE_API_KEY` | Production and Preview | Server only, read by the catalogue fetch. Never prefix with `NEXT_PUBLIC_`, never send to a browser. Mark the key **Sensitive**. See Catalogue below |
+| `CATALOGUE_API_URL`, `CATALOGUE_API_KEY` | Production and Preview | Server only, read by the catalogue and team fetches. Never prefix with `NEXT_PUBLIC_`, never send to a browser. Mark the key **Sensitive**. See Catalogue below |
 
 ## Catalogue
 
@@ -73,6 +73,7 @@ Which Vercel environment uses which:
 | Local | Neither: the supplied file is used | Neither |
 
 - A key starts with `bei_` and is shown once when Blue Elephant issues it. Put it straight into Vercel as a Sensitive variable. Never in the repository, a URL, a ticket or a message.
+- **The same key reads the team** (`docs/team-api.md`), and Blue Elephant grants each endpoint to a key separately. A key that has the catalogue but not the team fails the build with `Team API answered 403 endpoint_not_allowed`. Check both with the `curl` lines in the two hand-offs before deploying.
 - If either variable is missing, the build does not fail: it uses the supplied file (`src/content/catalogue-fixture.json`) and shows no pictures, and says so in the build log. The exception is a launched site (`SITE_INDEXABLE=true`), which refuses to build without both.
 - A variable change does not rebuild anything: redeploy afterwards. Check the connection first with the `curl` line in the hand-off's Quick start; expect `200`.
 - When Blue Elephant replaces a key the old one stops at once. Agree a time, update the variable, redeploy. Until then the site keeps serving its last good pages.

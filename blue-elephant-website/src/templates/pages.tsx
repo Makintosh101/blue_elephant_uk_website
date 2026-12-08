@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ButtonLink } from '@/components/Button';
 import { EquipmentSearch } from '@/components/EquipmentSearch';
-import { CardGrid, Chips, Field, KitList, MetaStrip, PageHero, People, ProductGrid, Prose, Quotes, Section, SpecTable, Split, TileGrid, type Product } from '@/components/sections';
+import { CardGrid, Chips, Field, KitList, MetaStrip, PageHero, People, ProductGrid, Prose, Quotes, Section, SpecTable, Split, TileGrid, type Department, type Product } from '@/components/sections';
 import { HeroIntro } from '@/components/HeroIntro';
 import { SloganBand } from '@/components/SloganBand';
 import { actions, bigNumber, brand, copy, legal, pageLabel, sheetLabel, siteCopy } from '@/lib/brand';
@@ -500,7 +500,7 @@ export function KitListTemplate() {
   );
 }
 
-export function AboutTemplate() {
+export function AboutTemplate({ departments }: { departments: Department[] }) {
   return (
     <>
       <PageHero label={sheetLabel(1, 'About')} title="About Blue Elephant" lede={brand['supporting-line']} image={sample.media.party} />
@@ -511,7 +511,7 @@ export function AboutTemplate() {
         </Split>
       </Section>
       <SloganBand />
-      <Section tone="paper" title="Team"><People departments={sample.team} /></Section>
+      <Section tone="paper" title="Team"><People departments={departments} /></Section>
       <Section title="What's important to us">
         <div className="cols">
           <div><h3 className="be-h3">Sustainability</h3><P>[The commitment, with something measurable.]</P></div>
@@ -522,11 +522,11 @@ export function AboutTemplate() {
   );
 }
 
-export function TeamTemplate() {
+export function TeamTemplate({ departments }: { departments: Department[] }) {
   return (
     <>
       <PageHero label="About / Team" title="Our team" lede="[One sentence on the team: its size, experience and how it works.]" image={sample.media.party} />
-      <Section tone="paper" title="Team"><People departments={sample.team} /></Section>
+      <Section tone="paper" title="Team"><People departments={departments} /></Section>
       <Section>
         <Split title="[Working at Blue Elephant]" image={sample.media.hall}>
           <P>[Two or three sentences on the crew, the culture and the standards the team holds itself to.]</P>

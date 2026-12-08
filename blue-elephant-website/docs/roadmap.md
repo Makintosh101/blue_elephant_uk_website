@@ -24,7 +24,7 @@ Content Blue Elephant supplies (the bottleneck — start collecting now):
 | Copy for the eight service pages and eight market pages | `/services/*`, `/markets/*` |
 | Real projects: name, client (with the client's permission — never invented), photos, market and service tags | `/work/*` |
 | Partner venue list and the venue services offer | `/venues/*` |
-| Team names, roles and photos; values and sustainability commitments | `/about/*` |
+| Team photos, and one line per person; values and sustainability commitments. Names, job titles and departments now come from the App's team API (`docs/team-api.md`) | `/about/*` |
 | Privacy, terms and cookie policy text; careers information | footer pages |
 | Licensed photography, with alt text | everywhere |
 
@@ -49,6 +49,14 @@ Still to do for the catalogue:
 3. **Content**: only 3 of 936 items have a description long enough to be indexed, and the equipment page's introduction is still a placeholder. Every description written in the App becomes an indexable page at the next daily refresh.
 4. **Home page**: "Hire the kit we use" still shows three sample cards. Blue Elephant chooses which items to feature; the API has no "featured" field today.
 
+The team (`/about`, `/about/team`) is read from the same API, built 8 December 2026 and checked against the dev API (`docs/team-api.md`). Still to do:
+
+1. **Departments and photos** in the App, and the photo path from the App team. On 8 December 2026, 26 of 31 people had no department and nobody had a photo.
+2. **The production key needs the team endpoint as well as the catalogue**, or the build fails with `403 endpoint_not_allowed`.
+3. The open points in `docs/team-api.md`: a way to keep someone off the website, a scheduled data refresh, an order within departments, and the photo shape.
+
+The three existing portraits and video clips are linked to their people by name in `src/content/team.ts`.
+
 ## Launch
 
 The checklist lives in `docs/deployment.md` > Before launch: custom domain, `SITE_URL`, `SITE_INDEXABLE=true`, sitemap complete, Node version aligned.
@@ -69,5 +77,6 @@ Decision needed: **the domain name.** Buying and pointing it early costs nothing
 | Legal copy author and approver | Phase 3 footer pages | Blue Elephant |
 | Guides: first topics or park it | Phase 3 guides | Blue Elephant |
 | Catalogue: dev key into Vercel; production release of the endpoint and its key | Phase 4 pictures and going live | Blue Elephant + App team |
+| Team: a "show on website" switch; order within departments; photo shape and path; the endpoint on the production key | The team page going live | Blue Elephant + App team |
 | Which items the home page features | Home page equipment section | Blue Elephant |
 | Domain name | Launch | Blue Elephant |

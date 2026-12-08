@@ -1,0 +1,70 @@
+{
+  "data": {
+    "generatedAt": "2026-12-08T16:00:00Z",
+    "departments": [
+      { "slug": "managment", "name": "Managment" },
+      { "slug": "events", "name": "Events" },
+      { "slug": "venues", "name": "Venues" },
+      { "slug": "production", "name": "Production" },
+      { "slug": "office", "name": "Office" },
+      { "slug": "warehouse", "name": "Warehouse" }
+    ],
+    "people": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "firstName": "Alex",
+        "lastName": "Example",
+        "jobTitle": "Managing Director",
+        "email": "alex.example@blueelephantuk.com",
+        "department": "managment",
+        "photo": null
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "firstName": "Bea",
+        "lastName": "Sample",
+        "jobTitle": "Project Manager",
+        "email": "bea.sample@blueelephantuk.com",
+        "department": "events",
+        "photo": null
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "firstName": "Chris",
+        "lastName": "Placeholder",
+        "jobTitle": null,
+        "email": "chris.placeholder@blueelephantuk.com",
+        "department": "events",
+        "photo": null
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "firstName": "Dana",
+        "lastName": "Invented",
+        "jobTitle": "Warehouse Technician",
+        "email": "dana.invented@blueelephantuk.com",
+        "department": "warehouse",
+        "photo": null
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "firstName": "Eli",
+        "lastName": "Madeup",
+        "jobTitle": "Account Manager",
+        "email": "eli.madeup@blueelephantuk.com",
+        "department": null,
+        "photo": null
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000006",
+        "firstName": "Fran",
+        "lastName": "Fictional",
+        "jobTitle": null,
+        "email": null,
+        "department": null,
+        "photo": null
+      }
+    ]
+  },
+  "correlation_id": "7871232c-a608-4f18-b16f-99405f7d3f8b"
+}

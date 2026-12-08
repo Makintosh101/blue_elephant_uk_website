@@ -1,5 +1,10 @@
 # Changelog
 
+## Team from the App (8 December 2026)
+
+- `People` is filled from the App's team API. The job title and the one line are optional, a person without a photo shows initials, and people with no department follow the departments as a group with no heading.
+- Voice guideline: names and job titles are held in the App; the one line is added in `src/content/team.ts`; email addresses are not shown.
+
 ## 0.9.1 Staff portraits and team
 
 - Added `photo.*` tokens and grouped `People` by department, with cut-out portraits on the grid and optional video on hover or tap.
