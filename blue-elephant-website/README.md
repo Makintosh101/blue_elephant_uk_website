@@ -60,7 +60,7 @@ The people on `/about` and `/about/team` come from the App's team API ([src/lib/
 - **Who appears, their names, job titles and departments are set in the App**, never here. Someone who leaves is gone from the page at the next daily refresh. Email addresses are not shown.
 - **Without a key** the site shows the six invented people Blue Elephant supplied ([src/content/team-fixture.json](src/content/team-fixture.json)).
 - **A one-line description, or a portrait with its video clip**, is added per person in [src/content/team.ts](src/content/team.ts), under their full name exactly as the App has it. Files go in `public/media/team/`. An entry for someone the App no longer sends is ignored.
-- A person with no photo shows their initials. Photos from the API are held back until its photo path is added in two places (`docs/team-api.md` > Photos).
+- A person with no photo shows their initials. A photo from the API fills the 4:5 frame, cropped from the centre, and is kept for an hour at most (`docs/team-api.md` > Photos).
 
 ### Project films
 

@@ -12,10 +12,13 @@ export type Team = { generatedAt: string; departments: TeamDepartment[]; people:
 /** What the website holds for a person that the API does not send, by full name as the API sends it (src/content/team.ts). */
 export type TeamExtras = Record<string, { line?: string; photo?: string; video?: string }>;
 
-/* Where the API serves staff photos from. Empty until Blue Elephant supplies the path: add it here, as
-   'https://<API host>/<path>/', and to images.remotePatterns in next.config.ts. A photo from anywhere else is
-   not shown, because next/image would refuse it and the card would show a broken picture. */
-export const teamPhotoPaths: string[] = [];
+/* Where the API serves staff photos from, on dev and on production. The same hosts and path are allowed in
+   images.remotePatterns in next.config.ts: change both together. A photo from anywhere else is not shown,
+   because next/image would refuse it and the card would show a broken picture. */
+export const teamPhotoPaths: string[] = [
+  'https://be-app-api-service-dev-ot6qzqpgva-ew.a.run.app/api/public/team/photos/',
+  'https://be-app-api-service-qc652ookkq-ew.a.run.app/api/public/team/photos/',
+];
 
 // Portraits kept in public/media/team are all this size (brand/guidelines/01-foundations.md > Staff portraits).
 const portrait = { width: 800, height: 1000 };

@@ -7,9 +7,9 @@ The contract is the backend's hand-off of 8 December 2026, `website-team-api-dev
 ## Status on 8 December 2026
 
 - Built and tested against the six invented people supplied with the hand-off, and against the dev API once Blue Elephant had added the team endpoint to the dev key.
-- **Dev on 8 December 2026:** 31 people, in the agreed shape and order. Five are in a department (Managment 2, Events 1, Production 1, Warehouse 1) and 26 have none yet. Four have no job title. Nobody has a photo.
+- **Dev on 8 December 2026:** 31 people, in the agreed shape and order. By the evening, 8 were in a department and 23 had none, four had no job title, and 9 had a photo (photos went live on dev that day).
 - **Each endpoint is granted to a key separately.** A key that has the catalogue but not the team fails the build with `Team API answered 403 endpoint_not_allowed`, so the production key needs both before launch.
-- Photos are not sent yet, and most people have no department yet. The page copes with both.
+- Most people have no photo and no department yet. The page copes with both.
 
 ## How the website uses it
 
@@ -30,14 +30,16 @@ Decisions:
 
 ## Photos
 
-The API will send a photo as an address on the API host, with its size. Until Blue Elephant supplies the path, no photo from the API is shown: `next/image` only fetches from addresses it has been told to allow, and anything else would appear as a broken picture. When the path is known:
+Live on dev since 8 December 2026 (the addendum at the end of the hand-off). A person who has a photo carries its address on the API host, under `/api/public/team/photos/`, with its size and the person's name as `alt`.
 
-1. Add it to `teamPhotoPaths` in `src/lib/team.ts`, as `https://<API host>/<path>/`, for the dev and the production host.
-2. Add the same path to `images.remotePatterns` in `next.config.ts`.
+- **Allowed in two places, which must match:** `teamPhotoPaths` in `src/lib/team.ts` and `images.remotePatterns` in `next.config.ts`, each for the dev and the production host. A photo from any other address is not shown, and the build log says how many were held back.
+- **Fitted to the frame.** The portrait frame is 4:5 upright. A photo fills it and is cropped from the centre (`object-fit: cover`), through `next/image`, which never enlarges the file it fetches.
+- **Kept for an hour.** The API serves photos with `max-age=3600`, so that someone who leaves is gone promptly. `images.minimumCacheTTL` in `next.config.ts` is set to an hour to match; the Next.js default of four hours would otherwise win. Catalogue pictures are served as permanent and are still kept for a year.
+- **The page itself is refreshed once a day.** Between someone leaving the response and that refresh, their card stays on the page, and once the hour is up its photo no longer loads. Refreshing the team pages hourly would close that gap, at one request an hour.
 
-If photos arrive first, the build log says how many are being held back.
+What dev sent on 8 December 2026: nine photos, all PNG. Eight are 400 by 225 (landscape) and one is 168 by 300. In the frame a landscape photo keeps the middle 180 pixels of its width and is shown at 1.3 to 1.9 times its size, so it is soft, more so on phones and other dense screens. All are head and shoulders on a background, not cut-outs, so the grid does not show behind the person; one is black and white.
 
-A portrait kept in the website (`public/media/team/`, listed in `src/content/team.ts`) is used when the API sends none. Where the website also holds a video clip for that person, its own portrait is used even when the API sends one, because the clip is filmed to start from that still.
+A portrait kept in the website (`public/media/team/`, listed in `src/content/team.ts`) is used when the API sends none. Where the website also holds a video clip for that person, its own portrait is used even when the API sends one, because the clip is filmed to start from that still. That applies to three people today.
 
 ## Open points for the App team
 
@@ -46,6 +48,5 @@ The hand-off says the response is open to review. These are the gaps between it 
 1. **No way to keep someone off the website.** Everyone recorded as a current employee with an active sign-in is published. The brand rule is that a person appears with their agreement. A per-person "show on website" switch in the App would settle it.
 2. **Removal depends on a refresh run by hand.** A leaver stays in the response until Blue Elephant's next data refresh, so the website cannot promise removal within a day until that refresh runs on a schedule.
 3. **No order within a department.** The brand rule is by seniority, then surname. That needs a position set in the App; until then the order is by first name.
-4. **Photo shape.** The example is 800 by 800. The design is a 4:5 upright cut-out with a transparent background (800 by 1000), so the grid shows behind the person. A square photo with a background is cropped at the sides and covers the grid.
-5. **The photo path**, as above.
-6. **Email is sent but not used.** If it stays unused it could be left out of the response.
+4. **Photo size and shape.** Dev sends 400 by 225 landscape photos on a background. The design is a 4:5 upright cut-out with a transparent background, 800 by 1000, so the grid shows behind the person and the picture is sharp on phones. The hand-off asks to be told if the design needs larger pictures: it does.
+5. **Email is sent but not used.** If it stays unused it could be left out of the response.

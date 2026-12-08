@@ -222,3 +222,73 @@ Send Blue Elephant the `correlation_id` from the response (or the `X-Correlation
 2. Blue Elephant adds the team endpoint to your production key.
 3. Run the check from "Quick start" against the production URL.
 4. Deploy.
+
+---
+
+# Addendum, 8 December 2026: team photos are live on the dev API
+
+Supersedes "Photos" above and the two "not sent yet" lines in "Status".
+
+Staff photos are now included in the team endpoint on dev. Nothing changes in how you call it: same host, same key, same request.
+
+```
+GET {CATALOGUE_API_URL}/api/integrations/v1/team
+X-API-Key: {CATALOGUE_API_KEY}
+```
+
+Dev host: `https://be-app-api-service-dev-ot6qzqpgva-ew.a.run.app`
+
+### What changed
+
+Each person in `data.people` has a `photo` field. It is now an object for a person who has a photo, and `null` for everyone else.
+
+```json
+"photo": {
+  "url": "https://be-app-api-service-dev-ot6qzqpgva-ew.a.run.app/api/public/team/photos/<person id>/<version>",
+  "width": 400,
+  "height": 225,
+  "alt": "First Last"
+}
+```
+
+- `url` is public and needs no key, so the browser or your image optimiser can fetch it directly.
+- `width` and `height` are the picture's real size in pixels.
+- `alt` is the person's name.
+
+### What to know before building
+
+- **Most people have no photo yet.** Today 9 of 31 people have one. The page needs a fallback for `photo: null`, such as initials.
+- **The photos are small.** Most are 400 × 225 pixels (landscape) and one is 168 × 300 (portrait). Please do not enlarge them much beyond that. Tell us if the design needs larger pictures.
+- **They are not a common shape.** Crop or fit them on the page, for example with `object-fit: cover`.
+- **Formats** are JPEG, PNG or WebP. Today's are all PNG, up to about 100 KB.
+- **Always use the URL from the latest response.** Do not build photo URLs yourself. The last part is a version, and it changes when a photo is replaced.
+- **A photo URL answers `404`** once the person is no longer listed or their photo is removed.
+- **Caching:** photos are served with `Cache-Control: public, max-age=3600` and an `ETag`. Please do not keep them longer than an hour, so that someone who leaves disappears from the site promptly. In Next.js, `images.minimumCacheTTL` applies to every image on the site and wins whenever it is longer than ours.
+
+### Next.js image config
+
+Add these to `images.remotePatterns` in `next.config.ts`, beside the catalogue entries:
+
+```ts
+{
+  protocol: 'https',
+  hostname: 'be-app-api-service-dev-ot6qzqpgva-ew.a.run.app',
+  pathname: '/api/public/team/photos/**',
+},
+{
+  protocol: 'https',
+  hostname: 'be-app-api-service-qc652ookkq-ew.a.run.app',
+  pathname: '/api/public/team/photos/**',
+},
+```
+
+The second host is production. The team endpoint and photos are not live there yet; we will confirm when they are.
+
+### Quick check
+
+```bash
+curl -sS -H "X-API-Key: $CATALOGUE_API_KEY" \
+  "$CATALOGUE_API_URL/api/integrations/v1/team" -o team.json -w "%{http_code}\n"
+```
+
+Expect `200`. Nine people in `data.people` should have a `photo` object; open one `url` in a browser to see the picture. A `403` means the key has not been given the team endpoint: tell us.
