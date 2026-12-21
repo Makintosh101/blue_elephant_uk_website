@@ -1,25 +1,19 @@
-/* SAMPLE CONTENT for the design sandbox. Replace with real content files in phase 3.
+/* The lists every page draws on (services, markets, the photo library), plus what is still SAMPLE content:
+   the kit list, the sandbox's team and the guides. Page wording is in pages.ts; projects are in projects.ts.
    Anything in [SQUARE BRACKETS] is a placeholder for content Blue Elephant still has to supply.
    No client names, figures or testimonials are invented here. */
 import { brand } from '@/lib/brand';
 import type { Card, KitGroup, Product, Tile } from '@/components/sections';
-import { previewProjects, projectCard } from './projects';
+import { serviceCards } from './pages';
 
 export const slug = (text: string) => text.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const serviceText: Record<string, string> = {
-  Audio: 'Speech you can hear in every seat, and music with weight.',
-  Video: 'LED walls, projection, cameras and switching.',
-  Lighting: 'Stage, architectural and broadcast lighting.',
-  Scenic: 'Sets, stages and branded environments, designed and built.',
-  Rigging: 'Safe points, truss and motors, planned and certified.',
-  Power: 'Distribution and backup sized for the show.',
-  Broadcast: 'Streaming and hybrid events with a broadcast look.',
-  'Development & Innovation': '[ONE LINE ON DEVELOPMENT & INNOVATION.]',
-};
+/* A market keeps its address when its name changes: Virtual & Hybrid Events was Virtual Production. */
+const marketAddress: Record<string, string> = { 'Virtual & Hybrid Events': 'virtual-production' };
+
 export type TileList = Tile[];
-export const services: Tile[] = brand.disciplines.map((label) => ({ label, href: `/services/${slug(label)}`, text: serviceText[label] }));
-export const markets: Tile[] = brand.sectors.map((label) => ({ label, href: `/markets/${slug(label)}` }));
+export const services: Tile[] = brand.disciplines.map((label) => ({ label, href: `/services/${slug(label)}`, text: serviceCards[label] }));
+export const markets: Tile[] = brand.sectors.map((label) => ({ label, href: `/markets/${marketAddress[label] ?? slug(label)}` }));
 
 export const media = {
   loop: '/media/be-hero-loop.mp4', poster: '/media/be-hero-poster.jpg',
@@ -72,30 +66,18 @@ export const marketImages: Record<string, string> = {
   'Brand Activation & Product Launches': media.nike,
   'Live Music': media.liveMusic,
   'Walk Through Experiences': media.amy,
-  'Virtual Production': media.projectionMapping,
+  'Virtual & Hybrid Events': media.projectionMapping,
 };
 
-export const projects: Card[] = [
-  ...previewProjects.map(projectCard),
-  { title: 'Billie Eilish × American Express', href: '/work/example', image: media.billie, label: 'Brand Activation & Product Launches', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: '[Project name]', href: '/work/example', image: media.liveMusic, label: 'Live Music', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: 'Amy Winehouse', href: '/work/example', image: media.amy, label: 'Walk Through Experiences', meta: '[VENUE] / [MONTH YEAR]' },
-  { title: 'Dior Sauvage', href: '/work/example', image: media.dior2, label: 'Fashion', meta: '[VENUE] / [MONTH YEAR]' },
-];
-
-export const quotes = [
-  { text: '[A short quote from a client about working with Blue Elephant.]', who: '[NAME], [ROLE], [COMPANY]' },
-  { text: '[A short quote from a client about working with Blue Elephant.]', who: '[NAME], [ROLE], [COMPANY]' },
-  { text: '[A short quote from a client about working with Blue Elephant.]', who: '[NAME], [ROLE], [COMPANY]' },
-];
-
-/* The home page's equipment taster. The catalogue pages themselves are filled from the catalogue API (src/lib/catalogue-api.ts);
-   these three stay until Blue Elephant chooses which items to feature, and link to the catalogue's front page. */
+/* The equipment featured on the home page and on its own service's page: Blue Elephant's suggestion for the first
+   release (the API has no "featured" field). `category` and `slug` name the item's catalogue record; a card is shown,
+   linked to that record, only while the record is in the catalogue (featuredProducts in src/templates/pages.tsx). */
 const rack = (file: string) => ({ src: `/media/${file}.webp`, width: 900, height: 1000 });
-export const products: Product[] = [
-  { ref: 'V-001', label: 'Analog Way', name: 'Aquilon RS2 presentation system rack', image: rack('rack-aquilon'), href: '/equipment', isNew: true, specs: [['WEIGHT', '131.16 kg'], ['CASE', 'Flight case']] },
-  { ref: 'V-002', label: 'Barco', name: 'E2 Event Master processing rack', image: rack('rack-barco-e2'), href: '/equipment', specs: [['WEIGHT', '129.15 kg'], ['CASE', 'Flight case']] },
-  { ref: 'A-001', label: 'd&b audiotechnik', name: 'D40 & DS10 dual amplifier rack', image: rack('rack-d40-ds10'), href: '/equipment', isNew: true, specs: [['WEIGHT', '86.45 kg'], ['CASE', 'Flight case']] },
+export type FeaturedProduct = Omit<Product, 'href'> & { service: string; category: string; slug: string };
+export const products: FeaturedProduct[] = [
+  { ref: 'V-001', service: 'Video', category: 'video', slug: 'analog-way-aquilon-rs2-4k-8k-multi-screen-presentation-system', label: 'Analog Way', name: 'Aquilon RS2 presentation system rack', image: rack('rack-aquilon'), isNew: true, specs: [['WEIGHT', '131.16 kg'], ['CASE', 'Flight case']] },
+  { ref: 'V-002', service: 'Video', category: 'video', slug: 'barco-e2-event-master-video-processing-system', label: 'Barco', name: 'E2 Event Master processing rack', image: rack('rack-barco-e2'), specs: [['WEIGHT', '129.15 kg'], ['CASE', 'Flight case']] },
+  { ref: 'A-001', service: 'Audio', category: 'audio', slug: 'd-b-audiotechnik-d40-and-ds10-dual-amplifier-rack', label: 'd&b audiotechnik', name: 'D40 & DS10 dual amplifier rack', image: rack('rack-d40-ds10'), isNew: true, specs: [['WEIGHT', '86.45 kg'], ['CASE', 'Flight case']] },
 ];
 
 export const kit: KitGroup[] = [

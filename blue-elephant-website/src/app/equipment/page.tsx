@@ -1,5 +1,5 @@
 /* The catalogue's front page, filled from the catalogue API and refreshed once a day (src/lib/catalogue-api.ts).
-   Kept out of search engines until its introduction is written. */
+   Kept out of search engines until the copy is signed off. */
 import type { Metadata } from 'next';
 import { pageLabel } from '@/lib/brand';
 import { getCatalogue } from '@/lib/catalogue-api';

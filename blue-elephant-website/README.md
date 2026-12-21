@@ -6,9 +6,9 @@ Built with Next.js and TypeScript, hosted on Vercel. All design values and share
 
 ## Status
 
-In build. Live and working: the full page set from `docs/site-map.md` on the development site at https://blueelephantukwebsite.vercel.app, filled with SAMPLE content (`src/content/sample.ts`) and `noindex` on every page until launch. The equipment catalogue is connected (phase 4): `/equipment`, a page per category and a page per item are built from the App's API Backend. The team on `/about` and `/about/team` is read from the same API. Both are refreshed together once a night. The real domain `www.blueelephantuk.com` serves a holding page (`holding/`) and its DNS is managed in Vercel. Favicons, the share card and the Organization/WebSite structured data are in place.
+In build. Live and working: the full page set from `docs/site-map.md` on the development site at https://blueelephantukwebsite.vercel.app, with `noindex` on every page until launch. Since 21 December 2026 the pages carry the copy Blue Elephant supplied that day (`src/content/pages.ts`); what is still held back or missing is in `docs/roadmap.md` > Status on 21 December 2026. The equipment catalogue is connected (phase 4): `/equipment`, a page per category and a page per item are built from the App's API Backend. The team on `/about` and `/about/team` is read from the same API. Both are refreshed together once a night. The real domain `www.blueelephantuk.com` serves a holding page (`holding/`) and its DNS is managed in Vercel. Favicons, the share card and the Organization/WebSite structured data are in place.
 
-Not done yet: real content (phase 3), the move to the App's production API (`docs/deployment.md` > Moving to the App's production API), a working kit list, and forms that send. Where each part stands is in `docs/roadmap.md` > Status. Forms and the Work filters are for show. The plan is `docs/roadmap.md`; deployment and the launch checklist are `docs/deployment.md`.
+Not done yet: the legal pages' text and sign-off of the supplied copy (phase 3), the move to the App's production API (`docs/deployment.md` > Moving to the App's production API), a working kit list, and forms that send. Where each part stands is in `docs/roadmap.md` > Status. Forms and the Work filters are for show. The plan is `docs/roadmap.md`; deployment and the launch checklist are `docs/deployment.md`.
 
 ## Start in a Codespace
 
@@ -111,6 +111,7 @@ This is done; the project is live at https://blueelephantukwebsite.vercel.app. T
 | `npm run projects:check-zip -- <archive.zip> <project-slug>` | Read-only check of one project folder in a ZIP; no files are extracted or published |
 | `node --test test/projects.test.mjs` | Checks the project and venue pages, media, links between them and noindex safeguards against the local server on port 3000 |
 | `npx tsx --tsconfig test/tsconfig.json --test test/project-sections.test.tsx` | Checks that optional sections disappear and reappear with their content, and that every venue and space a project names exists |
+| `npx tsx --tsconfig test/tsconfig.json --test test/pages.test.tsx` | Checks that every service and market has its copy, that related work follows the real tags, and that held content stays off the pages |
 | `npx tsx --tsconfig test/tsconfig.json --test test/catalogue.test.tsx` | Checks the catalogue rules (addresses, redirects, sitemap, the price guard) and the category and item templates against the supplied sample |
 | `npx tsx --tsconfig test/tsconfig.json --test test/team.test.tsx` | Checks the team rules (grouping, order, no email addresses, photos) and the People section against the supplied sample |
 | `node --test test/equipment.test.mjs` | Checks the equipment pages, their metadata, the sitemap and the permanent redirects against the local server on port 3000 |
@@ -134,7 +135,8 @@ scripts/check-brand.mjs   The automatic brand check
 src/app/                  Pages. One folder per address
 src/components/           Header, footer, buttons, logo, and the page sections (sections.tsx)
 src/templates/pages.tsx   The page templates, assembled from sections
-src/content/sample.ts     SAMPLE content for the design sandbox; replaced by real content in phase 3
+src/content/pages.ts      The wording of each page, as supplied by Blue Elephant, with the parts held until confirmed
+src/content/sample.ts     The service, market and photo lists, plus what is still SAMPLE content: kit list, sandbox team, guides
 src/content/projects.ts   Case studies curated from the Drive project briefs
 src/content/venues.ts     Venues, their spaces and jobs without a case study, from the Drive venue register
 src/content/catalogue-fixture.json  The catalogue file Blue Elephant supplied, used when no API key is set

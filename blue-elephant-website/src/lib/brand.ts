@@ -7,8 +7,12 @@ export const brand = copyJson.brand;
 export const actions = copyJson.actions;
 export const legal = copyJson.legal;
 export const siteCopy = copyJson.site;
+export const contact = copyJson.contact;
 export const promises = copyJson.promises;
-export const stats = copyJson.capability.stats;
+export const promiseDetails = copyJson['promise-details'];
+export const capability = copyJson.capability;
+/** The figures cleared for publication. A figure still waiting on confirmation carries a status other than "ok" and is not shown. */
+export const stats = copyJson.capability.stats.filter(({ status }) => status === 'ok');
 export const primaryNav = copyJson.navigation.primary;
 export const footerNav = copyJson.navigation.footer;
 

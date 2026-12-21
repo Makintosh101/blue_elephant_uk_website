@@ -21,6 +21,7 @@ test('supplying content brings back only the relevant sections', () => {
   const html = render({
     feedback: [{ text: 'Test quote.', who: 'Test client' }, { text: 'Incomplete quote.', who: '[NAME], [ROLE]' }],
     film: { src: '/media/test-film.mp4', poster: '/media/test-poster.webp', title: 'Test film', duration: '1:00' },
+    highlights: [{ title: 'Test highlight', text: 'Test highlight text.' }],
     equipment: [],
   });
   assert.match(html, /Client and team feedback/);
@@ -95,4 +96,16 @@ test('case studies link their venue, name the space and drop blank facts', () =>
   const unlisted = render({ venue: 'Unlisted Hall, Leeds', venueSlug: 'unlisted-hall', spaces: ['main'] });
   assert.ok(unlisted.includes('Unlisted Hall, Leeds'));
   assert.doesNotMatch(unlisted, /href="\/venues\/unlisted-hall"|>Spaces?</);
+});
+
+test('a written article stands in place of the brief and delivered paragraphs; a card leaves out a blank date', () => {
+  const article = { byline: 'Written by a test author', intro: ['Test introduction.'], sections: [{ title: 'Test section', text: ['First paragraph.', 'Second paragraph.'] }] };
+  const written = render({ article, brief: 'Old brief.', delivered: 'Old delivery.' });
+  assert.match(written, /Written by a test author[\s\S]*Test introduction\.[\s\S]*<h2[^>]*>Test section<\/h2><p[^>]*>First paragraph\.<\/p><p[^>]*>Second paragraph\.<\/p>/);
+  assert.doesNotMatch(written, /Old brief\.|Old delivery\.|What we delivered/);
+
+  const plain = render({ article: undefined, brief: 'Plain brief.', delivered: 'Plain delivery.' });
+  assert.match(plain, /The brief<\/h2><p[^>]*>Plain brief\.[\s\S]*What we delivered<\/h2><p[^>]*>Plain delivery\./);
+
+  assert.equal(projectCard({ ...previewProjects[0], venue: 'Test Hall, Leeds', date: '' }).meta, 'Test Hall, Leeds');
 });

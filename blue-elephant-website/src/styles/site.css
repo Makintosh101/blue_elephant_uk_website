@@ -101,6 +101,10 @@ html[data-intro] [data-reveal].is-in { opacity: 1; }
 .band-list .be-stat, .band-list .be-h3 { color: var(--be-color-text-on-dark); }
 .band-list .band-promise { flex-direction: row; align-items: baseline; gap: var(--be-space-5); }
 .band-promise .be-data-l { color: var(--be-color-text-on-dark-accent); }
+.band-promise-text { display: flex; flex-direction: column; gap: var(--be-space-2); min-width: 0; }
+.band-intro { margin-bottom: var(--be-space-8); }
+/* The promises on their own, with no figures beside them: three across where there is room. */
+.band-list--row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--be-layout-tile-min)), 1fr)); column-gap: var(--be-space-10); }
 
 /* Sections ------------------------------------------------------------------ */
 .section { padding-block: var(--be-layout-section-y); }
@@ -133,6 +137,7 @@ html[data-intro] [data-reveal].is-in { opacity: 1; }
 .card-plate { display: block; aspect-ratio: 16 / 10; border-bottom: var(--be-shape-border) solid var(--be-color-border-strong); }
 .card-body { display: flex; flex-direction: column; gap: var(--be-space-2); padding: var(--be-space-5); }
 .card .be-data { color: var(--be-color-text-muted); }
+.card-text { font-size: var(--be-type-small-size); line-height: var(--be-type-small-line); color: var(--be-color-text-secondary); }
 
 /* Facts strip ---------------------------------------------------------------- */
 .meta { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--be-layout-tile-min)), 1fr)); border-top: var(--be-shape-border-strong) solid var(--be-color-border-strong); border-bottom: var(--be-shape-border) solid var(--be-color-border-subtle); }

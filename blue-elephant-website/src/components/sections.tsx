@@ -4,8 +4,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { actions, copy, siteCopy } from '@/lib/brand';
-import { ButtonLink } from './Button';
+import { copy, siteCopy } from '@/lib/brand';
 import { PersonVideos } from './PersonVideos';
 
 const two = (n: number) => String(n).padStart(2, '0');
@@ -104,7 +103,7 @@ export function TileGrid({ tiles, swipe = false }: { tiles: Tile[]; swipe?: bool
   );
 }
 
-export type Card = { title: string; href: string; image?: string; label: string; meta?: string };
+export type Card = { title: string; href: string; image?: string; label: string; meta?: string; text?: string };
 
 /** Photo cards: projects and venues. */
 export function CardGrid({ cards, swipe = false }: { cards: Card[]; swipe?: boolean }) {
@@ -119,6 +118,7 @@ export function CardGrid({ cards, swipe = false }: { cards: Card[]; swipe?: bool
             <span className="card-body">
               <span className="be-label">{card.label}</span>
               <span className="be-h3">{card.title}</span>
+              {card.text ? <span className="card-text">{card.text}</span> : null}
               {card.meta ? <span className="be-data">{card.meta}</span> : null}
             </span>
           </Link>
@@ -189,7 +189,8 @@ export type Picture = { src: string; width: number; height: number };
 export type Product = { ref?: string; label: string; name: string; image?: Picture; href: string; specs: [string, string][]; isNew?: boolean };
 
 /** Equipment card. No prices: the website shows specifications only. A card without a picture keeps the grid plate.
-    `heading` is the level of the card titles: one below the heading the grid sits under. */
+    `heading` is the level of the card titles: one below the heading the grid sits under.
+    The card carries no kit list button until the kit list works (docs/roadmap.md > Phase 4). */
 export function ProductGrid({ products, swipe = false, heading: Heading = 'h3' }: { products: Product[]; swipe?: boolean; heading?: 'h2' | 'h3' | 'h4' }) {
   return (
     <ul className={`products${swipe ? ' swipe' : ''}`}>
@@ -204,16 +205,15 @@ export function ProductGrid({ products, swipe = false, heading: Heading = 'h3' }
             <div className="product-body">
               {p.label ? <span className="be-label">{p.label}</span> : null}
               <Heading className="be-h4 product-name"><Link href={p.href}>{p.name}</Link></Heading>
-              <div className="product-foot">
-                {p.specs.length > 0 && (
+              {p.specs.length > 0 && (
+                <div className="product-foot">
                   <dl className="product-specs">
                     {p.specs.map(([k, v]) => (
                       <div key={k}><dt>{k}</dt><dd className="be-data">{v}</dd></div>
                     ))}
                   </dl>
-                )}
-                <ButtonLink href="/equipment/kit-list">{actions['add-to-kit']}</ButtonLink>
-              </div>
+                </div>
+              )}
             </div>
           </article>
         </li>
@@ -222,7 +222,7 @@ export function ProductGrid({ products, swipe = false, heading: Heading = 'h3' }
   );
 }
 
-export function SpecTable({ rows }: { rows: [string, string][] }) {
+export function SpecTable({ rows }: { rows: [string, ReactNode][] }) {
   return (
     <div className="table-scroll">
       <table className="spec">

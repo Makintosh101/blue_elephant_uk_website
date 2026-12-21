@@ -3,7 +3,7 @@ import test from 'node:test';
 
 const base = 'http://localhost:3000';
 const cases = [
-  { slug: 'profound-london', title: 'Profound London', venue: 'Magazine London', detail: '528 panels', other: 'cop28', film: false },
+  { slug: 'profound-london', title: 'Zero Click London', venue: 'Magazine London', detail: '528 panels', other: 'cop28', film: false },
   { slug: 'cop28', title: 'COP28', venue: 'Dubai Exhibition Centre', detail: 'Up to 400 streams', other: 'profound-london', film: true },
 ];
 
@@ -73,8 +73,8 @@ test('work links resolve; unknown projects 404; drafts stay out of the sitemap',
 });
 
 const venuePages = [
-  { slug: 'somerset-house', spaces: ['Portico Rooms', 'Edmond J. Safra Fountain Court', 'Embankment Galleries'], hidden: 'River Terrace', work: [] },
-  { slug: 'copper-box-arena', spaces: ['Main arena'], work: ['zuffa-boxing-london', 'first-tech-challenge-uk', 'uts-london'] },
+  { slug: 'somerset-house', spaces: ['Portico Rooms', 'Edmond J. Safra Fountain Court', 'Embankment Galleries'], hidden: 'River Terrace', work: ['dior-sauvage'] },
+  { slug: 'copper-box-arena', spaces: ['Main arena'], work: ['davis-cup', 'zuffa-boxing-london', 'first-tech-challenge-uk', 'uts-london'] },
   { slug: 'olympia-london', spaces: ['Grand Hall'], work: ['xerocon'] },
   { slug: 'excel-london', spaces: [], work: ['monday-com'] },
 ];

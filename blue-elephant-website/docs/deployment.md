@@ -52,7 +52,7 @@ Set under Project > Settings > Environment Variables. Names and meanings live in
 |---|---|---|
 | `SITE_URL` | Production only | The real public address, no trailing slash. Leave **unset** until the custom domain exists: the code falls back to the address Vercel gives the project. Never leave it on the example.com placeholder — the sitemap and canonical links would point at the wrong site |
 | `SITE_INDEXABLE` | Production only | `false` until launch. Previews are never indexable regardless |
-| `NEXT_PUBLIC_APP_LOGIN_URL` | All | The App's login page, for the "Client login" button |
+| `NEXT_PUBLIC_APP_LOGIN_URL` | All | The App's login page, for the "Client login" link. While it is unset the link is not shown anywhere, nor is the line on the contact page that points to it |
 | `CATALOGUE_API_URL`, `CATALOGUE_API_KEY` | Production and Preview | Server only, read by the catalogue and team fetches. Never prefix with `NEXT_PUBLIC_`, never send to a browser. Mark the key **Sensitive**. See Catalogue below |
 | `CRON_SECRET` | Production | A long random value of your own, marked **Sensitive**. Vercel sends it with the nightly refresh, and the site refuses the refresh without it. See Nightly refresh below |
 
@@ -99,6 +99,8 @@ Which Vercel environment uses which:
 ## Moving to the App's production API
 
 On 8 December 2026 both endpoints (catalogue and team) are live on the App's dev system only, and the website work is in pull request #5, unmerged. Blue Elephant is promoting the dev API to production on the backend and will then merge.
+
+Pull request #5 was merged on 21 December 2026, before the production API, so `main` reads the dev system for now. Steps 1 to 4 below still apply; step 5 becomes a production redeploy.
 
 **The website needs no code change for the move.** Both API hosts are already allowed for catalogue pictures and for staff photos (`images.remotePatterns` in `next.config.ts`, `teamPhotoPaths` in `src/lib/team.ts`). The move is settings in Vercel.
 

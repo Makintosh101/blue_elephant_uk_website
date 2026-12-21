@@ -1,5 +1,5 @@
 /* The team, read from the App's team API and refreshed once a day (src/lib/team-api.ts). Someone who leaves is
-   gone from the page at the next refresh. Kept out of search engines until the page's own wording is written. */
+   gone from the page at the next refresh. Kept out of search engines until the copy is signed off. */
 import type { Metadata } from 'next';
 import { teamExtras } from '@/content/team';
 import { teamDepartments } from '@/lib/team';

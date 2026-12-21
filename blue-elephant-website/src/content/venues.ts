@@ -49,14 +49,6 @@ export const venues: Venue[] = [
     credits: [
       { title: 'Listen Up!', spaces: ['portico-rooms'] },
       {
-        title: 'Dior Sauvage',
-        spaces: ['fountain-court'],
-        photos: [
-          { src: '/media/venues/somerset-house/01-dior-sauvage-pavilion-day.webp', width: 1800, height: 1200, caption: 'The black Dior Sauvage pavilion in the Edmond J. Safra Fountain Court, seen from above in daylight.', main: true },
-          { src: '/media/venues/somerset-house/02-dior-sauvage-pavilion-dusk.webp', width: 1800, height: 858, caption: 'The Dior Sauvage pavilion entrance at dusk, with a lit walkway leading up to the doors.' },
-        ],
-      },
-      {
         title: 'London Design Biennale',
         spaces: ['fountain-court'],
         text: 'Main AV contractor across the Biennale’s exhibition spaces.',
@@ -91,7 +83,6 @@ export const venues: Venue[] = [
       text: 'Every venue hire includes a permanent audio, video and lighting system. Eighty high-output sports fixtures around the perimeter are designed to deliver an even 1,500 lux across the arena floor. A d&b audiotechnik PA covers the seating bowl, and a centrally flown, four-sided LED display gives spectators on all sides a view of the screen.',
     }],
     spaces: [{ id: 'main-arena', name: 'Main arena' }],
-    credits: [{ title: 'Davis Cup — Great Britain v Ecuador', date: '19–20 September 2026' }],
   },
   {
     slug: 'magazine-london',

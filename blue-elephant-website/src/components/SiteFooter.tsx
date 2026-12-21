@@ -4,14 +4,14 @@ import { appLoginUrl, quotePath } from '@/lib/site';
 import { ButtonLink } from './Button';
 import { Logo } from './Logo';
 
-/* Every page ends the same way: one closing line, one quote button, the logo with the main slogan, and the links. */
+/* Every page ends the same way: one closing line, the enquiry button, the logo with the main slogan, and the links. */
 export function SiteFooter() {
   return (
     <footer className="site-footer be-surface-darkest">
       <div className="wrap">
         <div className="footer-cta">
           <p className="be-display-l">{siteCopy['footer-cta']}</p>
-          <ButtonLink href={quotePath} size="lg" raise="white">{actions.quote}</ButtonLink>
+          <ButtonLink href={quotePath} size="lg" raise="white">{actions.talk}</ButtonLink>
         </div>
         <div className="footer-cols">
           <div className="footer-brand">
@@ -32,7 +32,7 @@ export function SiteFooter() {
           </nav>
           <div className="footer-links">
             <span className="be-label">{siteCopy['footer-clients-label']}</span>
-            <a href={appLoginUrl}>{actions['client-login']}</a>
+            {appLoginUrl ? <a href={appLoginUrl}>{actions['client-login']}</a> : null}
             <Link href={quotePath}>{actions.quote}</Link>
           </div>
         </div>

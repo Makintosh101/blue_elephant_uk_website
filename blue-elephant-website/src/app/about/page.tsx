@@ -1,5 +1,5 @@
-/* Design preview page: real template, SAMPLE content (src/content/sample.ts), with the team read from the App's team API
-   and refreshed once a day. Kept out of search engines until real content is in. */
+/* The team is read from the App's team API and refreshed once a day; the wording is from src/content/pages.ts,
+   supplied by Blue Elephant in December 2026. Kept out of search engines until the copy is signed off. */
 import type { Metadata } from 'next';
 import { teamExtras } from '@/content/team';
 import { pageLabel } from '@/lib/brand';
