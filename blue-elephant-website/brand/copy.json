@@ -35,36 +35,37 @@
       "Brand Activation & Product Launches",
       "Live Music",
       "Walk Through Experiences",
-      "Virtual Production"
+      "Virtual & Hybrid Events"
     ]
   },
   "capability": {
-    "$description": "Figures come from the inventory database. Update value, period and source together. Every figure shows its unit in small label capitals beside the number.",
-    "period": "2025",
+    "$description": "Update value, period and source together. Every figure shows its unit in small label capitals beside the number; unit and label read on as one phrase. Only a figure whose status is exactly \"ok\" is shown; with none, the website shows the promises on their own.",
+    "title": "2026 in numbers",
+    "period": "2026",
     "stats": [
       {
-        "id": "shipped",
-        "value": 182000,
-        "unit": "tonnes",
-        "label": "of equipment shipped in 2025",
-        "source": "Inventory database",
-        "status": "CONFIRM UNIT: tonnes or kilograms"
+        "id": "jobs",
+        "value": 707,
+        "unit": "jobs",
+        "label": "in 2026",
+        "source": "2027 staff presentation, slide 3",
+        "status": "HOLD: confirm the figure is final for publication"
       },
       {
-        "id": "assets",
-        "value": 256000,
-        "unit": "assets",
-        "label": "individually scanned out",
-        "source": "Inventory database",
-        "status": "ok"
+        "id": "inventory",
+        "value": 32495,
+        "unit": "inventory items",
+        "label": "",
+        "source": "2027 staff presentation, slide 3",
+        "status": "HOLD: confirm the figure is final and that inventory size can be shared"
       },
       {
-        "id": "staffdays",
-        "value": 82050,
-        "unit": "staff days",
-        "label": "on site",
-        "source": "Inventory database",
-        "status": "ok"
+        "id": "scans",
+        "value": 302924,
+        "unit": "equipment scans",
+        "label": "in and out",
+        "source": "2027 staff presentation, slide 3",
+        "status": "HOLD: confirm the figure is final; it counts both directions and may include repeat scans"
       }
     ]
   },
@@ -73,9 +74,16 @@
     "Honest and accurate suggestions.",
     "One team, one goal."
   ],
+  "promise-details": [
+    "We take as much care routing cables around a small conference stage as we do preparing the playback system for an arena.",
+    "If a simpler approach will work, we’ll tell you. If it means giving something up, we’ll explain what that means for your show.",
+    "We agree who’s looking after each part of the production and make sure everyone knows when a change affects their work."
+  ],
   "actions": {
     "$description": "Button and link wording. Use exactly these; do not invent variants.",
     "quote": "Request a quote",
+    "talk": "Talk to our team",
+    "browse-trade": "Browse trade equipment",
     "add-to-kit": "Add to kit list",
     "added-to-kit": "Added ✓",
     "view-kit": "View kit list",
@@ -162,6 +170,13 @@
     "availability": "Equipment availability must be confirmed by Blue Elephant.",
     "copyright": "© {YEAR} Blue Elephant"
   },
+  "contact": {
+    "$description": "How to reach Blue Elephant. Event enquiries go to events-email; hire-email is for trade-only dry hire.",
+    "events-email": "events@blueelephantuk.com",
+    "hire-email": "hiredesk@blueelephantuk.com",
+    "phone": "020 3818 1788",
+    "address": "Elephant House, Lagham Road, South Godstone, RH9 8HB"
+  },
   "formats": {
     "currency": "£1,234.56 (pound sign, comma thousands, always two decimals)",
     "rate": "£249.60 /day, £748.80 /week",
@@ -179,6 +194,7 @@
     "not-found-body": "The address may have changed. Start again from the home page, or tell us what you were looking for.",
     "home-link": "Back to the home page",
     "footer-cta": "Tell us about your event.",
+    "promises-title": "What that means for you",
     "hero-label": "Technical production",
     "footer-nav-label": "Explore",
     "footer-clients-label": "Clients",

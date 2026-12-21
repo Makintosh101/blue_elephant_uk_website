@@ -25,6 +25,8 @@ export type Project = {
   pageTitle: string;
   summary: string;
   market: string;
+  // Further markets the project also belongs under, after its main one.
+  alsoMarkets?: string[];
   services: string[];
   client: string;
   venue: string;
@@ -33,8 +35,10 @@ export type Project = {
   spaces?: string[];
   date: string;
   audience: string;
-  brief: string;
-  delivered: string;
+  brief?: string;
+  delivered?: string;
+  // A written account of the job. Where there is one it stands in place of the brief and delivered paragraphs.
+  article?: { byline?: string; intro: string[]; sections: { title: string; text: string[] }[] };
   facts: [string, string][];
   highlights?: { title: string; text: string }[];
   equipment?: { name: string; quantity: string; role: string }[];
@@ -48,13 +52,15 @@ export type Project = {
 
 // Curated draft copy from the supplied project briefs, not a raw Markdown export.
 // Internal evidence, private links, unresolved claims and permission records stay out.
+// The first three are the featured selections for launch, in the order the home page and the work page show them.
 export const previewProjects: Project[] = [
   {
     slug: 'profound-london',
-    title: 'Profound London — Zero Click London 2026',
+    title: 'Profound | Zero Click London',
     pageTitle: 'Zero Click London at Magazine London | Conference Production by Blue Elephant',
-    summary: 'Blue Elephant delivered technical production for Profound’s Zero Click London at Magazine London, with a 12 m LED stage wall and a mirrored LED entrance tunnel.',
+    summary: 'With rehearsals starting on load-in day, our crew installed 528 LED panels across a mirrored entrance tunnel and a widescreen conference stage at Magazine London.',
     market: 'Corporate & Conference',
+    alsoMarkets: ['Walk Through Experiences'],
     services: ['Audio', 'Video', 'Lighting', 'Scenic', 'Rigging'],
     client: 'Yellow Fish Event Management Ltd',
     venue: 'Magazine London, London',
@@ -62,27 +68,53 @@ export const previewProjects: Project[] = [
     spaces: ['space-2'],
     date: '22 October 2026',
     audience: 'More than 1,000 attendees, as reported by Profound',
-    brief: 'Profound’s Zero Click conference needed a main stage for talks and panels, an LED entrance tunnel and a way to cue speakers before they went on stage. The production had one load-in day, with rehearsals that afternoon.',
-    delivered: 'Blue Elephant provided full technical production, installing 528 LED panels across the stage and entrance tunnel and combining live presentation control, lighting and wireless audio. Presenters could hear their monitor feed and speak through a headset using one beltpack, while backstage screens showed the countdown and what was coming next.',
+    article: {
+      byline: 'Written by Will Kemp, Managing Director, Blue Elephant',
+      intro: [
+        'Yellow Fish commissioned Blue Elephant to deliver technical production for Profound’s conference for more than 1,000 guests. Iain Stewart of UKSS led technical management. The first rehearsal was scheduled for the afternoon of load-in day.',
+      ],
+      sections: [
+        {
+          title: 'The brief',
+          text: [
+            'Guests would arrive through a mirrored LED tunnel before taking their seats for a day of talks and panels. In the main room, presenters needed a widescreen backdrop for charts, slides and video. Backstage, the next speaker needed to know exactly when to walk on.',
+          ],
+        },
+        {
+          title: 'Building the tunnel from the ceiling down',
+          text: [
+            'We built the mirrored ceiling in our workshop from 3 m sheets of mirrored Dibond. At Magazine London, our riggers raised it on eight electric hoists. That gave the crew space to build two opposing LED walls, each 12 m long and 3 m high, before lowering the ceiling into its final position.',
+            'The mirror carried the graphics overhead. At each end, our scenic team matched the finish to the venue walls so the tunnel looked like part of the building.',
+          ],
+        },
+        {
+          title: 'One screen for the audience, a different view backstage',
+          text: [
+            'The tunnel took 288 panels. Another 240 formed the 12 × 5 m stage backdrop, running at 4,608 × 1,920 pixels in 10-bit colour. Across both spaces, six Brompton Tessera SX40 processors and 18 XD distribution units provided backup processing and signal paths.',
+            'We chose Theatrixx xVision Nomad 2.6 mm panels for the detail in the slides and the way they look on camera. A liquid shader fills the gaps between the LEDs while leaving the lenses exposed. In our experience, that helps reduce moiré, the ripple pattern cameras can pick up when filming an LED wall.',
+            'An Analog Way Aquilon RS2 handled presentation switching. We configured three Disguise EX 3+ media servers as director, main and backup. Alongside the stage content, our operators built separate views for the green rooms and stage entrances showing what was coming next and how much time remained on the current cue.',
+          ],
+        },
+        {
+          title: 'One beltpack per presenter',
+          text: [
+            'On 20 Sennheiser Spectera channels, each presenter’s beltpack sent audio from a DPA 6066 headset to our engineers and received an in-ear monitor feed in return. That meant one pack could do both jobs. We also provided eight handheld microphones.',
+            'Our lighting team used 64 Martin MAC Ones, 24 Ayrton Rivales, 36 CHAUVET Professional STRIKE Vs and 12 Ayrton Argos. Amber beams spread above the presenters as the conference graphics played behind them.',
+          ],
+        },
+        {
+          title: 'Two days on site',
+          text: [
+            'Four articulated truckloads and 84 crew shifts covered the two days. We had all 132 m² of LED in place for the first afternoon’s rehearsal, ran the conference the following day and loaded out that evening.',
+          ],
+        },
+      ],
+    },
     facts: [
       ['Main stage LED wall', '12 m × 5 m'],
       ['LED panels across stage and tunnel', '528 panels'],
       ['LED display surface (calculated)', '132 m²'],
       ['On-site programme', 'Two days'],
-    ],
-    highlights: [
-      {
-        title: 'A stage wall and a mirrored entrance tunnel',
-        text: 'The main stage used 240 LED panels to form a 12 m × 5 m wall, with a 4608 × 1920 pixel raster at 10-bit. Two opposing 12 m × 3 m LED walls formed the entrance tunnel, with a flown mirrored Dibond ceiling. The 132 m² display area is calculated from the main wall and both tunnel walls.',
-      },
-      {
-        title: 'Presentation control and backstage cues',
-        text: 'An Analog Way Aquilon RS2 handled presentation processing. Three Disguise EX 3+ media servers ran as main, backup and director, controlling playback and background layers. The same system fed countdowns and upcoming cues to green rooms and stage entrances so speakers could follow the running order.',
-      },
-      {
-        title: 'One beltpack for speech and monitoring',
-        text: 'Presenters could speak through a headset microphone and receive their in-ear monitor feed through a single Sennheiser Spectera SEK 1G4 beltpack. Blue Elephant deployed 20 beltpack channels, alongside eight handheld microphones.',
-      },
     ],
     equipment: [
       { name: 'Theatrixx Nomad 2.6 Indoor TPEP', quantity: '528 panels', role: 'Main presentation wall and both sides of the entrance tunnel.' },
@@ -104,6 +136,90 @@ export const previewProjects: Project[] = [
       { src: '/media/projects/profound-london/04-keynote.webp', width: 1800, height: 1200, caption: 'A speaker presents a timeline across the main LED wall, viewed from the audience.' },
       { src: '/media/projects/profound-london/05-presenter-headsets.webp', width: 1800, height: 1200, caption: 'Two presenters wear headset microphones in front of a blue Bank of Ireland slide.' },
       { src: '/media/projects/profound-london/06-presentation-detail.webp', width: 1800, height: 1200, caption: 'Two speakers present a strategy slide, with green headings visible above the audience.' },
+    ],
+  },
+  {
+    slug: 'davis-cup',
+    title: 'Davis Cup | Copper Box Arena',
+    pageTitle: 'Davis Cup at Copper Box Arena | Blue Elephant',
+    summary: 'We supplemented the court lighting and linked Hawk-Eye to the arena screens so spectators could see an animated replay after each out call.',
+    market: 'Sports',
+    services: ['Audio', 'Lighting', 'Video', 'Development & Innovation'],
+    client: 'Time To Elev 8',
+    venue: 'Copper Box Arena, London',
+    venueSlug: 'copper-box-arena',
+    spaces: ['main-arena'],
+    // Left blank until the edition is confirmed.
+    date: '',
+    audience: '',
+    article: {
+      intro: [
+        'Time To Elev 8 brought us in to deliver arena audio, lighting and video alongside its production team and the broadcast partner. Two details made a particular difference to the match presentation. One was the light on the dark court surface. The other was how quickly spectators could see the replay after an out call.',
+      ],
+      sections: [
+        {
+          title: 'Lighting the court',
+          text: [
+            'As the arena’s house AV partner, we’d installed 80 sports lights around the perimeter of the arena floor. The permanent rig was designed to deliver an even 1,500 lux across the floor. The Davis Cup needed a higher level on the court itself.',
+            'We supplemented the house rig and checked the light at positions across the playing surface. Our final readings gave a court average above 2,000 lux, with an approximate measurement tolerance of ±10%.',
+          ],
+        },
+        {
+          title: 'From line call to replay',
+          text: [
+            'Hawk-Eye generated an animated replay each time it called a ball out. Our video team needed to put that feed on the arena screens for a few seconds, then return to the previous picture.',
+            'We linked Hawk-Eye to our Barco E2 screen management system over a TCP network. Each out call triggered a preset on the E2. The replay appeared on the screens and the previous feed returned automatically, without an operator having to cue both changes by hand.',
+          ],
+        },
+      ],
+    },
+    facts: [],
+  },
+  {
+    slug: 'dior-sauvage',
+    title: 'Dior Sauvage | Somerset House',
+    pageTitle: 'Dior Sauvage at Somerset House | Blue Elephant',
+    summary: 'At Somerset House we hid loudspeakers behind walls, lit theatrical windows and powered everything from a 15 m² LED wall to a working barber’s shop.',
+    market: 'Brand Activation & Product Launches',
+    alsoMarkets: ['Walk Through Experiences', 'Exhibition & Trade Show'],
+    services: ['Audio', 'Video', 'Lighting', 'Rigging', 'Power'],
+    client: 'My Beautiful City (MBC)',
+    venue: 'Somerset House, London',
+    // Linked to the venue only: the spaces used are not assigned until they are confirmed.
+    venueSlug: 'somerset-house',
+    date: 'September 2025',
+    audience: '',
+    article: {
+      intro: [
+        'My Beautiful City (MBC) appointed Blue Elephant as technical production partner for a week-long Dior Sauvage project. Across the walk-through experience, our team delivered audio, video, lighting, rigging and temporary power. Much of that work was deliberately hidden from view.',
+      ],
+      sections: [
+        {
+          title: 'Finding space for sound and light',
+          text: [
+            'We distributed 18 d&b audiotechnik E5 loudspeakers around the spaces, using corners and positions behind walls to keep them out of sight. Four B8 subwoofers went above the ceiling.',
+            'Soft lights behind theatrical windows gave the impression of light coming through from outside. Elsewhere we tucked fixtures above ceilings, inside walls and beneath counters. The rig included 40 one-metre and eight half-metre Astera AX2 battens, all with 60° lenses, alongside 16 onAir Panel 2 IP and 12 onAir Panel 1 IP fixtures.',
+          ],
+        },
+        {
+          title: 'From close-up detail to the exterior',
+          text: [
+            'Inside, we built a seamless, floor-mounted 5 × 3 m LED wall for 10-bit HDR content. The fine pitch of the Theatrixx xVision Nomad 2.6 mm panels suited close viewing. We also value their liquid shader, which sits between the LEDs and leaves the lenses exposed. In our experience it helps minimise moiré on camera.',
+            'Outside, we lit the structure and used three 40,000-lumen projectors to project the Dior logo.',
+          ],
+        },
+        {
+          title: 'Power for a working barber’s shop',
+          text: [
+            'The lighting and screens were only part of the power requirement. We also provided mains distribution for catering, bars, refrigeration, heating and air conditioning, right through to the working barber’s shop within the experience.',
+          ],
+        },
+      ],
+    },
+    facts: [],
+    photos: [
+      { src: '/media/venues/somerset-house/01-dior-sauvage-pavilion-day.webp', width: 1800, height: 1200, caption: 'The black Dior Sauvage pavilion in the Edmond J. Safra Fountain Court, seen from above in daylight.', main: true },
+      { src: '/media/venues/somerset-house/02-dior-sauvage-pavilion-dusk.webp', width: 1800, height: 858, caption: 'The Dior Sauvage pavilion entrance at dusk, with a lit walkway leading up to the doors.' },
     ],
   },
   {
@@ -387,9 +503,18 @@ export function projectCard(project: Project): Card {
     href: `/work/${project.slug}`,
     image: projectMainPhoto(project)?.src,
     label: project.market,
-    meta: `${project.venue} / ${project.date}`,
+    text: hasProjectText(project.summary) ? project.summary : undefined,
+    meta: [project.venue, project.date].filter(hasProjectText).join(' / '),
   };
 }
+
+/** Every project as a card, in list order: the featured selections first. */
+export const projectCards = (): Card[] => previewProjects.map(projectCard);
+
+// The work behind a service or market page: only projects that carry that tag.
+export const projectsForService = (service: string): Project[] => previewProjects.filter(({ services }) => services.includes(service));
+export const projectsForMarket = (market: string): Project[] =>
+  previewProjects.filter((project) => project.market === market || project.alsoMarkets?.includes(market));
 
 // Other productions at the same venue come first, then those in the same market, then the rest in list order.
 export function relatedProjects(project: Project, limit = 3): Project[] {

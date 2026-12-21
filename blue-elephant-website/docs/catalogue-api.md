@@ -2,12 +2,12 @@
 
 The agreement between the website and the App's API Backend for the equipment catalogue (phase 4). Both sides build to this document; change it here first, by agreement, before changing either side.
 
-Status: **final, agreed by both sides on 30 November 2026.** Nothing is open; the next step is the backend's sample JSON, base URL and image host (see Next step).
+Status: **final, agreed by both sides on 30 November 2026 and confirmed on 7 December 2026.** The backend delivered the endpoint on dev, the sample and the full test file on 8 December 2026, and the website side is built against them (see Delivered and built). What remains is the backend's release of the endpoint to production.
 
 ## Principles (fixed, from `AGENTS.md`)
 
 - The website's **server** calls the API with a read-only key from the environment (`CATALOGUE_API_URL`, `CATALOGUE_API_KEY`). The key and the API are never exposed to a browser.
-- Responses are cached for **24 hours** (Next.js ISR, `revalidate: 86400`). Every category and item page is pre-rendered to static HTML, so search engines and AI crawlers — which largely do not run JavaScript — read finished pages. If the API is down, visitors keep getting the last good version.
+- Responses are at most **24 hours** old. Since 8 December 2026 they are refreshed together once a night, and afresh on every deployment (`docs/deployment.md` > Nightly refresh); the 24-hour limit (`revalidate: 86400`) remains as the safety net. Every category and item page is pre-rendered to static HTML, so search engines and AI crawlers — which largely do not run JavaScript — read finished pages. If the API is down, visitors keep getting the last good version.
 - **No prices** in the responses or on the website.
 
 ## The endpoint
@@ -90,7 +90,7 @@ Groups nest two to four levels deep via `parent` (a group slug, or `null` at the
 Pages with only a name, category, image and a few specs still render — nothing is hidden from visitors. But per this site's standing rule (a page joins the sitemap only when its real content is in place):
 
 - An item is indexable only when its description reaches a **minimum length of 160 characters** — a short label such as "Power Cable" does not count as content. Below that, the page is served with `robots: noindex` and left out of the sitemap. The length check lives on the website side.
-- The moment a real description is added, the next daily revalidation flips the item to indexable automatically. This makes content writing incremental: every description written is a new page in search.
+- The moment a real description is added, the next nightly refresh flips the item to indexable automatically. This makes content writing incremental: every description written is a new page in search.
 - Today only 3 items pass 160 characters, so effectively the whole catalogue starts as noindex and grows visible as copy is written.
 
 ## What the website does with it (commitments on this side)
@@ -101,14 +101,65 @@ Pages with only a name, category, image and a few specs still render — nothing
 - Serves 301 redirects for `previousPaths` and for retired items (to their category page).
 - Never calls the API from the browser, never exposes the key, never shows a price, never invents content for empty fields.
 
-## Next step
+## Delivered and built
 
-The backend supplies:
+The backend's hand-off of 8 December 2026 (`website-catalogue-api-developer-handoff.md`, kept at the repository root) carries the base URLs, image hosts, error codes, limits and the go-live steps. Where it is more specific than the text above, it wins:
 
-1. A **sample JSON response built from real production items**, including at least one item with no description, one with no images, and one with `previousPaths` (that entry will be invented and marked as such, since slugs are not stored yet).
-2. The **API base URL** and the **image host name**, so the website can set `CATALOGUE_API_URL` and add the image host to the Next.js image allowlist (`images.remotePatterns` in `next.config.ts`).
+- **Dimensions are in metres**, height × length × width: `0.08 × 0.24 × 0.51 m`. Many items have none yet. Specs are shown exactly as sent, never parsed.
+- **`summary` is never empty**: it is the description on one line (160 characters at most), or the group's name when there is no description.
+- **Groups nest up to three deep** below a category (217 groups in production on 7 December 2026).
+- **`related` is always empty** for now; the "Often hired with" section appears by itself once it is filled.
+- **Image addresses are versioned and permanent**, but only ever taken from the latest response. They answer 404 once an item or image leaves the catalogue.
+- Dev and production are separate systems with their own keys, data and slugs. Nothing is carried from one to the other.
 
-The website side is then built and tested against the fixture, so going live is only setting `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` in Vercel — plus the backend's production promotion of the new catalogue endpoint (the integrations platform itself is already live).
+Checked against the live dev API on 8 December 2026:
+
+- The response has exactly the agreed shape. Dev holds **one category (Audio), 31 groups and 119 items**, so previews show a much smaller catalogue than production will.
+- All 312 pictures are on the dev image host under the allowed path and load without a key.
+- Every item's `updatedAt` is the time of the first call made with a key (when dev issued its slugs) and did not move on later calls.
+- **The dev key's limit is lower than the hand-off's 60 a minute.** It began at one request a minute and ten a day; Blue Elephant raised it on 8 December 2026, and the response now says `RateLimit-Limit: 5` over a minute. A call over the limit gets `429 rate_limit_exceeded` with `Retry-After`. The website waits for `Retry-After` when it is a minute or less and asks again, up to three times, so builds started together all finish. A longer wait (a spent daily allowance answers with a `Retry-After` that runs to midnight UTC) is not waited for: the build fails and the previous deployment stays live. Every build that has to call the API uses one request. Confirm the production key's limits with the App team before launch.
+- **Dev sends more pictures than the production file for the same items**: 312 pictures on its 119 items (up to nine on one item), where the production file has 161 for those same items. Dev never sends fewer. The D40 & DS10 Dual Amplifier Rack has nine on dev and two in the production file.
+- **Picture order is carried and honoured.** On dev, 75 of the 76 items with more than one picture first arrived in ascending id order, which is the fallback when no order has been set in the App. When Blue Elephant moved a picture to the front of one item in the dev App on 8 December 2026, the next response listed it first and that item's `updatedAt` moved to the time of that response. Muted pictures are never sent: Blue Elephant confirmed on 8 December 2026 that the API leaves them out, so the feed needs no flag for them and the website shows every picture it receives (see Pictures below).
+
+How the website side works:
+
+| Part | Where | Notes |
+|---|---|---|
+| Rules | `src/lib/catalogue.ts` | Types, addresses, redirects, the 160-character rule, the sitemap list, the category page grouping. No fetching, so it is tested directly (`test/catalogue.test.tsx`) |
+| Reading the API | `src/lib/catalogue-api.ts`, through `src/lib/integrations-api.ts` | Server only. One call, shared by every page, refreshed once a night with the team (`docs/deployment.md` > Nightly refresh); a 60-second limit. On `429` it waits for `Retry-After` and asks again, three attempts at most. Any other failed call, a missing list or an empty `items` throws, so the last good pages stay in place |
+| Pages | `src/app/equipment/` | `/equipment` (search and the categories), `/equipment/<category>` and `/equipment/<category>/<item>`, all pre-rendered and refreshed once a night. An item that appears between builds is rendered on its first visit |
+| Search | `src/app/equipment/search.json`, `src/components/EquipmentSearch.tsx` | The browser fetches a list of names built by the website's own server. It never calls the catalogue API |
+| Pictures | `images.remotePatterns` in `next.config.ts` | Both image hosts are allowed. `next/image` fetches and resizes them on the server, so the site's Content-Security-Policy needs no outside image host. A picture carries only `url`, `width`, `height` and `alt`: the order of the list is the only ordering, and there is no flag for a muted, hidden or main picture. The website shows every picture sent, in the order sent: the first on the item's card and as the large picture on its page, the rest as thumbnails. A picture that must not appear has to be left out by the API |
+| Sitemap | `src/app/sitemap.ts` | Every category, plus each item whose description reaches 160 characters, with `lastModified` from `updatedAt` |
+
+Three points to know:
+
+- **Without `CATALOGUE_API_URL` and `CATALOGUE_API_KEY` the site uses the supplied file** (`src/content/catalogue-fixture.json`: all 936 production items as built on 7 December 2026), as agreed for local development. It is shown **without pictures**, because the file's image addresses are production ones that are not live yet and image addresses are only good from the latest response. A launched site (`SITE_INDEXABLE=true`) refuses to build without both variables rather than publish the file.
+- **Redirects are sent as 308**, the permanent redirect Next.js issues from a page. Search engines treat it exactly as a 301. The API does not list removed items and the website keeps no record of its own, so **any unknown item address under a real category redirects to that category's page**; an unknown category is a 404.
+- **A price in free text is withheld.** The API has no price field, but one item's description in the 7 December file contains a purchase price (`g2-digital-1u-nano-w310-rack-mount-computer-unit`). When a summary or description contains a money amount, the website shows neither for that item and names it in the build log, until the text is corrected in the App.
+
+## Search engines
+
+Checked on 8 December 2026 with a local build in launched mode (`SITE_INDEXABLE=true`), against a stand-in API whose data changed between two nightly refreshes. Nothing is indexed yet: the whole site asks crawlers to stay away until launch.
+
+What a launched site offers:
+
+| Pages | Offered to search engines |
+|---|---|
+| Each category page | Yes, and in the sitemap, dated by its most recently changed item |
+| An item whose description reaches 160 characters | Yes, and in the sitemap, dated by its `updatedAt` |
+| Every other item | No: `noindex, follow`. Visitors can still use the page |
+| `/equipment` itself | No, until its introduction is written (`noindex` set in `src/app/equipment/page.tsx`) |
+
+- **On the production file of 7 December 2026 that is 13 categories and 2 items of 936.** A third item is long enough, but its text is withheld because it contains a price. The two are a handling note to hirers and a specification list, not sales copy.
+- **The sitemap follows the nightly refresh.** In the check, an item whose description was written overnight was in the sitemap on the first request after the refresh, with its new date, and its page had changed from `noindex` to `index`. An item that had left the catalogue redirected to its category and was gone from the site's search.
+- **Every item page** has its own canonical address and `Product` structured data (name, category, description, specifications, pictures; no `offers`). The name, description and specifications are in the HTML itself. With no prices, the price-and-rating style of search result is not expected.
+- **Not built yet**, both on the launch checklist in `docs/deployment.md`: `/llms.txt` and `BreadcrumbList` structured data.
+- **Do not go indexable on dev data.** Dev has one category and its own slugs. The site must be on the App's production API first.
+
+Open with Blue Elephant since 8 December 2026: whether to offer more of the catalogue. The 160-character rule (Settled, below) guards against thousands of near-empty pages. The routes are to write descriptions in the App (recommended), to lower the length, or to index items that have a picture and specifications without a description. The last two are small changes to `isIndexable` in `src/lib/catalogue.ts`. No change has been decided.
+
+Going live on production is `docs/deployment.md` > Moving to the App's production API. The first production call fixes every item's slug for good.
 
 ## Settled
 

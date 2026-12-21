@@ -1,20 +1,47 @@
-/* Page templates. Each page on the site is one of these, filled with content.
-   In the design sandbox they are filled with src/content/sample.ts; in production (phase 3 and 4)
-   they are filled from content files and the catalogue API. */
-import type { ReactNode } from 'react';
+/* Page templates. Each page on the site is one of these, filled with content: page wording from src/content/pages.ts,
+   projects and venues from their own content files, the equipment catalogue and the team from the App's API.
+   What is still sample content (the kit list, the guides, the two "example" pages) comes from src/content/sample.ts. */
+import { Fragment, type ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ButtonLink } from '@/components/Button';
-import { CardGrid, Chips, Field, KitList, MetaStrip, PageHero, People, ProductGrid, Prose, Quotes, Section, SpecTable, Split, TileGrid } from '@/components/sections';
+import { EquipmentSearch } from '@/components/EquipmentSearch';
+import { CardGrid, Chips, Field, KitList, MetaStrip, PageHero, People, ProductGrid, Prose, Quotes, Section, SpecTable, Split, TileGrid, type Department, type Product } from '@/components/sections';
 import { HeroIntro } from '@/components/HeroIntro';
 import { SloganBand } from '@/components/SloganBand';
-import { actions, brand, copy, legal, pageLabel, sheetLabel, siteCopy } from '@/lib/brand';
-import { quotePath } from '@/lib/site';
+import { actions, bigNumber, brand, contact, legal, pageLabel, sheetLabel, siteCopy } from '@/lib/brand';
+import { categoryPath, categorySections, equipmentPath, groupTrail, itemPath, type CatalogueCategory, type CatalogueIndex, type CatalogueItem } from '@/lib/catalogue';
+import { appLoginUrl, quotePath } from '@/lib/site';
+import * as content from '@/content/pages';
 import * as sample from '@/content/sample';
-import { hasProjectText, projectCard, projectMainPhoto, projectPhotos, relatedProjects, type Project, type ProjectPhoto } from '@/content/projects';
+import { hasProjectText, previewProjects, projectCard, projectCards, projectMainPhoto, projectPhotos, projectsForMarket, projectsForService, relatedProjects, type Project, type ProjectPhoto } from '@/content/projects';
 import { findVenue, publishedVenues, venueCard, venueMainPhoto, venueOtherCredits, venueProductionCount, venueProjects, venueSpaces, type Venue, type VenueCredit } from '@/content/venues';
 
 const P = ({ children }: { children: ReactNode }) => <p className="be-body">{children}</p>;
 const [capability, mentality] = brand['secondary-slogan-parts'];
+
+/** Running text from the content files: *asterisks* set a title in italics and {email} becomes a linked address. */
+function Text({ children, email }: { children: string; email?: string }) {
+  return (
+    <>
+      {children.split(/(\*[^*]+\*|\{email\})/).map((part, position) => {
+        if (part === '{email}' && email) return <a key={position} className="be-link" href={`mailto:${email}`}>{email}</a>;
+        if (/^\*[^*]+\*$/.test(part)) return <em key={position}>{part.slice(1, -1)}</em>;
+        return part;
+      })}
+    </>
+  );
+}
+const Paragraphs = ({ text }: { text: string[] }) => <>{text.map((paragraph) => <P key={paragraph}><Text>{paragraph}</Text></P>)}</>;
+
+/** The featured equipment whose record is in the catalogue as it stands, each card linked to that record.
+    A record that has moved is followed to its new address; a card whose record has gone is left out. */
+function featuredProducts(index: CatalogueIndex, service?: string): Product[] {
+  return sample.products.filter((product) => !service || product.service === service).flatMap(({ service: _, category, slug, ...card }) => {
+    const item = index.items.get(slug) ?? index.formerPaths.get(`${category}/${slug}`);
+    return item ? [{ ...card, href: itemPath(item) }] : [];
+  });
+}
 
 // Missing details (blank or a [PLACEHOLDER]) are left out of a MetaStrip rather than shown empty.
 const filled = (cells: [string, ReactNode][]) => cells.filter(([, value]) => typeof value !== 'string' || hasProjectText(value));
@@ -37,7 +64,8 @@ function PhotoGallery({ photos }: { photos: ProjectPhoto[] }) {
   );
 }
 
-export function HomeTemplate() {
+export function HomeTemplate({ index }: { index: CatalogueIndex }) {
+  const featured = featuredProducts(index);
   return (
     <>
       <HeroIntro />
@@ -45,27 +73,28 @@ export function HomeTemplate() {
         <p className="hero-sub be-h2" data-type={22}><span>{capability}</span><span>{mentality}</span></p>
         <p className="be-lede" data-reveal>{brand['supporting-line']}</p>
         <div className="actions" data-reveal>
-          <ButtonLink href={quotePath} size="lg" raise="white">{actions.quote}</ButtonLink>
+          <ButtonLink href={quotePath} size="lg" raise="white">{actions.talk}</ButtonLink>
           <ButtonLink href="/work" variant="ghost" size="lg">{actions['see-work']}</ButtonLink>
         </div>
       </PageHero>
-      <SloganBand />
+      <SloganBand intro={content.home.intro} />
       <Section label={sheetLabel(3, 'Services')} title="What we do" link={{ href: '/services', label: 'All services' }}>
         <TileGrid tiles={sample.services} swipe />
       </Section>
       <Section tone="paper" label={sheetLabel(4, 'Work')} title="Recent productions" link={{ href: '/work', label: actions['all-work'] }}>
-        <CardGrid cards={sample.projects.slice(0, 3)} swipe />
+        <CardGrid cards={projectCards().slice(0, 3)} swipe />
       </Section>
       <Section label={sheetLabel(5, 'Markets')} title="Who we work with" link={{ href: '/markets', label: 'All markets' }}>
         <TileGrid tiles={sample.markets} swipe />
       </Section>
-      <Section tone="paper" label={sheetLabel(6, 'Equipment hire')} title="Hire the kit we use" link={{ href: '/equipment', label: 'Browse equipment' }}>
-        <ProductGrid products={sample.products.slice(0, 3)} swipe />
-        <p className="be-small">{legal['kit-list']}</p>
+      <Section tone="paper" label={sheetLabel(6, 'Equipment hire')} title={content.home.equipment.title} link={{ href: '/equipment', label: actions['browse-trade'] }}>
+        <P>{content.home.equipment.text}</P>
+        {featured.length > 0 && <ProductGrid products={featured} swipe />}
+        <p className="be-small">{legal.availability}</p>
       </Section>
-      <Section label={sheetLabel(7, 'Clients')} title="What our clients say">
-        <Quotes quotes={sample.quotes} swipe />
-      </Section>
+      {content.testimonials.confirmed && <Section label={sheetLabel(7, 'Clients')} title="What our clients say">
+        <Quotes quotes={content.testimonials.quotes} swipe />
+      </Section>}
     </>
   );
 }
@@ -76,34 +105,46 @@ export function IndexTemplate({ label, title, lede, tiles }: { label: string; ti
       <PageHero label={label} title={title} lede={lede} />
       <Section><TileGrid tiles={tiles} /></Section>
       <Section tone="paper" title="Recent productions" link={{ href: '/work', label: actions['all-work'] }}>
-        <CardGrid cards={sample.projects.slice(0, 3)} />
+        <CardGrid cards={projectCards().slice(0, 3)} />
       </Section>
     </>
   );
 }
 
-/** One service or one market: what it is, how we do it, the work that proves it. */
-export function DetailTemplate({ kind, name, image }: { kind: 'Service' | 'Market'; name: string; image: string }) {
+/** One service or one market: what it is, how we do it, and the work and equipment that carry its tag. A block with nothing to show is left out.
+    A service page takes the catalogue, to show its featured equipment. */
+export function DetailTemplate({ kind, name, image, index }: { kind: 'Service' | 'Market'; name: string; image: string; index?: CatalogueIndex }) {
+  const service = kind === 'Service';
+  const detail = (service ? content.serviceDetails : content.marketDetails)[name];
+  const related = (service ? projectsForService(name) : projectsForMarket(name)).slice(0, 3).map(projectCard);
+  const caseStudy = previewProjects.find(({ slug }) => slug === detail.caseStudy);
+  const kit = service && index ? featuredProducts(index, name) : [];
   return (
     <>
-      <PageHero label={`${kind} / ${name}`} title={name} lede={`[One sentence on what Blue Elephant delivers for ${name.toLowerCase()}, in plain words.]`} image={image}>
+      <PageHero label={`${kind} / ${name}`} title={name} lede={detail.lede} image={image}>
         <div className="actions"><ButtonLink href={quotePath} size="lg" raise="white">{actions.quote}</ButtonLink></div>
       </PageHero>
       <Section>
-        <Split title="[What we deliver]" image={sample.media.screens}>
-          <P>[Two or three sentences on the approach: how the team plans it, what a client can expect, and what makes the result reliable.]</P>
-          <P>[A second short paragraph with specifics: typical systems, crew roles, scale of events covered.]</P>
+        <Split title="What we deliver" image={sample.media.screens}>
+          <Paragraphs text={detail.deliver} />
+          {caseStudy && <p className="be-small"><span className="be-label">Case study</span> <Link className="be-link" href={`/work/${caseStudy.slug}`}>{caseStudy.title}</Link></p>}
         </Split>
-        <Split title="[How we work with you]" image={sample.media.gala} flip>
-          <P>[Two or three sentences on the process from brief to show day, tied to the three promises.]</P>
+        <Split title="How we work with you" image={sample.media.gala} flip>
+          <Paragraphs text={detail.work} />
         </Split>
+        {detail.more && <>
+          <h2 className="be-h2">{detail.more.title}</h2>
+          <div className="cols">
+            {detail.more.items.map((item) => <div key={item.title}><h3 className="be-h3">{item.title}</h3><P>{item.text}</P></div>)}
+          </div>
+        </>}
       </Section>
-      <Section tone="paper" title="Related productions" link={{ href: '/work', label: actions['all-work'] }}>
-        <CardGrid cards={sample.projects.slice(0, 3)} />
-      </Section>
-      <Section title={kind === 'Service' ? 'Kit we use' : 'Services we bring'}>
-        {kind === 'Service' ? <ProductGrid products={sample.products.slice(0, 3)} /> : <TileGrid tiles={sample.services} />}
-      </Section>
+      {related.length > 0 && <Section tone="paper" title="Related productions" link={{ href: '/work', label: actions['all-work'] }}>
+        <CardGrid cards={related} />
+      </Section>}
+      {service
+        ? kit.length > 0 && <Section title="Kit we use" link={{ href: equipmentPath, label: actions['browse-trade'] }}><ProductGrid products={kit} /></Section>
+        : <Section tone={related.length ? 'page' : 'paper'} title="Services we bring"><TileGrid tiles={sample.services} /></Section>}
     </>
   );
 }
@@ -111,10 +152,10 @@ export function DetailTemplate({ kind, name, image }: { kind: 'Service' | 'Marke
 export function WorkTemplate() {
   return (
     <>
-      <PageHero label={sheetLabel(1, 'Work')} title="Our work" lede="[One sentence introducing the range of productions.]" />
+      <PageHero label={sheetLabel(1, 'Work')} title="Our work" lede={content.work.lede} />
       <Section>
         <Chips items={['All', ...brand.sectors]} current="All" />
-        <CardGrid cards={sample.projects} />
+        <CardGrid cards={projectCards()} />
       </Section>
     </>
   );
@@ -139,7 +180,7 @@ export function ProjectTemplate({ project }: { project?: Project } = {}) {
         </Split>
       </Section>
       <Section tone="paper" title="More productions" link={{ href: '/work', label: actions['all-work'] }}>
-        <CardGrid cards={sample.projects.slice(1, 4)} />
+        <CardGrid cards={projectCards().slice(1, 4)} />
       </Section>
     </>
   );
@@ -167,10 +208,23 @@ function CaseStudyTemplate({ project }: { project: Project }) {
           ['Date', project.date],
           ['Audience', project.audience],
         ])} />
-        <div className="cols">
-          <div><h2 className="be-h2">The brief</h2><P>{project.brief}</P></div>
-          <div><h2 className="be-h2">What we delivered</h2><P>{project.delivered}</P></div>
-        </div>
+        {project.article ? (
+          <Prose>
+            {project.article.byline && <p className="be-small">{project.article.byline}</p>}
+            <Paragraphs text={project.article.intro} />
+            {project.article.sections.map((section) => (
+              <Fragment key={section.title}>
+                <h2 className="be-h3">{section.title}</h2>
+                <Paragraphs text={section.text} />
+              </Fragment>
+            ))}
+          </Prose>
+        ) : (
+          <div className="cols">
+            {hasProjectText(project.brief) && <div><h2 className="be-h2">The brief</h2><P>{project.brief}</P></div>}
+            {hasProjectText(project.delivered) && <div><h2 className="be-h2">What we delivered</h2><P>{project.delivered}</P></div>}
+          </div>
+        )}
         {project.services.length > 0 && <nav aria-label="Project services">
           <ul className="project-services">
             {project.services.map((service) => (
@@ -231,10 +285,10 @@ export function VenuesTemplate() {
   const others = publishedVenues.filter(({ relationship }) => !relationship);
   return (
     <>
-      <PageHero label={sheetLabel(1, 'Venues')} title="Venue services and partners" lede="[One sentence on what Blue Elephant offers venues as an in-house or preferred technical partner.]" />
+      <PageHero label={sheetLabel(1, 'Venues')} title="Venue services and partners" lede={content.venues.lede} />
       <Section>
         <Split title="Our venue service offering" image={sample.media.gala}>
-          <P>[Two or three sentences on the service: on-site team, installed systems, support for the venue's own clients.]</P>
+          <Paragraphs text={content.venues.offering} />
           <div className="actions"><ButtonLink href={quotePath} raise="ink">{actions.quote}</ButtonLink></div>
         </Split>
       </Section>
@@ -330,50 +384,151 @@ export function VenueTemplate({ venue }: { venue?: Venue } = {}) {
           <div><h2 className="be-h2">Rooms</h2><SpecTable rows={[['[Room name]', '[N] guests'], ['[Room name]', '[N] guests'], ['[Room name]', '[N] guests']]} /></div>
         </div>
       </Section>
-      <Section tone="paper" title="Productions at this venue"><CardGrid cards={sample.projects.slice(0, 3)} /></Section>
+      <Section tone="paper" title="Productions at this venue"><CardGrid cards={projectCards().slice(0, 3)} /></Section>
     </>
   );
 }
 
-export function EquipmentTemplate() {
+const equipmentLabel = pageLabel(equipmentPath);
+const itemCount = (count: number) => `${bigNumber(count)} ${count === 1 ? 'item' : 'items'}`;
+
+/* A catalogue item as an equipment card. `label` names where the item sits; it is left off under a heading that already says so. */
+function itemCard(index: CatalogueIndex, item: CatalogueItem, labelled = true): Product {
+  const [picture] = item.images;
+  const place = [index.categories.get(item.category), ...groupTrail(index, item.group).slice(-1)].flatMap((entry) => entry?.name ?? []);
+  return {
+    label: labelled ? place.join(' / ') : '',
+    name: item.name,
+    href: itemPath(item),
+    image: picture ? { src: picture.url, width: picture.width, height: picture.height } : undefined,
+    specs: item.specs.map(({ label, value }) => [label, value]),
+  };
+}
+
+/* Dry hire is for the trade only, so who can hire is said wherever an enquiry can start. */
+const TradeHire = () => <Text email={contact['hire-email']}>{content.equipment.trade.text}</Text>;
+
+/** The catalogue's front page: who can hire, search, then one tile per category. */
+export function EquipmentTemplate({ index }: { index: CatalogueIndex }) {
+  const tiles = index.catalogue.categories.map((category) => ({
+    label: category.name, href: categoryPath(category.slug), text: itemCount(index.itemsByCategory.get(category.slug)?.length ?? 0),
+  }));
   return (
     <>
-      <PageHero label={sheetLabel(1, 'Equipment hire')} title="Equipment hire" lede="[One sentence on the range: the same kit Blue Elephant uses on its own productions.]" />
-      <Section tone="paper">
-        <form className="search" role="search">
-          <label className="be-label" htmlFor="q" hidden>{actions.search}</label>
-          <input className="be-field" id="q" name="q" type="search" placeholder="Search equipment" />
-          <button className="be-btn be-btn--strong" type="submit">{actions.search}</button>
-        </form>
-        <Chips items={['All', ...sample.hireCategories, siteCopy['ex-hire-title']]} current="All" />
-        <ProductGrid products={[...sample.products, ...sample.products.slice(0, 2).map((p) => ({ ...p, ref: p.ref + 'b', isNew: false }))]} />
-        <p className="be-small">{legal['kit-list']}</p>
+      <PageHero label={sheetLabel(1, equipmentLabel)} title={equipmentLabel} lede={content.equipment.lede} />
+      <Section>
+        <div className="cols">
+          <div><h2 className="be-h2">{content.equipment.trade.title}</h2><P><TradeHire /></P></div>
+          <div><h2 className="be-h2">{content.equipment.events.title}</h2><P><Text email={contact['events-email']}>{content.equipment.events.text}</Text></P></div>
+        </div>
+      </Section>
+      <Section tone="paper"><EquipmentSearch label={actions.search} /></Section>
+      <Section title="Categories">
+        <TileGrid tiles={tiles} />
+        <p className="be-small">{legal.availability}</p>
       </Section>
     </>
   );
 }
 
-export function ItemTemplate() {
-  const item = sample.products[0];
+/** One category: every item in it, under the catalogue's own groups. Groups organise the page; they are never part of an address. */
+export function CategoryTemplate({ index, category }: { index: CatalogueIndex; category: CatalogueCategory }) {
+  const { ungrouped, sections } = categorySections(index, category.slug);
+  const cards = (items: CatalogueItem[]) => items.map((item) => itemCard(index, item, false));
   return (
     <>
-      <PageHero label="Equipment hire / Video / Racks & systems" title={item.name} />
+      <PageHero label={`${equipmentLabel} / ${category.name}`} title={category.name} />
+      <Section tone="paper">
+        {sections.length > 1 && (
+          <nav aria-label={`${category.name} groups`}>
+            <ul className="chips">
+              {sections.map(({ group }) => <li key={group.slug}><a className="chip be-data" href={`#${group.slug}`}>{group.name}</a></li>)}
+            </ul>
+          </nav>
+        )}
+        <div className="catalogue">
+          {ungrouped.length > 0 && <ProductGrid products={cards(ungrouped)} heading="h2" />}
+          {sections.map(({ group, items, nested, count }) => (
+            <section key={group.slug} className="catalogue-group" id={group.slug} aria-labelledby={`${group.slug}-title`}>
+              <header className="catalogue-head">
+                <h2 className="be-h2" id={`${group.slug}-title`}>{group.name}</h2>
+                <span className="be-data">{itemCount(count)}</span>
+              </header>
+              {items.length > 0 && <ProductGrid products={cards(items)} />}
+              {nested.map((entry) => (
+                <div key={entry.group.slug} className="catalogue-sub" id={entry.group.slug}>
+                  <div className="catalogue-sub-head">
+                    {entry.within.length > 0 && <span className="be-label">{entry.within.map(({ name }) => name).join(' / ')}</span>}
+                    <h3 className="be-h3">{entry.group.name}</h3>
+                  </div>
+                  <ProductGrid products={cards(entry.items)} heading="h4" />
+                </div>
+              ))}
+            </section>
+          ))}
+        </div>
+        <p className="be-small">{legal.availability}</p>
+      </Section>
+    </>
+  );
+}
+
+/** One item. Only what the catalogue holds is shown: no picture, description or specification means no such block. */
+export function ItemTemplate({ index, item }: { index: CatalogueIndex; item: CatalogueItem }) {
+  const category = index.categories.get(item.category);
+  const trail = groupTrail(index, item.group);
+  const [picture, ...morePictures] = item.images;
+  const paragraphs = (item.description ?? '').split(/\n\s*\n/).map((text) => text.trim()).filter(Boolean);
+  const related = item.related.flatMap((slug) => index.items.get(slug) ?? []);
+  return (
+    <>
+      <PageHero label={[equipmentLabel, category?.name].filter(Boolean).join(' / ')} title={item.name} />
       <Section>
         <div className="cols">
-          <div className="item-img be-surface-paper be-grid be-raise be-raise--lg"><img src={item.image} alt={item.name} width={900} height={1000} /></div>
-          <div>
-            <span className="be-label">{item.brand} / {item.ref}</span>
-            <P>[The item description from the catalogue: what it is, what it is used for, and what comes in the case.]</P>
-            <div className="actions">
-              <ButtonLink href="/equipment/kit-list" size="lg" raise="ink">{actions['add-to-kit']}</ButtonLink>
-              <ButtonLink href={quotePath} variant="outline" size="lg">{actions.quote}</ButtonLink>
+          {picture && (
+            <div>
+              <div className="item-img be-surface-paper be-grid be-raise be-raise--lg">
+                <Image src={picture.url} alt={picture.alt} width={picture.width} height={picture.height} sizes="(max-width: 760px) 100vw, 50vw" preload />
+              </div>
+              {morePictures.length > 0 && (
+                <ul className="item-thumbs">
+                  {morePictures.map((image, position) => (
+                    <li key={image.url}>
+                      <a className="be-surface-paper be-grid" href={image.url} aria-label={`${item.name}, picture ${position + 2}`}>
+                        <Image src={image.url} alt="" width={image.width} height={image.height} sizes="(max-width: 760px) 33vw, 160px" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-            <p className="be-small">{legal['kit-list']}</p>
-            <SpecTable rows={sample.itemSpecs} />
+          )}
+          <div>
+            <nav aria-label="Breadcrumb">
+              <ol className="crumbs be-label">
+                <li><Link className="be-link" href={equipmentPath}>{equipmentLabel}</Link></li>
+                {category && <li><Link className="be-link" href={categoryPath(category.slug)}>{category.name}</Link></li>}
+                {trail.map((group, position) => (
+                  <li key={group.slug}>
+                    {/* The outermost group and the item's own group always have a section on the category page. */}
+                    {position === 0 || position === trail.length - 1
+                      ? <Link className="be-link" href={`${categoryPath(item.category)}#${group.slug}`}>{group.name}</Link>
+                      : group.name}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            {paragraphs.map((text, position) => <p key={position} className="be-body item-text">{text}</p>)}
+            <p className="be-small"><TradeHire /></p>
+            <div className="actions">
+              <ButtonLink href={quotePath} size="lg" raise="ink">{actions.quote}</ButtonLink>
+            </div>
+            <p className="be-small">{legal.availability}</p>
+            {item.specs.length > 0 && <SpecTable rows={item.specs.map(({ label, value }) => [label, value])} />}
           </div>
         </div>
       </Section>
-      <Section tone="paper" title="Often hired with"><ProductGrid products={sample.products.slice(1, 4)} /></Section>
+      {related.length > 0 && <Section tone="paper" title="Often hired with"><ProductGrid products={related.map((entry) => itemCard(index, entry))} /></Section>}
     </>
   );
 }
@@ -405,36 +560,48 @@ export function KitListTemplate() {
   );
 }
 
-export function AboutTemplate() {
+export function AboutTemplate({ departments }: { departments: Department[] }) {
   return (
     <>
       <PageHero label={sheetLabel(1, 'About')} title="About Blue Elephant" lede={brand['supporting-line']} image={sample.media.party} />
       <Section>
-        <Split title="[Who we are]" image={sample.media.hall}>
-          <P>[Two or three sentences on the company: when it started, what it does, the scale it works at.]</P>
-          <P>[A second paragraph on how the team works, tied to the three promises.]</P>
+        <Split title={content.about.who.title} image={sample.media.hall}>
+          <Paragraphs text={content.about.who.text} />
         </Split>
       </Section>
+      <Section tone="paper">
+        <div className="cols">
+          <div>
+            <h2 className="be-h2">{content.about.name.title}</h2>
+            <Paragraphs text={content.about.name.text} />
+            <P>{content.about.name.closing} <strong>{brand['secondary-slogan']}</strong></P>
+          </div>
+          <div>
+            <h2 className="be-h2">{content.about.history.title}</h2>
+            <Paragraphs text={content.about.history.text} />
+          </div>
+        </div>
+      </Section>
       <SloganBand />
-      <Section tone="paper" title="Team"><People departments={sample.team} /></Section>
+      <Section tone="paper" title="Team"><People departments={departments} /></Section>
       <Section title="What's important to us">
         <div className="cols">
-          <div><h3 className="be-h3">Sustainability</h3><P>[The commitment, with something measurable.]</P></div>
-          <div><h3 className="be-h3">Social commitments</h3><P>[The commitment, with something measurable.]</P></div>
+          <div><h3 className="be-h3">Sustainability</h3><P>{content.about.sustainability}</P></div>
+          <div><h3 className="be-h3">Social commitments</h3><P>{content.about.social}</P></div>
         </div>
       </Section>
     </>
   );
 }
 
-export function TeamTemplate() {
+export function TeamTemplate({ departments }: { departments: Department[] }) {
   return (
     <>
-      <PageHero label="About / Team" title="Our team" lede="[One sentence on the team: its size, experience and how it works.]" image={sample.media.party} />
-      <Section tone="paper" title="Team"><People departments={sample.team} /></Section>
+      <PageHero label="About / Team" title="Our team" lede={content.team.lede} image={sample.media.party} />
+      <Section tone="paper" title="Team"><People departments={departments} /></Section>
       <Section>
-        <Split title="[Working at Blue Elephant]" image={sample.media.hall}>
-          <P>[Two or three sentences on the crew, the culture and the standards the team holds itself to.]</P>
+        <Split title={content.team.working.title} image={sample.media.hall}>
+          <Paragraphs text={content.team.working.text} />
           <div className="actions"><ButtonLink href="/careers" variant="outline">{pageLabel('/careers')}</ButtonLink></div>
         </Split>
       </Section>
@@ -445,14 +612,13 @@ export function TeamTemplate() {
 export function ValuesTemplate() {
   return (
     <>
-      <PageHero label="About / Values" title="What's important to us" lede="[One sentence on the commitments Blue Elephant makes beyond the show.]" image={sample.media.gala} />
+      <PageHero label="About / Values" title="What's important to us" lede={content.values.lede} image={sample.media.gala} />
       <Section>
         <Split title="Sustainability" image={sample.media.screens}>
-          <P>[The commitment, with something measurable: energy, transport, reuse of kit and materials.]</P>
-          <P>[What has already been done, and what is next, with dates.]</P>
+          <Paragraphs text={content.values.sustainability} />
         </Split>
         <Split title="Social commitments" image={sample.media.party} flip>
-          <P>[The commitment, with something measurable: training, local hiring, community work.]</P>
+          <Paragraphs text={content.values.social} />
         </Split>
       </Section>
       <SloganBand />
@@ -490,16 +656,23 @@ export function GuideTemplate() {
 }
 
 export function ContactTemplate() {
+  const { labels } = content.contactPage;
+  const email = (address: string) => <a className="be-link" href={`mailto:${address}`}>{address}</a>;
   return (
     <>
-      <PageHero label={sheetLabel(1, 'Contact')} title={siteCopy['footer-cta']} lede="[One sentence on how quickly the team replies.]" />
+      <PageHero label={sheetLabel(1, 'Contact')} title={siteCopy['footer-cta']} lede={content.contactPage.lede} />
       <Section tone="paper">
         <div className="cols">
           <div><QuoteForm /></div>
           <div>
             <h2 className="be-h2">Find us</h2>
-            <SpecTable rows={[['Address', '[ADDRESS]'], ['Phone', '[PHONE]'], ['Email', '[EMAIL]'], ['Hours', '[HOURS]']]} />
-            <P>Already a client? Use {actions['client-login']} at the top of the page to reach your portal.</P>
+            <SpecTable rows={[
+              [labels.events, email(contact['events-email'])],
+              [labels.hire, email(contact['hire-email'])],
+              [labels.phone, <a key="phone" className="be-link" href={`tel:+44${contact.phone.replace(/\D/g, '').replace(/^0/, '')}`}>{contact.phone}</a>],
+              [labels.address, contact.address],
+            ]} />
+            {appLoginUrl && <P>Already a client? Use {actions['client-login']} at the top of the page to reach your portal.</P>}
           </div>
         </div>
       </Section>
@@ -507,16 +680,24 @@ export function ContactTemplate() {
   );
 }
 
-export function SimpleTemplate({ title }: { title: string }) {
+/** A page of running text under headings. Privacy, Terms and Cookie policy have no approved wording yet and show the placeholder. */
+export function SimpleTemplate({ title, sections }: { title: string; sections?: { title: string; text: string[] }[] }) {
   return (
     <>
       <PageHero label="Blue Elephant" title={title} />
       <Section>
         <Prose>
-          <h2 className="be-h3">[Section heading]</h2>
-          <P>[Legal or policy wording supplied by Blue Elephant. This template is used for Privacy, Terms, Cookie policy and Careers.]</P>
-          <h2 className="be-h3">[Section heading]</h2>
-          <P>[More wording. Running text is kept to a comfortable reading width.]</P>
+          {sections ? sections.map((section) => (
+            <Fragment key={section.title}>
+              <h2 className="be-h3">{section.title}</h2>
+              <Paragraphs text={section.text} />
+            </Fragment>
+          )) : <>
+            <h2 className="be-h3">[Section heading]</h2>
+            <P>[Legal or policy wording supplied by Blue Elephant. This template is used for Privacy, Terms and Cookie policy.]</P>
+            <h2 className="be-h3">[Section heading]</h2>
+            <P>[More wording. Running text is kept to a comfortable reading width.]</P>
+          </>}
         </Prose>
       </Section>
     </>

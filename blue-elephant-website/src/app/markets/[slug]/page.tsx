@@ -1,7 +1,8 @@
-/* Design preview page: real template, SAMPLE content (src/content/sample.ts). Kept out of search engines until real content is in. */
+/* Wording from src/content/pages.ts, supplied by Blue Elephant in December 2026. Kept out of search engines until the copy is signed off. */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import * as sample from '@/content/sample';
+import { marketDetails } from '@/content/pages';
 import { DetailTemplate } from '@/templates/pages';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -14,7 +15,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  return { title: find(slug)?.label, alternates: { canonical: `/markets/${slug}` }, robots: { index: false, follow: false } };
+  const item = find(slug);
+  return { title: item?.label, description: item && marketDetails[item.label]?.lede, alternates: { canonical: `/markets/${slug}` }, robots: { index: false, follow: false } };
 }
 
 export default async function Page({ params }: Props) {

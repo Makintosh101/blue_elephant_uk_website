@@ -1,5 +1,22 @@
 # Changelog
 
+## Website copy (21 December 2026)
+
+From the editorial handover "Blue Elephant | Website copy".
+
+- `copy.json` > `brand.sectors`: "Virtual Production" is now "Virtual & Hybrid Events". Its page keeps the address `/markets/virtual-production`.
+- `copy.json` > `capability`: the 2025 figures are replaced by three for 2026 under the title "2026 in numbers". All three are held (`status` is not `ok`), so none is shown; `SloganBand` then shows the slogan and the promises on their own.
+- `copy.json`: new `promise-details` (the sentence that explains each promise), `contact` (email addresses, telephone, address), actions `talk` and `browse-trade`, and `site.promises-title`.
+- "Add to kit list" is no longer on equipment cards or item pages; it returns when the kit list works. The label stays in `actions`.
+- "Client login" is shown only when `NEXT_PUBLIC_APP_LOGIN_URL` is set.
+- Cards can carry a line of text (`Card.text`, styled by `.card-text`); project cards show the project's summary.
+
+## Team from the App (8 December 2026)
+
+- The three stand-in portraits and video clips in `public/media/team/` were removed. A person shows the photo the App sends, or their initials.
+- `People` is filled from the App's team API. The job title and the one line are optional, a person without a photo shows initials, and people with no department follow the departments as a group with no heading.
+- Voice guideline: names and job titles are held in the App; the one line is added in `src/content/team.ts`; email addresses are not shown.
+
 ## 0.9.1 Staff portraits and team
 
 - Added `photo.*` tokens and grouped `People` by department, with cut-out portraits on the grid and optional video on hover or tap.

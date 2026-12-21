@@ -14,7 +14,7 @@ export function MobileBar() {
           {primaryNav.map((item) => (
             <Link key={item.href} href={item.href}>{item.label}</Link>
           ))}
-          <a href={appLoginUrl}>{actions['client-login']}</a>
+          {appLoginUrl ? <a href={appLoginUrl}>{actions['client-login']}</a> : null}
         </nav>
       </details>
       <ButtonLink href={quotePath}>{actions.quote}</ButtonLink>

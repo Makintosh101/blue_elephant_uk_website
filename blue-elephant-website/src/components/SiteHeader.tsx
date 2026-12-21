@@ -10,7 +10,7 @@ function NavLinks() {
       {primaryNav.map((item) => (
         <Link key={item.href} href={item.href}>{item.label}</Link>
       ))}
-      <a className="site-login" href={appLoginUrl}>{actions['client-login']}</a>
+      {appLoginUrl ? <a className="site-login" href={appLoginUrl}>{actions['client-login']}</a> : null}
     </>
   );
 }

@@ -32,12 +32,13 @@ The secondary slogan is **Big capability. Boutique mentality.**, written as two 
 | Key in `copy.json` | What it holds |
 |---|---|
 | `brand` | Name, main slogan, secondary slogan, supporting line, disciplines, sectors |
-| `capability.stats` | The three figures with value, unit, label, source and status |
-| `promises` | The three boutique promises, in order |
+| `capability.stats` | The three figures with value, unit, label, source and status. Only a figure whose status is `ok` is shown |
+| `promises`, `promise-details` | The three boutique promises, in order, and the sentence that explains each |
 | `actions` | Every button and link label |
 | `navigation.primary` | Main menu items, in order |
 | `labels` | Mono label patterns: sheet, figure, product reference, data labels |
 | `legal` | Price, kit list and availability lines, copyright |
+| `contact` | The events and trade hire email addresses, telephone number and address |
 | `formats` | How to write money, rates, weights, big numbers, dates, placeholders |
 
 ## Button labels
@@ -46,7 +47,9 @@ Use these exactly. One meaning, one label, everywhere.
 
 | Action | Label |
 |---|---|
-| Ask for pricing | Request a quote |
+| Ask for pricing, with an agreed brief | Request a quote |
+| Start an event enquiry | Talk to our team |
+| Open the equipment catalogue | Browse trade equipment |
 | Add a product to a list | Add to kit list |
 | Confirmation on the same button | Added ✓ |
 | Open the list | View kit list |
@@ -65,13 +68,13 @@ Mono, uppercase, parts separated by a spaced slash.
 
 ## People
 
-Each person on the team page has three pieces of text, kept in `src/content/sample.ts` (`team`).
+Each person on the team page has up to three pieces of text. The name and job title come from the App's team API, exactly as held there; correct them in the App, not on the website. The one line is added on the website, in `src/content/team.ts`, and is left off until it is written.
 
 - **Name:** first name and surname, as the person signs their emails.
 - **Job title:** the real title, as on their email signature. Shown in mono capitals. No invented or playful titles.
 - **One line:** a single sentence on what this person does for the client. Start with a verb, name the thing they look after, 12 words at most. Write "Plans the video system for your show and runs it on the day." Do not write "Passionate about delivering world-class solutions."
 
-The team is grouped by department, leadership first, then in the order a client meets them: project management, the technical departments, warehouse and logistics. Within a department, list by seniority, then by surname.
+The team is grouped by department, leadership first, then in the order a client meets them: project management, the technical departments, warehouse and logistics. That order is set in the App. Within a department, list by seniority, then by surname; until the App can hold that order, people are listed by first name. Email addresses are not shown.
 
 ## Numbers
 
@@ -87,4 +90,4 @@ Content not yet supplied is written in square brackets and capitals: `[PROJECT N
 
 ## Open items
 
-- `capability.stats.shipped`: confirm whether 182,000 is tonnes or kilograms before publishing.
+- `capability.stats`: the three 2026 figures (707 jobs, 32,495 inventory items, 302,924 equipment scans in and out) are held. Confirm each is final for publication, and that inventory size can be shared, then set its `status` to `ok`. Until then the website shows the promises without figures.
